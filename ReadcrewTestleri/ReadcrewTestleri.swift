@@ -77,6 +77,7 @@ final class AdresTestleri: XCTestCase {
             XCTAssertTrue(metin.contains("Readcrew"), anahtar)
         }
         XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "ITSAppUsesNonExemptEncryption") as? Bool, false)
+        XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String], ["audio"])
     }
 }
 

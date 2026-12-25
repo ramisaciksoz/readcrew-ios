@@ -9,7 +9,9 @@ enum Ayarlar {
         return Set(liste.map { $0.lowercased() }.filter { !$0.isEmpty && !$0.contains("$(") }).union([alanAdi])
     }()  // Info.plist › WKAppBoundDomains: ana ad, www ve kapanana dek eski ad
     static let kimlik = Bundle.main.bundleIdentifier ?? "Readcrew"  // project.yml › READCREW_KIMLIK
-    static let koyu = UIColor(red: 30 / 255, green: 30 / 255, blue: 46 / 255, alpha: 1)  // sitenin theme-color'ı (#1E1E2E)
+    static let koyu = UIColor(red: 30 / 255, green: 30 / 255, blue: 46 / 255, alpha: 1)  // sitenin koyu temadaki rengi (#1E1E2E)
+    static let acik = UIColor(red: 238 / 255, green: 241 / 255, blue: 244 / 255, alpha: 1)  // sitenin açık temadaki rengi (#EEF1F4)
+    static let zemin = UIColor { $0.userInterfaceStyle == .dark ? koyu : acik }  // sayfa yüklenene dek (açılış ekranıyla aynı)
     static let mavi = UIColor(red: 11 / 255, green: 87 / 255, blue: 164 / 255, alpha: 1)  // simgenin mavisi (#0B57A4)
 
     static var baslangicAdresi: URL {

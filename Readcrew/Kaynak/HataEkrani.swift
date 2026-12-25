@@ -6,20 +6,20 @@ final class HataEkrani: UIView {
     init(yenidenDene: @escaping () -> Void) {
         self.yenidenDene = yenidenDene
         super.init(frame: .zero)
-        backgroundColor = Ayarlar.koyu
+        backgroundColor = Ayarlar.zemin
         accessibilityIdentifier = "hataEkrani"
 
         let baslik = UILabel()
         baslik.text = Metin.sec(tr: "Bağlanılamadı", en: "Can't connect")
         baslik.font = UIFont.systemFont(ofSize: 24, weight: .bold)
-        baslik.textColor = .white
+        baslik.textColor = .label
         baslik.textAlignment = .center
 
         let aciklama = UILabel()
         aciklama.text = Metin.sec(tr: "İnternet bağlantını kontrol edip yeniden dene.", en: "Check your internet connection and try again.")
         aciklama.font = UIFont.preferredFont(forTextStyle: .body)
         aciklama.adjustsFontForContentSizeCategory = true
-        aciklama.textColor = UIColor.white.withAlphaComponent(0.75)
+        aciklama.textColor = .secondaryLabel
         aciklama.textAlignment = .center
         aciklama.numberOfLines = 0
 
@@ -53,13 +53,13 @@ final class HataEkrani: UIView {
 final class YukleniyorEkrani: UIView {
     init() {
         super.init(frame: .zero)
-        backgroundColor = Ayarlar.koyu
+        backgroundColor = Ayarlar.zemin
         isUserInteractionEnabled = false
         let resim = UIImageView(image: UIImage(named: "LaunchLogo"))
         resim.contentMode = .scaleAspectFit
         resim.translatesAutoresizingMaskIntoConstraints = false
         let donen = UIActivityIndicatorView(style: .medium)
-        donen.color = UIColor.white.withAlphaComponent(0.7)
+        donen.color = .secondaryLabel
         donen.startAnimating()
         donen.translatesAutoresizingMaskIntoConstraints = false
         addSubview(resim)

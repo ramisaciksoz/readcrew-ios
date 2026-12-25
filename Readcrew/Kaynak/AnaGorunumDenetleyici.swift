@@ -13,7 +13,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     private var yukleniyorEkrani: YukleniyorEkrani?
     private var temaGozlemcisi: NSKeyValueObservation?
     private var sonIstenenAdres: URL?
-    private var acikYazi = true
+    private var acikYazi: Bool?
     private let gunluk = Logger(subsystem: Ayarlar.kimlik, category: "gorunum")
 
     init(ilkAdres: URL, denemeModu: DenemeModu?) {
@@ -24,11 +24,14 @@ final class AnaGorunumDenetleyici: UIViewController {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmaz") }
 
-    override var preferredStatusBarStyle: UIStatusBarStyle { acikYazi ? .lightContent : .darkContent }
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        guard let acikYazi = acikYazi else { return .default }
+        return acikYazi ? .lightContent : .darkContent
+    }
 
     override func loadView() {
         let kok = UIView()
-        kok.backgroundColor = Ayarlar.koyu
+        kok.backgroundColor = Ayarlar.zemin
         view = kok
     }
 
@@ -47,8 +50,8 @@ final class AnaGorunumDenetleyici: UIViewController {
             webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
         ])
-        temaGozlemcisi = webView.observe(\.themeColor, options: [.new]) { [weak self] gorunum, _ in
-            DispatchQueue.main.async { self?.temaRenginiUygula(gorunum.themeColor) }
+        temaGozlemcisi = webView.observe(\.themeColor, options: [.new]) { [weak self] _, _ in
+            DispatchQueue.main.async { self?.renkleriGuncelle() }
         }
         NotificationCenter.default.addObserver(self, selector: #selector(onePlanaGeldi), name: UIApplication.willEnterForegroundNotification, object: nil)
         yukleniyorGoster()
@@ -76,9 +79,9 @@ final class AnaGorunumDenetleyici: UIViewController {
         gorunum.navigationDelegate = self
         gorunum.uiDelegate = self
         gorunum.isOpaque = false
-        gorunum.backgroundColor = Ayarlar.koyu
-        gorunum.scrollView.backgroundColor = Ayarlar.koyu
-        gorunum.underPageBackgroundColor = Ayarlar.koyu
+        gorunum.backgroundColor = Ayarlar.zemin
+        gorunum.scrollView.backgroundColor = Ayarlar.zemin
+        // underPageBackgroundColor verilmez: WebKit sayfanın kendi zeminini kullanır (theme-color'sız sayfalarda üst şerit)
         gorunum.allowsBackForwardNavigationGestures = false
         gorunum.allowsLinkPreview = false
         gorunum.isInspectable = Ayarlar.incelenebilir || denemeModu != nil
@@ -101,11 +104,12 @@ final class AnaGorunumDenetleyici: UIViewController {
         webView.load(URLRequest(url: sonIstenenAdres ?? ilkAdres))
     }
 
-    private func temaRenginiUygula(_ renk: UIColor?) {
-        let secilen = renk ?? Ayarlar.koyu
-        view.backgroundColor = secilen
-        webView.underPageBackgroundColor = secilen
-        acikYazi = secilen.parlaklik < 0.6
+    /// Durum çubuğunun yazısı sayfanın rengine göre: theme-color, yoksa sayfanın kendi zemini.
+    private func renkleriGuncelle() {
+        let tema = webView.themeColor
+        view.backgroundColor = tema ?? Ayarlar.zemin
+        let renk = (tema ?? webView.underPageBackgroundColor ?? Ayarlar.zemin).resolvedColor(with: traitCollection)
+        acikYazi = renk.parlaklik < 0.6
         setNeedsStatusBarAppearanceUpdate()
     }
 
@@ -258,6 +262,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         yukleniyorKaldir()
         hataEkraniniKaldir()
+        renkleriGuncelle()
         denemeModu?.sayfaYuklendi(self)
     }
 

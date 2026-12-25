@@ -49,6 +49,10 @@
 	<string>$(READCREW_ESKI_ALAN_ADI)</string>
 	<key>ReadcrewIncelenebilir</key>
 	<string>$(READCREW_INCELENEBILIR)</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -76,7 +80,7 @@
 		<false/>
 	</dict>
 	<key>UIStatusBarStyle</key>
-	<string>UIStatusBarStyleLightContent</string>
+	<string>UIStatusBarStyleDefault</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

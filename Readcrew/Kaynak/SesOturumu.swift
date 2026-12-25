@@ -3,7 +3,7 @@ import os
 
 enum SesOturumu {
     /// Sesli dinleme telefonun sessiz düğmesi açıkken de duyulsun (kitap okuma sesi bir "oynatma"dır).
-    /// Ekran kilitliyken sürmesi ayrıca Info.plist'te UIBackgroundModes › audio ister (Ramis'in kararı).
+    /// Ekran kilitliyken ve başka uygulamaya geçince de sürer: Info.plist › UIBackgroundModes › audio (Ramis'in kararı, 26 Ara).
     static func hazirla() {
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
