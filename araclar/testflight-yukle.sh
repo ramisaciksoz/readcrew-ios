@@ -49,6 +49,17 @@ if [ "$DURUM_ARSIV" -eq 0 ] && [ "$DURUM_YETKI" -eq 0 ] && [ -n "${ASC_KEY_ID:-}
   printf '%s\n' "$ASC_KEY_P8" > "$ANAHTAR"
   chmod 600 "$ANAHTAR"
   trap 'rm -f "$ANAHTAR"' EXIT
+  # Anahtarın biçimi doğru mu (içeriği yazılmaz; yalnız açık anahtarın izinin başı, o da gizli değil).
+  {
+    echo "Key ID: $ASC_KEY_ID"
+    echo "PEM başı: $(grep -c -- '-----BEGIN PRIVATE KEY-----' "$ANAHTAR")  PEM sonu: $(grep -c -- '-----END PRIVATE KEY-----' "$ANAHTAR")  satır: $(grep -c . "$ANAHTAR")"
+    if openssl pkey -in "$ANAHTAR" -noout >/dev/null 2>&1; then
+      echo "okunabilir: evet, eğri: $(openssl pkey -in "$ANAHTAR" -noout -text 2>/dev/null | grep -m1 -o -E 'NIST CURVE: [A-Z0-9-]+|ASN1 OID: [a-z0-9]+')"
+      echo "açık anahtar izi: $(openssl pkey -in "$ANAHTAR" -pubout 2>/dev/null | openssl dgst -sha256 | awk '{print substr($NF,1,16)}')"
+    else
+      echo "okunabilir: HAYIR (yapıştırılan yazı bir .p8 anahtarı değil ya da eksik)"
+    fi
+  } > "$SONUC/anahtar-denetimi.txt" 2>&1
   YETKI=(-allowProvisioningUpdates -authenticationKeyPath "$ANAHTAR" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
 
   secenek() {
