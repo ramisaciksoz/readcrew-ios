@@ -1,0 +1,322 @@
+import os
+import UIKit
+import WebKit
+
+/// Readcrew'un canlı sitesini (https://readcrew.app/oku) tam ekran açan WKWebView.
+final class AnaGorunumDenetleyici: UIViewController {
+    let denemeModu: DenemeModu?
+    private(set) var webView: WKWebView!
+    private let ilkAdres: URL
+    private let kopru = Kopru()
+    private let indirici = Indirici()
+    private var hataEkrani: HataEkrani?
+    private var yukleniyorEkrani: YukleniyorEkrani?
+    private var temaGozlemcisi: NSKeyValueObservation?
+    private var sonIstenenAdres: URL?
+    private var acikYazi = true
+    private let gunluk = Logger(subsystem: Ayarlar.kimlik, category: "gorunum")
+
+    init(ilkAdres: URL, denemeModu: DenemeModu?) {
+        self.ilkAdres = ilkAdres
+        self.denemeModu = denemeModu
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmaz") }
+
+    override var preferredStatusBarStyle: UIStatusBarStyle { acikYazi ? .lightContent : .darkContent }
+
+    override func loadView() {
+        let kok = UIView()
+        kok.backgroundColor = Ayarlar.koyu
+        view = kok
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        GeciciDosya.eskileriSil()
+        kopru.sahip = self
+        kopru.denemeModu = denemeModu != nil
+        indirici.sahip = self
+        webView = webGorunumuKur()
+        webView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(webView)
+        NSLayoutConstraint.activate([
+            webView.topAnchor.constraint(equalTo: view.topAnchor),
+            webView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+        ])
+        temaGozlemcisi = webView.observe(\.themeColor, options: [.new]) { [weak self] gorunum, _ in
+            DispatchQueue.main.async { self?.temaRenginiUygula(gorunum.themeColor) }
+        }
+        NotificationCenter.default.addObserver(self, selector: #selector(onePlanaGeldi), name: UIApplication.willEnterForegroundNotification, object: nil)
+        yukleniyorGoster()
+        yukle(adres: ilkAdres)
+    }
+
+    private func webGorunumuKur() -> WKWebView {
+        let ayar = WKWebViewConfiguration()
+        ayar.websiteDataStore = .default()  // oturum, ayarlar ve telefona indirilen kitaplar kalıcı
+        ayar.allowsInlineMediaPlayback = true
+        ayar.mediaTypesRequiringUserActionForPlayback = []  // sesli dinlemede sıradaki cümle kendiliğinden çalar
+        ayar.allowsAirPlayForMediaPlayback = true
+        ayar.allowsPictureInPictureMediaPlayback = true
+        ayar.preferences.javaScriptCanOpenWindowsAutomatically = true
+        ayar.dataDetectorTypes = []
+        ayar.limitsNavigationsToAppBoundDomains = true  // hizmet çalışanı (çevrimdışı okuma) bunu ister
+        let varsayilanAd = ayar.applicationNameForUserAgent ?? ""
+        ayar.applicationNameForUserAgent = varsayilanAd.isEmpty ? Ayarlar.kullaniciAraciEki : "\(varsayilanAd) \(Ayarlar.kullaniciAraciEki)"
+        let icerik = ayar.userContentController
+        icerik.addScriptMessageHandler(kopru, contentWorld: .page, name: Kopru.ad)
+        let betik = Kopru.betik(simgeler: Simgeler.hepsi(), denemeModu: denemeModu != nil)
+        icerik.addUserScript(WKUserScript(source: betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+
+        let gorunum = WKWebView(frame: .zero, configuration: ayar)
+        gorunum.navigationDelegate = self
+        gorunum.uiDelegate = self
+        gorunum.isOpaque = false
+        gorunum.backgroundColor = Ayarlar.koyu
+        gorunum.scrollView.backgroundColor = Ayarlar.koyu
+        gorunum.underPageBackgroundColor = Ayarlar.koyu
+        gorunum.allowsBackForwardNavigationGestures = false
+        gorunum.allowsLinkPreview = false
+        gorunum.isInspectable = Ayarlar.incelenebilir || denemeModu != nil
+        gorunum.accessibilityIdentifier = "readcrewWeb"
+        return gorunum
+    }
+
+    func yukle(adres: URL) {
+        hataEkraniniKaldir()
+        sonIstenenAdres = adres
+        webView.load(URLRequest(url: adres))
+    }
+
+    @objc private func onePlanaGeldi() {
+        if hataEkrani != nil { yenidenDene() }
+    }
+
+    private func yenidenDene() {
+        hataEkraniniKaldir()
+        webView.load(URLRequest(url: sonIstenenAdres ?? ilkAdres))
+    }
+
+    private func temaRenginiUygula(_ renk: UIColor?) {
+        let secilen = renk ?? Ayarlar.koyu
+        view.backgroundColor = secilen
+        webView.underPageBackgroundColor = secilen
+        acikYazi = secilen.parlaklik < 0.6
+        setNeedsStatusBarAppearanceUpdate()
+    }
+
+    private func yukleniyorGoster() {
+        let ekran = YukleniyorEkrani()
+        ekran.frame = view.bounds
+        ekran.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(ekran)
+        yukleniyorEkrani = ekran
+    }
+
+    private func yukleniyorKaldir() {
+        guard let ekran = yukleniyorEkrani else { return }
+        yukleniyorEkrani = nil
+        UIView.animate(withDuration: 0.25, animations: { ekran.alpha = 0 }, completion: { _ in ekran.removeFromSuperview() })
+    }
+
+    private func hataGoster() {
+        yukleniyorKaldir()
+        guard hataEkrani == nil else { return }
+        let ekran = HataEkrani { [weak self] in self?.yenidenDene() }
+        ekran.frame = view.bounds
+        ekran.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(ekran)
+        hataEkrani = ekran
+    }
+
+    private func hataEkraniniKaldir() {
+        hataEkrani?.removeFromSuperview()
+        hataEkrani = nil
+    }
+
+    func disaridaAc(_ url: URL, bitti: ((Bool) -> Void)? = nil) {
+        gunluk.info("dışarıda açılıyor: \(url.absoluteString, privacy: .public)")
+        if let deneme = denemeModu {
+            deneme.kaydet(olay: "disarida", deger: url.absoluteString)
+            bitti?(true)
+            return
+        }
+        UIApplication.shared.open(url, options: [:]) { tamam in bitti?(tamam) }
+    }
+
+    func uyari(_ metin: String, tamam: (() -> Void)? = nil) {
+        if let deneme = denemeModu {
+            deneme.kaydet(olay: "uyari", deger: metin)
+            tamam?()
+            return
+        }
+        let uyari = UIAlertController(title: nil, message: metin, preferredStyle: .alert)
+        uyari.addAction(UIAlertAction(title: Metin.sec(tr: "Tamam", en: "OK"), style: .default) { _ in tamam?() })
+        if !ustteGoster(uyari) { tamam?() }
+    }
+
+    func paylas(_ yol: URL, bitti: @escaping (Bool) -> Void) {
+        if let deneme = denemeModu {
+            deneme.kaydet(olay: "paylas", deger: yol.lastPathComponent)
+            bitti(true)
+            return
+        }
+        let pencere = UIActivityViewController(activityItems: [yol], applicationActivities: nil)
+        var cagrildi = false
+        pencere.completionWithItemsHandler = { _, tamam, _, _ in
+            guard !cagrildi else { return }
+            cagrildi = true
+            bitti(tamam)
+        }
+        if let balon = pencere.popoverPresentationController {
+            balon.sourceView = view
+            balon.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
+            balon.permittedArrowDirections = []
+        }
+        if !ustteGoster(pencere) {
+            cagrildi = true
+            bitti(false)
+        }
+    }
+
+    /// Google girişinin penceresini açacak en üstteki denetleyici.
+    func enUstteki() -> UIViewController {
+        var ust: UIViewController = self
+        while let sunulan = ust.presentedViewController, !sunulan.isBeingDismissed { ust = sunulan }
+        return ust
+    }
+
+    @discardableResult
+    private func ustteGoster(_ denetleyici: UIViewController) -> Bool {
+        let ust = enUstteki()
+        guard ust.viewIfLoaded?.window != nil else { return false }
+        ust.present(denetleyici, animated: true)
+        return true
+    }
+
+    private func yuklemeHatasi(_ hata: Error) {
+        let ns = hata as NSError
+        if ns.domain == NSURLErrorDomain && ns.code == NSURLErrorCancelled { return }
+        if ns.domain == "WebKitErrorDomain" && (ns.code == 102 || ns.code == 204) { return }  // indirmeye dönüşen ya da durdurulan yükleme
+        gunluk.error("yükleme hatası: \(ns.domain, privacy: .public) \(ns.code)")
+        denemeModu?.kaydet(olay: "yuklemeHatasi", deger: "\(ns.domain) \(ns.code)")
+        hataGoster()
+    }
+}
+
+extension AnaGorunumDenetleyici: WKNavigationDelegate {
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, preferences: WKWebpagePreferences, decisionHandler: @escaping (WKNavigationActionPolicy, WKWebpagePreferences) -> Void) {
+        if navigationAction.shouldPerformDownload {
+            decisionHandler(.download, preferences)
+            return
+        }
+        let yeniPencere = navigationAction.targetFrame == nil
+        let anaCerceve = navigationAction.targetFrame?.isMainFrame ?? false
+        let url = navigationAction.request.url
+        switch YonlendirmeKarari.karar(url: url, anaCerceve: anaCerceve, yeniPencere: yeniPencere) {
+        case .icerde:
+            if anaCerceve, let url = url, let sema = url.scheme?.lowercased(), sema == "http" || sema == "https" { sonIstenenAdres = url }
+            decisionHandler(.allow, preferences)
+        case let .disarida(hedef):
+            decisionHandler(.cancel, preferences)
+            disaridaAc(hedef)
+        case .engelle:
+            decisionHandler(.cancel, preferences)
+        }
+    }
+
+    func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
+        if !navigationResponse.canShowMIMEType {
+            decisionHandler(.download)
+            return
+        }
+        if let http = navigationResponse.response as? HTTPURLResponse,
+           let ek = http.value(forHTTPHeaderField: "Content-Disposition")?.lowercased(), ek.hasPrefix("attachment") {
+            decisionHandler(.download)
+            return
+        }
+        decisionHandler(.allow)
+    }
+
+    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+        download.delegate = indirici
+    }
+
+    func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
+        download.delegate = indirici
+    }
+
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        hataEkraniniKaldir()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.yukleniyorKaldir() }
+    }
+
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        yukleniyorKaldir()
+        hataEkraniniKaldir()
+        denemeModu?.sayfaYuklendi(self)
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        yuklemeHatasi(error)
+    }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        yuklemeHatasi(error)
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        gunluk.error("içerik süreci kapandı; sayfa yeniden yükleniyor")
+        denemeModu?.kaydet(olay: "surecKapandi", deger: sonIstenenAdres?.absoluteString ?? "")
+        webView.load(URLRequest(url: sonIstenenAdres ?? ilkAdres))
+    }
+}
+
+extension AnaGorunumDenetleyici: WKUIDelegate {
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if let url = navigationAction.request.url, let sema = url.scheme?.lowercased(), sema == "http" || sema == "https" {
+            disaridaAc(url)
+        }
+        return nil
+    }
+
+    // Mikrofon ve kamera: telefonun izni yeter; bizim sayfamız için WebKit ikinci kez sormasın.
+    func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin, initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType, decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+        decisionHandler(origin.protocol.lowercased() == "https" && Ayarlar.bizimAd(origin.host) ? .grant : .deny)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        uyari(message, tamam: completionHandler)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        if let deneme = denemeModu {
+            deneme.kaydet(olay: "onay", deger: message)
+            completionHandler(false)
+            return
+        }
+        let uyari = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        uyari.addAction(UIAlertAction(title: Metin.sec(tr: "Vazgeç", en: "Cancel"), style: .cancel) { _ in completionHandler(false) })
+        uyari.addAction(UIAlertAction(title: Metin.sec(tr: "Tamam", en: "OK"), style: .default) { _ in completionHandler(true) })
+        if !ustteGoster(uyari) { completionHandler(false) }
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (String?) -> Void) {
+        if let deneme = denemeModu {
+            deneme.kaydet(olay: "soru", deger: prompt)
+            completionHandler(nil)
+            return
+        }
+        let uyari = UIAlertController(title: nil, message: prompt, preferredStyle: .alert)
+        uyari.addTextField { alan in alan.text = defaultText }
+        uyari.addAction(UIAlertAction(title: Metin.sec(tr: "Vazgeç", en: "Cancel"), style: .cancel) { _ in completionHandler(nil) })
+        uyari.addAction(UIAlertAction(title: Metin.sec(tr: "Tamam", en: "OK"), style: .default) { [weak uyari] _ in
+            completionHandler(uyari?.textFields?.first?.text ?? "")
+        })
+        if !ustteGoster(uyari) { completionHandler(nil) }
+    }
+}

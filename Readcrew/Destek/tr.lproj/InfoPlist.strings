@@ -1,0 +1,3 @@
+"NSCameraUsageDescription" = "Readcrew, fotoğraftan kitap eklemek ve sohbette fotoğraf göndermek için kamerayı kullanır.";
+"NSMicrophoneUsageDescription" = "Readcrew, sesli mesaj ve konuşma alıştırması için mikrofonu kullanır.";
+"NSPhotoLibraryAddUsageDescription" = "Readcrew, sohbette indirdiğin fotoğrafları Fotoğraflar'a kaydetmek için izin ister.";

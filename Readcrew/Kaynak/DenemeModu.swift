@@ -1,0 +1,129 @@
+import Foundation
+import os
+import WebKit
+
+/// Bulutta (simülatörde) deneme: uygulama `-readcrewDeneme YES -readcrewTur <ad> [-readcrewYol <yol>]` ile açılır,
+/// sayfa yüklenince ölçüm betiği çalışır, sonuç Documents/deneme-<ad>.json'a yazılır. Dışarı açma ve pencereler kaydedilir.
+final class DenemeModu {
+    let tur: String
+    let yol: String?
+    private var calisti = false
+    private var olaylar: [[String: String]] = []
+    private let gunluk = Logger(subsystem: Ayarlar.kimlik, category: "deneme")
+
+    init(tur: String, yol: String? = nil) {
+        self.tur = tur
+        self.yol = yol
+    }
+
+    static func argumanlardan() -> DenemeModu? {
+        let ayar = UserDefaults.standard
+        guard ayar.bool(forKey: "readcrewDeneme") else { return nil }
+        let tur = ayar.string(forKey: "readcrewTur") ?? "canli"
+        let yol = ayar.string(forKey: "readcrewYol").flatMap { $0.isEmpty ? nil : $0 }
+        return DenemeModu(tur: tur, yol: yol)
+    }
+
+    func kaydet(olay: String, deger: String) {
+        gunluk.info("\(olay, privacy: .public): \(deger, privacy: .public)")
+        olaylar.append(["olay": olay, "deger": deger])
+    }
+
+    func sayfaYuklendi(_ denetleyici: AnaGorunumDenetleyici) {
+        guard !calisti else { return }
+        calisti = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self, weak denetleyici] in
+            guard let self = self, let gorunum = denetleyici?.webView else { return }
+            self.olc(gorunum)
+        }
+    }
+
+    private func olc(_ gorunum: WKWebView) {
+        gorunum.callAsyncJavaScript(DenemeModu.olcumBetigi, arguments: ["tur": tur], in: nil, in: .page) { [weak self] sonuc in
+            guard let self = self else { return }
+            var kayit: [String: Any] = [
+                "tur": self.tur,
+                "surum": Ayarlar.surum,
+                "zaman": ISO8601DateFormatter().string(from: Date()),
+            ]
+            switch sonuc {
+            case let .success(deger):
+                kayit["sayfa"] = deger
+            case let .failure(hata):
+                kayit["hata"] = String(describing: hata)
+            }
+            kayit["olaylar"] = self.olaylar
+            self.yaz(kayit)
+        }
+    }
+
+    private func yaz(_ kayit: [String: Any]) {
+        let klasor = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let yol = klasor.appendingPathComponent("deneme-\(tur).json")
+        let gecerli = JSONSerialization.isValidJSONObject(kayit) ? kayit : ["ham": String(describing: kayit)]
+        if let veri = try? JSONSerialization.data(withJSONObject: gecerli, options: [.prettyPrinted, .sortedKeys]) {
+            try? veri.write(to: yol, options: .atomic)
+            gunluk.info("deneme sonucu yazıldı: \(yol.path, privacy: .public)")
+        }
+    }
+
+    static let olcumBetigi = """
+    const r = {};
+    r.ua = navigator.userAgent;
+    r.uaEki = /ReadcrewUygulama\\/\\S+ \\((android|ios)\\)/.test(navigator.userAgent);
+    r.adres = location.href;
+    r.baslik = document.title;
+    const K = window.ReadcrewUygulama;
+    const simgeDeseni = /^data:image\\/(png|svg\\+xml|webp);base64,[A-Za-z0-9+/=]+$/;
+    r.kopru = (K && typeof K === 'object') ? {
+      platform: K.platform, surum: K.surum, yontemler: Object.keys(K), donmus: Object.isFrozen(K),
+      simgeler: K.simgeler ? Object.fromEntries(Object.entries(K.simgeler).map(([a, v]) => [a, { uzunluk: String(v).length, gecerli: simgeDeseni.test(v) }])) : null
+    } : null;
+    try { r.kopruDene = (K && K._dene) ? await K._dene('merhaba') : 'yok'; } catch (e) { r.kopruDene = 'HATA: ' + e; }
+    try { r.bildirimJetonu = K ? await K.bildirimJetonu() : 'yok'; } catch (e) { r.bildirimJetonu = 'HATA: ' + e; }
+    try { r.disAcGecersiz = K ? await K.disAc('javascript:alert(1)') : 'yok'; } catch (e) { r.disAcGecersiz = 'HATA: ' + e; }
+    try { r.disAc = K ? await K.disAc('https://example.com/kopru') : 'yok'; } catch (e) { r.disAc = 'HATA: ' + e; }
+    try { r.googleBosIstemci = K ? await K.googleGiris({}) : 'yok'; } catch (e) { r.googleBosIstemci = 'HATA: ' + e; }
+    const dugme = (secici) => { const d = document.querySelector(secici); if (!d) return null; const img = d.querySelector('img'); return { gorunur: !!(d.offsetWidth || d.offsetHeight), yazi: (d.textContent || '').trim(), simge: img ? img.src.slice(0, 22) : '' }; };
+    r.girisDugmeleri = { google: dugme('.gr-uyg-google'), apple: dugme('.gr-uyg-apple'), gisBetigi: !!document.querySelector('script[src*="accounts.google.com/gsi"]'), appleBetigi: !!document.querySelector('script[src*="appleid.cdn-apple.com"]') };
+    r.swApi = 'serviceWorker' in navigator;
+    if (r.swApi) {
+      try {
+        const kayit = await Promise.race([navigator.serviceWorker.getRegistration(), new Promise(res => setTimeout(() => res('zaman-asimi'), 4000))]);
+        r.swKayit = kayit === 'zaman-asimi' ? kayit : (kayit ? { aktif: !!kayit.active, bekleyen: !!kayit.waiting, kuruluyor: !!kayit.installing, kapsam: kayit.scope } : 'yok');
+        r.swDenetleyici = !!navigator.serviceWorker.controller;
+      } catch (e) { r.swKayit = 'HATA: ' + e; }
+    }
+    r.cacheApi = 'caches' in window;
+    if (r.cacheApi) { try { r.cacheAdlari = await caches.keys(); } catch (e) { r.cacheAdlari = 'HATA: ' + e; } }
+    r.indexedDB = typeof indexedDB;
+    try { localStorage.setItem('rcDeneme', '1'); r.localStorage = localStorage.getItem('rcDeneme') === '1'; localStorage.removeItem('rcDeneme'); } catch (e) { r.localStorage = 'HATA: ' + e; }
+    r.ekran = { gen: innerWidth, yuk: innerHeight, dpr: devicePixelRatio };
+    try {
+      const d = document.createElement('div');
+      d.style.cssText = 'position:fixed;top:env(safe-area-inset-top);left:env(safe-area-inset-left);bottom:env(safe-area-inset-bottom);right:env(safe-area-inset-right);visibility:hidden';
+      document.documentElement.appendChild(d);
+      const cs = getComputedStyle(d);
+      r.guvenliAlan = { ust: cs.top, sol: cs.left, alt: cs.bottom, sag: cs.right };
+      d.remove();
+    } catch (e) { r.guvenliAlan = 'HATA: ' + e; }
+    r.getUserMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+    r.mediaRecorder = typeof MediaRecorder;
+    r.speechSynthesis = 'speechSynthesis' in window;
+    if (r.speechSynthesis) { try { r.sesSayisi = speechSynthesis.getVoices().length; } catch (e) { r.sesSayisi = 'HATA: ' + e; } }
+    r.share = typeof navigator.share;
+    r.dil = navigator.language;
+    if (tur === 'dis') {
+      const a1 = Object.assign(document.createElement('a'), { href: 'https://example.com/yeni-pencere', target: '_blank' });
+      const a2 = Object.assign(document.createElement('a'), { href: 'https://example.com/ayni-pencere' });
+      document.body.append(a1, a2);
+      a1.click();
+      await new Promise(res => setTimeout(res, 800));
+      a2.click();
+      await new Promise(res => setTimeout(res, 800));
+      a1.remove(); a2.remove();
+      r.adresSonra = location.href;
+    }
+    return r;
+    """
+}

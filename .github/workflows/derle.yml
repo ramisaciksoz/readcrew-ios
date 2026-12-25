@@ -1,0 +1,43 @@
+name: Derle ve dene
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "araclar/ci-sonuc-gonder.sh"
+      - "araclar/testflight-yukle.sh"
+      - ".github/workflows/testflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: derle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: xcode-27  # iOS 27 SDK (Apple Nisan 2027 kuralı, ITMS-90725); LiveInk'le aynı
+    timeout-minutes: 40
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen
+        run: brew install xcodegen
+
+      - name: Proje dosyası
+        run: xcodegen generate
+
+      - name: Derle, birim testleri, simülatörde aç
+        run: bash araclar/ci-derle-dene.sh
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash araclar/ci-sonuc-gonder.sh

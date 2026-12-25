@@ -1,0 +1,48 @@
+name: TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      incelenebilir:
+        description: "Safari Web Inspector (YES: deneme sürümü, NO: mağaza sürümü)"
+        required: true
+        default: "YES"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  yukle:
+    runs-on: xcode-27  # iOS 27 SDK (Apple Nisan 2027 kuralı, ITMS-90725); LiveInk'le aynı
+    timeout-minutes: 45
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen ve proje dosyası
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Arşivle, imzala, TestFlight'a yükle
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          DERLEME_NO: ${{ github.run_number }}.${{ github.run_attempt }}
+          INCELENEBILIR: ${{ inputs.incelenebilir }}
+        run: bash araclar/testflight-yukle.sh
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: testflight
+        run: bash araclar/ci-sonuc-gonder.sh

@@ -1,0 +1,48 @@
+import GoogleSignIn
+import UIKit
+
+@main
+final class AppDelegate: UIResponder, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        SesOturumu.hazirla()
+        return true
+    }
+
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let ayar = UISceneConfiguration(name: "Default", sessionRole: connectingSceneSession.role)
+        ayar.delegateClass = SceneDelegate.self
+        return ayar
+    }
+}
+
+final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+    private var ana: AnaGorunumDenetleyici?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
+        guard let sahne = scene as? UIWindowScene else { return }
+        let deneme = DenemeModu.argumanlardan()
+        var ilk = Ayarlar.baslangicAdresi
+        let baglanti = connectionOptions.userActivities.first { $0.activityType == NSUserActivityTypeBrowsingWeb }
+        if let adres = Ayarlar.uygulamaAdresi(baglanti?.webpageURL) { ilk = adres }
+        if let yol = deneme?.yol, let adres = URL(string: yol, relativeTo: Ayarlar.baslangicAdresi)?.absoluteURL { ilk = adres }
+        let denetleyici = AnaGorunumDenetleyici(ilkAdres: ilk, denemeModu: deneme)
+        let pencere = UIWindow(windowScene: sahne)
+        pencere.rootViewController = denetleyici
+        pencere.makeKeyAndVisible()
+        window = pencere
+        ana = denetleyici
+        for baglam in connectionOptions.urlContexts { _ = GIDSignIn.sharedInstance.handle(baglam.url) }
+    }
+
+    // Site bağı (Universal Links): davet ve grup bağlantıları (/oku?davet=KOD, /oku?grup=KOD) uygulamada açılır.
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        guard userActivity.activityType == NSUserActivityTypeBrowsingWeb, let adres = Ayarlar.uygulamaAdresi(userActivity.webpageURL) else { return }
+        ana?.yukle(adres: adres)
+    }
+
+    // Google girişinin dönüşü (com.googleusercontent.apps.… şeması).
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        for baglam in URLContexts { _ = GIDSignIn.sharedInstance.handle(baglam.url) }
+    }
+}

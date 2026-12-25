@@ -1,0 +1,75 @@
+name: Readcrew
+options:
+  bundleIdPrefix: app.readcrew
+  deploymentTarget:
+    iOS: "16.4"
+  developmentLanguage: tr
+  createIntermediateGroups: true
+packages:
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    exactVersion: 10.1.0  # Google'ın iOS giriş kitaplığı (iOS 15+); yükseltmek için yalnız bu satır
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.4"
+    READCREW_KIMLIK: app.readcrew.ios  # uygulama kimliği (Bundle ID): TEK yer
+    READCREW_ALAN_ADI: readcrew.app  # sitenin alan adı: TEK yer (uygulama https://<bu>/oku'yu açar; site bağı da buna)
+    READCREW_ESKI_ALAN_ADI: readfluent.duckdns.org  # eski adres; kapanınca bu satır ve Info.plist'teki iki karşılığı silinir
+    READCREW_GOOGLE_IOS_ISTEMCI: 989602221721-73qdq3hrcf312tva7jivtc4t36jg4poc.apps.googleusercontent.com  # Google Cloud › ReadFluent › "Readcrew iOS" (gizli değil)
+    READCREW_GOOGLE_DONUS_SEMASI: com.googleusercontent.apps.989602221721-73qdq3hrcf312tva7jivtc4t36jg4poc  # üstteki kimliğin tersi (Google'ın kuralı)
+targets:
+  Readcrew:
+    type: application
+    platform: iOS
+    sources:
+      - path: Readcrew
+        excludes:
+          - "Destek/Info.plist"
+          - "Destek/Readcrew.entitlements"
+    dependencies:
+      - package: GoogleSignIn
+        product: GoogleSignIn
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(READCREW_KIMLIK)"
+        PRODUCT_NAME: Readcrew
+        INFOPLIST_FILE: Readcrew/Destek/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Readcrew/Destek/Readcrew.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        READCREW_INCELENEBILIR: "YES"
+  ReadcrewTestleri:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ReadcrewTestleri
+    dependencies:
+      - target: Readcrew
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(READCREW_KIMLIK).testleri"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Readcrew.app/Readcrew"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  Readcrew:
+    build:
+      targets:
+        Readcrew: all
+        ReadcrewTestleri: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - ReadcrewTestleri
+    archive:
+      config: Release
