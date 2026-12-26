@@ -46,7 +46,7 @@ hazirla() {
   xcrun simctl bootstatus "$cihaz" -b >/dev/null 2>&1 || true
   xcrun simctl ui "$cihaz" appearance "$GORUNUM" >/dev/null 2>&1 || true
   xcrun simctl status_bar "$cihaz" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
-    --cellularMode active --cellularBars 4 --operatorName " " --batteryState charged --batteryLevel 100 >/dev/null 2>&1 || true
+    --cellularMode active --cellularBars 4 --operatorName " " --batteryState discharging --batteryLevel 100 >/dev/null 2>&1 || true
   xcrun simctl install "$cihaz" "$UYGULAMA"
 }
 
