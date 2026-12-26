@@ -1,0 +1,74 @@
+{
+  "icerikHaklari": "USES_THIRD_PARTY_CONTENT",
+  "kategori": {
+    "birincil": "BOOKS",
+    "ikincil": "EDUCATION"
+  },
+  "uygulamaBilgisi": {
+    "tr": {
+      "name": "Readcrew",
+      "subtitle": "Oku, anla, dinle; birlikte oku",
+      "privacyPolicyUrl": "https://readcrew.app/gizlilik"
+    },
+    "en-US": {
+      "name": "Readcrew",
+      "subtitle": "Read and understand, together",
+      "privacyPolicyUrl": "https://readcrew.app/privacy"
+    }
+  },
+  "yas": {
+    "advertising": false,
+    "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+    "contests": "NONE",
+    "gambling": false,
+    "gamblingSimulated": "NONE",
+    "gunsOrOtherWeapons": "NONE",
+    "healthOrWellnessTopics": false,
+    "lootBox": false,
+    "medicalOrTreatmentInformation": "NONE",
+    "messagingAndChat": true,
+    "parentalControls": false,
+    "profanityOrCrudeHumor": "NONE",
+    "ageAssurance": false,
+    "sexualContentGraphicAndNudity": "NONE",
+    "sexualContentOrNudity": "NONE",
+    "socialMedia": false,
+    "horrorOrFearThemes": "NONE",
+    "matureOrSuggestiveThemes": "NONE",
+    "unrestrictedWebAccess": false,
+    "userGeneratedContent": true,
+    "violenceCartoonOrFantasy": "NONE",
+    "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+    "violenceRealistic": "NONE",
+    "datingAndRelationships": false,
+    "sharedLocation": false
+  },
+  "surum": {
+    "copyright": "2026 Ramis Açıksöz",
+    "releaseType": "AFTER_APPROVAL"
+  },
+  "surumBilgisi": {
+    "tr": {
+      "description": "Readcrew, yabancı dilde kitap okumayı kolaylaştırır ve okumayı arkadaşlarınla paylaşmanı sağlar.\n\nKitabını getir\n• EPUB ve PDF yükle; taranmış PDF'leri ve sayfa fotoğraflarını da kitaba çevirir.\n• Türkçe, İngilizce, Almanca ve Arapça kitaplar.\n\nOkurken anla\n• Bir kelimeye dokun: anlamı ve çevirisi gelir.\n• Bir cümleye dokun: çevirisi; istersen açıklaması ya da sadeleştirilmiş hâli.\n• Okuduğun yer hakkında soru sor.\n\nDinle\n• Kitabını sesli dinle; okunan cümle ekranda izlenir.\n• Ekran kilitliyken de dinlemeye devam et.\n\nÖğrendiğini tut\n• Notlar, altı çizili yerler ve kelime listeleri.\n• Pratik: okuduğun kitaptan alıştırmalar; yanlışların takip edilir.\n\nBirlikte oku\n• Arkadaş ekle, sohbet et, aynı kitabı birlikte oku.\n• Okuma serini arkadaşlarınla sürdür.\n\nHer cihazda aynı\n• Kitapların, okuduğun yer ve notların telefonda, tablette ve bilgisayarda aynı.\n\nReadcrew'da reklam yok. Gizlilik politikası: readcrew.app/gizlilik",
+      "keywords": "kitap,okuma,ingilizce,çeviri,sözlük,epub,pdf,dil,kelime,sesli kitap,almanca",
+      "supportUrl": "https://readcrew.app/gizlilik",
+      "marketingUrl": "https://readcrew.app",
+      "promotionalText": "Kitabını yükle, dokunduğun kelimenin anlamını gör, cümleyi dinle. Arkadaşlarınla aynı kitabı oku, seriyi birlikte sürdür."
+    },
+    "en-US": {
+      "description": "Readcrew makes reading books in another language easier and lets you share your reading with friends.\n\nBring your book\n• Upload EPUB and PDF; scanned PDFs and photos of pages become books too.\n• Books in Turkish, English, German and Arabic.\n\nUnderstand as you read\n• Tap a word: its meaning and translation appear.\n• Tap a sentence: its translation, and if you like an explanation or a simpler version.\n• Ask questions about the passage you are reading.\n\nListen\n• Listen to your book read aloud; the sentence being read is followed on screen.\n• Keep listening with the screen locked.\n\nKeep what you learn\n• Notes, highlights and word lists.\n• Practice: exercises from the book you are reading; your mistakes are tracked.\n\nRead together\n• Add friends, chat and read the same book together.\n• Keep your reading streak going with friends.\n\nThe same on every device\n• Your books, your place and your notes are the same on phone, tablet and computer.\n\nReadcrew has no ads. Privacy policy: readcrew.app/privacy",
+      "keywords": "reading,ebook,epub,pdf,translate,dictionary,language,vocabulary,audiobook,english,german",
+      "supportUrl": "https://readcrew.app/privacy",
+      "marketingUrl": "https://readcrew.app",
+      "promotionalText": "Upload your book, tap a word to see its meaning, listen to a sentence. Read the same book with friends and keep your streak together."
+    }
+  },
+  "ucretsiz": true,
+  "ulkeler": {
+    "haric": [
+      "CHN"
+    ]
+  },
+  "denemeHesabiGerekli": true,
+  "incelemeNotu": "Readcrew is a reading app for books in another language, with friends and chat. The iOS app shows our web service (readcrew.app) in a full-screen WKWebView and adds native features: Sign in with Apple and Google Sign-In with the native sheets, background audio for listening (reading aloud continues with the screen locked), the iOS share sheet for downloaded books (EPUB) and chat photos, Universal Links for invite links, and offline reading of books saved on the device. The interface follows the device language (English or Turkish).\n\nHow to review:\n1. Sign in with the demo account (Sign-In Information): \"Sign in\" on the first screen, email and password. Sign in with Apple also works.\n2. Library: open the sample book.\n3. Tap any word for its meaning; tap a sentence for its translation; the speaker button reads aloud. Lock the screen: listening continues.\n4. Chat: the demo account has a friend and a few messages. Users can be reported or blocked from the chat and profile menus.\n5. Account deletion: Account tab > Delete my account (type DELETE to confirm). Accounts created with Sign in with Apple also have their Apple authorization revoked.\n\nThere are no in-app purchases, no ads and no tracking."
+}

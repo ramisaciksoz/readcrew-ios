@@ -7,7 +7,10 @@ on:
       - "**.md"
       - "araclar/ci-sonuc-gonder.sh"
       - "araclar/testflight-yukle.sh"
+      - "araclar/magaza.py"
+      - "magaza/**"
       - ".github/workflows/testflight.yml"
+      - ".github/workflows/magaza.yml"
   workflow_dispatch:
 
 permissions:
