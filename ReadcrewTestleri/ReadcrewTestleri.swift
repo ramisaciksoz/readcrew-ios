@@ -94,6 +94,12 @@ final class KopruTestleri: XCTestCase {
         XCTAssertTrue(betik.contains("ReadcrewUygulama"))
     }
 
+    func testYakinlastirmaYok() {
+        let betik = AnaGorunumDenetleyici.yakinlastirmaYok
+        XCTAssertTrue(betik.contains("user-scalable=no"))
+        XCTAssertTrue(betik.contains("maximum-scale=1"))
+    }
+
     func testJson() {
         XCTAssertEqual(Kopru.json("1.0.3"), "\"1.0.3\"")
         XCTAssertEqual(Kopru.json(["b": "2", "a": "1"]), "{\"a\":\"1\",\"b\":\"2\"}")

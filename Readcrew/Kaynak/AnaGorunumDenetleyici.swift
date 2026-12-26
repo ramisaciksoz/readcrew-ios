@@ -74,6 +74,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         icerik.addScriptMessageHandler(kopru, contentWorld: .page, name: Kopru.ad)
         let betik = Kopru.betik(simgeler: Simgeler.hepsi(), denemeModu: denemeModu != nil)
         icerik.addUserScript(WKUserScript(source: betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        icerik.addUserScript(WKUserScript(source: AnaGorunumDenetleyici.yakinlastirmaYok, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
 
         let gorunum = WKWebView(frame: .zero, configuration: ayar)
         gorunum.navigationDelegate = self
@@ -84,10 +85,30 @@ final class AnaGorunumDenetleyici: UIViewController {
         // underPageBackgroundColor verilmez: WebKit sayfanın kendi zeminini kullanır (theme-color'sız sayfalarda üst şerit)
         gorunum.allowsBackForwardNavigationGestures = false
         gorunum.allowsLinkPreview = false
+        gorunum.scrollView.bouncesZoom = false
         gorunum.isInspectable = Ayarlar.incelenebilir || denemeModu != nil
         gorunum.accessibilityIdentifier = "readcrewWeb"
         return gorunum
     }
+
+    /// Uygulamada iki parmakla yakınlaştırma (ve çift dokunarak büyütme) olmasın: sayfanın viewport'una
+    /// maximum-scale=1, user-scalable=no eklenir, öbür değerleri (viewport-fit=cover…) kalır. Yazı boyu Readcrew'un
+    /// kendi ayarından (Aa) büyütülür. WKWebView bu sınırlara uyar (ignoresViewportScaleLimits kapalı).
+    static let yakinlastirmaYok = """
+    (function () {
+      var m = document.querySelector('meta[name="viewport"]');
+      if (!m) {
+        m = document.createElement('meta');
+        m.name = 'viewport';
+        m.content = 'width=device-width, initial-scale=1';
+        (document.head || document.documentElement).appendChild(m);
+      }
+      var c = (m.getAttribute('content') || '').split(',').map(function (s) { return s.trim(); })
+        .filter(function (s) { return s && !/^(maximum-scale|minimum-scale|user-scalable)\\s*=/i.test(s); });
+      c.push('maximum-scale=1', 'user-scalable=no');
+      m.setAttribute('content', c.join(', '));
+    })();
+    """
 
     func yukle(adres: URL) {
         hataEkraniniKaldir()

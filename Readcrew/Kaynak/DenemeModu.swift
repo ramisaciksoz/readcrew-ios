@@ -45,6 +45,7 @@ final class DenemeModu {
                 "tur": self.tur,
                 "surum": Ayarlar.surum,
                 "zaman": ISO8601DateFormatter().string(from: Date()),
+                "yakinlastirma": ["en_az": Double(gorunum.scrollView.minimumZoomScale), "en_cok": Double(gorunum.scrollView.maximumZoomScale)],
             ]
             switch sonuc {
             case let .success(deger):
@@ -72,6 +73,7 @@ final class DenemeModu {
     r.ua = navigator.userAgent;
     r.uaEki = /ReadcrewUygulama\\/\\S+ \\((android|ios)\\)/.test(navigator.userAgent);
     r.adres = location.href;
+    r.viewport = (document.querySelector('meta[name="viewport"]') || {}).content || '';
     r.baslik = document.title;
     const K = window.ReadcrewUygulama;
     const simgeDeseni = /^data:image\\/(png|svg\\+xml|webp);base64,[A-Za-z0-9+/=]+$/;
