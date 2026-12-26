@@ -1,4 +1,6 @@
 import AuthenticationServices
+import UIKit
+import WebKit
 import XCTest
 @testable import Readcrew
 
@@ -98,6 +100,22 @@ final class KopruTestleri: XCTestCase {
         let betik = AnaGorunumDenetleyici.yakinlastirmaYok
         XCTAssertTrue(betik.contains("user-scalable=no"))
         XCTAssertTrue(betik.contains("maximum-scale=1"))
+    }
+
+    func testKabuktaYakinlastirmaKapali() {
+        let kaydirma = UIScrollView()
+        kaydirma.minimumZoomScale = 1
+        kaydirma.maximumZoomScale = 3
+        kaydirma.alwaysBounceHorizontal = true
+        AnaGorunumDenetleyici.yakinlastirmayiKapat(kaydirma)
+        XCTAssertFalse(kaydirma.bouncesZoom)
+        XCTAssertFalse(kaydirma.alwaysBounceHorizontal)
+        XCTAssertNotEqual(kaydirma.pinchGestureRecognizer?.isEnabled, true)
+
+        let web = WKWebView(frame: CGRect(x: 0, y: 0, width: 300, height: 600))
+        AnaGorunumDenetleyici.yakinlastirmayiKapat(web.scrollView)
+        XCTAssertFalse(web.scrollView.bouncesZoom)
+        XCTAssertNotEqual(web.scrollView.pinchGestureRecognizer?.isEnabled, true)
     }
 
     func testJson() {

@@ -85,7 +85,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         // underPageBackgroundColor verilmez: WebKit sayfanın kendi zeminini kullanır (theme-color'sız sayfalarda üst şerit)
         gorunum.allowsBackForwardNavigationGestures = false
         gorunum.allowsLinkPreview = false
-        gorunum.scrollView.bouncesZoom = false
+        AnaGorunumDenetleyici.yakinlastirmayiKapat(gorunum.scrollView)
         gorunum.isInspectable = Ayarlar.incelenebilir || denemeModu != nil
         gorunum.accessibilityIdentifier = "readcrewWeb"
         return gorunum
@@ -109,6 +109,14 @@ final class AnaGorunumDenetleyici: UIViewController {
       m.setAttribute('content', c.join(', '));
     })();
     """
+
+    /// Kabukta da: iki parmakla büyütme ve iki parmakla yana çekip bırakınca yerine oturma olmasın. WebKit sayfa
+    /// değişince kaydırma görünümünü yeniden ayarlayabildiği için her sayfa açılışında yeniden uygulanır.
+    static func yakinlastirmayiKapat(_ kaydirma: UIScrollView) {
+        kaydirma.bouncesZoom = false
+        kaydirma.alwaysBounceHorizontal = false
+        kaydirma.pinchGestureRecognizer?.isEnabled = false
+    }
 
     func yukle(adres: URL) {
         hataEkraniniKaldir()
@@ -277,6 +285,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         hataEkraniniKaldir()
+        AnaGorunumDenetleyici.yakinlastirmayiKapat(webView.scrollView)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.yukleniyorKaldir() }
     }
 
@@ -284,6 +293,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
         yukleniyorKaldir()
         hataEkraniniKaldir()
         renkleriGuncelle()
+        AnaGorunumDenetleyici.yakinlastirmayiKapat(webView.scrollView)
         denemeModu?.sayfaYuklendi(self)
     }
 

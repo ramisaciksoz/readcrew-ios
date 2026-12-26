@@ -45,7 +45,13 @@ final class DenemeModu {
                 "tur": self.tur,
                 "surum": Ayarlar.surum,
                 "zaman": ISO8601DateFormatter().string(from: Date()),
-                "yakinlastirma": ["en_az": Double(gorunum.scrollView.minimumZoomScale), "en_cok": Double(gorunum.scrollView.maximumZoomScale)],
+                "yakinlastirma": [
+                    "en_az": Double(gorunum.scrollView.minimumZoomScale),
+                    "en_cok": Double(gorunum.scrollView.maximumZoomScale),
+                    "kistirma": gorunum.scrollView.pinchGestureRecognizer.map { $0.isEnabled ? "acik" : "kapali" } ?? "yok",
+                    "yatay_esneme": gorunum.scrollView.alwaysBounceHorizontal,
+                    "buyutme_esnemesi": gorunum.scrollView.bouncesZoom,
+                ] as [String: Any],
             ]
             switch sonuc {
             case let .success(deger):
