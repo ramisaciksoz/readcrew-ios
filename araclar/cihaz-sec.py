@@ -3,6 +3,7 @@ import re
 import sys
 
 tur = sys.argv[1] if len(sys.argv) > 1 else "iPhone"
+desen_istek = sys.argv[2] if len(sys.argv) > 2 else None  # örn. "Pro$": Pro Max değil, Pro (Apple'ın zorunlu orta boyu)
 veri = json.load(sys.stdin)
 
 
@@ -31,7 +32,9 @@ if not adaylar:
 en_yeni = max(a[0] for a in adaylar)
 adaylar = [a for a in adaylar if a[0] == en_yeni]
 
-if tur == "iPhone":
+if desen_istek:
+    tercihler = [desen_istek]
+elif tur == "iPhone":
     tercihler = [r"Pro Max", r"Pro", r"."]
 else:
     tercihler = [r"iPad Pro 13", r"iPad Pro", r"iPad Air", r"."]

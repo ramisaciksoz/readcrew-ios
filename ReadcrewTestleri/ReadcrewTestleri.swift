@@ -102,6 +102,12 @@ final class KopruTestleri: XCTestCase {
         XCTAssertTrue(betik.contains("maximum-scale=1"))
     }
 
+    func testVitrinKipiTanimi() {
+        XCTAssertTrue(DenemeModu(tur: "vitrin", yol: "/oku?vitrin=kitaplik&dil=tr&tema=koyu").vitrinMi)
+        XCTAssertFalse(DenemeModu(tur: "canli").vitrinMi)
+        XCTAssertEqual(DenemeModu.vitrinEnCokDeneme, 80)
+    }
+
     func testKabuktaYakinlastirmaKapali() {
         let kaydirma = UIScrollView()
         kaydirma.minimumZoomScale = 1

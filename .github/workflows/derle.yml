@@ -11,6 +11,8 @@ on:
       - "magaza/**"
       - ".github/workflows/testflight.yml"
       - ".github/workflows/magaza.yml"
+      - ".github/workflows/ekran.yml"
+      - "araclar/ekran-goruntusu.sh"
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,59 @@
+name: Ekran görüntüleri
+
+on:
+  workflow_dispatch:
+    inputs:
+      ekranlar:
+        description: "Vitrin ekranları, sırayla"
+        required: false
+        default: "kitaplik kelime cumle dinle sohbet pratik ilerleme"
+      diller:
+        description: "tr en"
+        required: false
+        default: "tr en"
+      tema:
+        description: "koyu | acik"
+        required: false
+        default: "koyu"
+      cihazlar:
+        description: "iphone63 ipad13 (iphone69 isteğe bağlı)"
+        required: false
+        default: "iphone63 ipad13"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ekran
+  cancel-in-progress: true
+
+jobs:
+  ekran:
+    runs-on: xcode-27  # LiveInk'le aynı; açık depoda ücretsiz standart makine
+    timeout-minutes: 60
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: XcodeGen
+        run: brew install xcodegen
+
+      - name: Proje dosyası
+        run: xcodegen generate
+
+      - name: Vitrin ekranlarını çek
+        env:
+          EKRANLAR: ${{ inputs.ekranlar }}
+          DILLER: ${{ inputs.diller }}
+          TEMA: ${{ inputs.tema }}
+          CIHAZ_TURLERI: ${{ inputs.cihazlar }}
+        run: bash araclar/ekran-goruntusu.sh
+
+      - name: Sonuçları ci-sonuc dalına yaz
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ON_EK: ekran
+        run: bash araclar/ci-sonuc-gonder.sh

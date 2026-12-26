@@ -29,9 +29,18 @@ final class DenemeModu {
         olaylar.append(["olay": olay, "deger": deger])
     }
 
+    /// Mağaza görüntüsü için vitrin kipi (`-readcrewTur vitrin`): ölçüm betiği çalışmaz (dışarı açma, pencere yok);
+    /// sayfa `data-vitrin-hazir="1"` diyene kadar beklenir, sonra kısa bir kayıt yazılır (görüntüyü betik alır).
+    var vitrinMi: Bool { tur.hasPrefix("vitrin") }
+    static let vitrinEnCokDeneme = 80 // 80 × 0,5 sn = 40 sn
+
     func sayfaYuklendi(_ denetleyici: AnaGorunumDenetleyici) {
         guard !calisti else { return }
         calisti = true
+        if vitrinMi {
+            vitrinBekle(denetleyici, deneme: 0)
+            return
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self, weak denetleyici] in
             guard let self = self, let gorunum = denetleyici?.webView else { return }
             self.olc(gorunum)
@@ -59,6 +68,47 @@ final class DenemeModu {
             case let .failure(hata):
                 kayit["hata"] = String(describing: hata)
             }
+            kayit["olaylar"] = self.olaylar
+            self.yaz(kayit)
+        }
+    }
+
+    private func vitrinBekle(_ denetleyici: AnaGorunumDenetleyici, deneme: Int) {
+        guard let gorunum = denetleyici.webView else { return }
+        gorunum.evaluateJavaScript("document.documentElement.dataset.vitrinHazir === '1'") { [weak self, weak denetleyici] sonuc, _ in
+            guard let self = self, let denetleyici = denetleyici else { return }
+            let hazir = (sonuc as? Bool) == true
+            if hazir || deneme >= DenemeModu.vitrinEnCokDeneme {
+                // Çizim ve yazı tipleri otursun diye kısa bir pay.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self, weak denetleyici] in
+                    self?.vitrinYaz(denetleyici?.webView, hazir: hazir, bekleme: Double(deneme) * 0.5)
+                }
+            } else {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self, weak denetleyici] in
+                    guard let denetleyici = denetleyici else { return }
+                    self?.vitrinBekle(denetleyici, deneme: deneme + 1)
+                }
+            }
+        }
+    }
+
+    private func vitrinYaz(_ gorunum: WKWebView?, hazir: Bool, bekleme: Double) {
+        var kayit: [String: Any] = [
+            "tur": tur,
+            "vitrin_hazir": hazir,
+            "bekleme_sn": bekleme,
+            "surum": Ayarlar.surum,
+            "zaman": ISO8601DateFormatter().string(from: Date()),
+        ]
+        let betik = "JSON.stringify({adres: location.href, gen: innerWidth, yuk: innerHeight, dpr: devicePixelRatio, sinif: document.documentElement.className})"
+        guard let gorunum = gorunum else {
+            kayit["olaylar"] = olaylar
+            yaz(kayit)
+            return
+        }
+        gorunum.evaluateJavaScript(betik) { [weak self] sonuc, _ in
+            guard let self = self else { return }
+            if let metin = sonuc as? String { kayit["sayfa"] = metin }
             kayit["olaylar"] = self.olaylar
             self.yaz(kayit)
         }
