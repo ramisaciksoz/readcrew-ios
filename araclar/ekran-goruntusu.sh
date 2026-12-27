@@ -68,6 +68,7 @@ cek() {
   if [ -f "$kayit" ]; then
     cp "$kayit" "$SONUC/$ad-$dil-$sira.json"
     grep -q '"vitrin_hazir" : true' "$kayit" || echo "$ad-$dil-$sira ($ekran): sayfa hazır demedi" >> "$SONUC/UYARI.txt"
+    grep -q '"vitrin_hata"' "$kayit" && echo "$ad-$dil-$sira ($ekran): sayfa hata dedi (görüntüyü kullanma)" >> "$SONUC/UYARI.txt"
   else
     echo "$ad-$dil-$sira ($ekran): kayıt gelmedi ($EN_COK_BEKLE sn)" >> "$SONUC/UYARI.txt"
   fi

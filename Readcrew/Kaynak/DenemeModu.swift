@@ -100,7 +100,7 @@ final class DenemeModu {
             "surum": Ayarlar.surum,
             "zaman": ISO8601DateFormatter().string(from: Date()),
         ]
-        let betik = "JSON.stringify({adres: location.href, gen: innerWidth, yuk: innerHeight, dpr: devicePixelRatio, sinif: document.documentElement.className})"
+        let betik = "JSON.stringify({adres: location.href, gen: innerWidth, yuk: innerHeight, dpr: devicePixelRatio, sinif: document.documentElement.className, hata: document.documentElement.dataset.vitrinHata || ''})"
         guard let gorunum = gorunum else {
             kayit["olaylar"] = olaylar
             yaz(kayit)
@@ -108,7 +108,15 @@ final class DenemeModu {
         }
         gorunum.evaluateJavaScript(betik) { [weak self] sonuc, _ in
             guard let self = self else { return }
-            if let metin = sonuc as? String { kayit["sayfa"] = metin }
+            if let metin = sonuc as? String {
+                kayit["sayfa"] = metin
+                // Sayfa bir şey ters gidince data-vitrin-hata koyar: o görüntü kullanılmaz.
+                if let veri = metin.data(using: .utf8),
+                   let sayfa = (try? JSONSerialization.jsonObject(with: veri)) as? [String: Any],
+                   let hata = sayfa["hata"] as? String, !hata.isEmpty {
+                    kayit["vitrin_hata"] = hata
+                }
+            }
             kayit["olaylar"] = self.olaylar
             self.yaz(kayit)
         }
