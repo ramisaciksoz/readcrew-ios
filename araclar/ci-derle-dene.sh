@@ -119,7 +119,7 @@ dene() {
   for dosya in "$veri"/Documents/deneme-*.json; do
     [ -f "$dosya" ] && cp "$dosya" "$SONUC/$etiket-$(basename "$dosya")"
   done
-  xcrun simctl spawn "$cihaz" log show --last 20m --style compact --predicate "subsystem == \"$PAKET\"" > "$SONUC/$etiket-gunluk.txt" 2>&1 || true
+  xcrun simctl spawn "$cihaz" log show --last 20m --info --debug --style compact --predicate "subsystem == \"$PAKET\"" > "$SONUC/$etiket-gunluk.txt" 2>&1 || true
   xcrun simctl shutdown "$cihaz" >/dev/null 2>&1 || true
 }
 

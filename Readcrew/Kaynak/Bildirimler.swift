@@ -14,6 +14,7 @@ final class Bildirimler: NSObject {
     static let paylasilan = Bildirimler()
     static let olayAdi = "readcrew-bildirim"
     static let kayitBeklemeSuresi: TimeInterval = 20  // FID bu sürede gelmezse "kayıt gecikti"; FID sonra olayla gelir
+    static let durumBeklemeSuresi: TimeInterval = 4  // bildirim merkezi geç kalırsa durum() bilinen son durumu verir
     static let izinliYollar: Set<String> = ["/oku", "/"]  // dokunulan bildirim yalnız bunları açar (? ve # serbest)
 
     /// GoogleService-Info.plist depoda değil: bulut derlemede GitHub'daki gizli bilgiden yazılır
@@ -30,6 +31,7 @@ final class Bildirimler: NSObject {
     private var fidBekleyenler: [(String?) -> Void] = []
     private var bekleyenAdres: URL?  // görünüm kurulmadan dokunulan bildirimin adresi
     private var sahnedenAcilan: String?  // uygulamayı açan bildirim (adresi iki kez yüklenmesin)
+    private var sonIzin: String?  // bildirim merkezinden son okunan izin
 
     private var acik: Bool {
         get { kayit.bool(forKey: "readcrewBildirimAcik") }
@@ -95,11 +97,19 @@ final class Bildirimler: NSObject {
     // MARK: - Köprünün yöntemleri
 
     func durum(_ bitti: @escaping ([String: Any]) -> Void) {
+        let cevap = TekCevap(bitti)
         UNUserNotificationCenter.current().getNotificationSettings { ayarlar in
             let izin = Bildirimler.izinAdi(ayarlar.authorizationStatus)
             DispatchQueue.main.async {
-                bitti(Bildirimler.durumSozlugu(izin: izin, acik: self.acik, fid: self.sonFid))
+                self.sonIzin = izin
+                cevap.ver(Bildirimler.durumSozlugu(izin: izin, acik: self.acik, fid: self.sonFid))
             }
+        }
+        // Bildirim merkezi geç kalırsa sayfa beklemesin (sitenin sınırı 10 sn): bilinen son durum gider.
+        DispatchQueue.main.asyncAfter(deadline: .now() + Bildirimler.durumBeklemeSuresi) {
+            guard cevap.bekliyor else { return }
+            self.gunluk.error("bildirim ayarları zamanında okunamadı; bilinen son durum verildi")
+            cevap.ver(Bildirimler.durumSozlugu(izin: self.sonIzin ?? "sorulmadi", acik: self.acik, fid: self.sonFid))
         }
     }
 
@@ -287,6 +297,8 @@ private final class TekCevap {
     private var bitti: (([String: Any]) -> Void)?
 
     init(_ bitti: @escaping ([String: Any]) -> Void) { self.bitti = bitti }
+
+    var bekliyor: Bool { bitti != nil }
 
     func ver(_ sonuc: [String: Any]) {
         bitti?(sonuc)

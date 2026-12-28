@@ -47,9 +47,20 @@ final class DenemeModu {
         }
     }
 
+    static let olcumEnCokSure: TimeInterval = 25  // ölçüm bitmezse o ana kadarki kayıt yine yazılır
+
     private func olc(_ gorunum: WKWebView) {
+        var yazildi = false
+        // Ölçüm betiği bir yerde takılırsa (cevap vermeyen köprü yöntemi) sonuç yine yazılsın: neyin takıldığı görünür.
+        DispatchQueue.main.asyncAfter(deadline: .now() + DenemeModu.olcumEnCokSure) { [weak self] in
+            guard let self = self, !yazildi else { return }
+            yazildi = true
+            self.yaz(["tur": self.tur, "surum": Ayarlar.surum, "zaman": ISO8601DateFormatter().string(from: Date()),
+                      "hata": "olcum-bitmedi (\(Int(DenemeModu.olcumEnCokSure)) sn)", "olaylar": self.olaylar])
+        }
         gorunum.callAsyncJavaScript(DenemeModu.olcumBetigi, arguments: ["tur": tur], in: nil, in: .page) { [weak self] sonuc in
-            guard let self = self else { return }
+            guard let self = self, !yazildi else { return }
+            yazildi = true
             var kayit: [String: Any] = [
                 "tur": self.tur,
                 "surum": Ayarlar.surum,
@@ -134,6 +145,7 @@ final class DenemeModu {
 
     static let olcumBetigi = """
     const r = {};
+    const zamanli = (p, ms = 5000) => Promise.race([Promise.resolve(p), new Promise(res => setTimeout(() => res('zaman-asimi'), ms))]);
     r.ua = navigator.userAgent;
     r.uaEki = /ReadcrewUygulama\\/\\S+ \\((android|ios)\\)/.test(navigator.userAgent);
     r.adres = location.href;
@@ -145,15 +157,15 @@ final class DenemeModu {
       platform: K.platform, surum: K.surum, yontemler: Object.keys(K), donmus: Object.isFrozen(K),
       simgeler: K.simgeler ? Object.fromEntries(Object.entries(K.simgeler).map(([a, v]) => [a, { uzunluk: String(v).length, gecerli: simgeDeseni.test(v) }])) : null
     } : null;
-    try { r.kopruDene = (K && K._dene) ? await K._dene('merhaba') : 'yok'; } catch (e) { r.kopruDene = 'HATA: ' + e; }
-    try { r.bildirimJetonu = K ? await K.bildirimJetonu() : 'yok'; } catch (e) { r.bildirimJetonu = 'HATA: ' + e; }
+    try { r.kopruDene = (K && K._dene) ? await zamanli(K._dene('merhaba')) : 'yok'; } catch (e) { r.kopruDene = 'HATA: ' + e; }
+    try { r.bildirimJetonu = K ? await zamanli(K.bildirimJetonu()) : 'yok'; } catch (e) { r.bildirimJetonu = 'HATA: ' + e; }
     try {
-      r.bildirim = (K && K.bildirim) ? { yontemler: Object.keys(K.bildirim), donmus: Object.isFrozen(K.bildirim), durum: await K.bildirim.durum(), ayarlar: await K.bildirim.ayarlar() } : 'yok';
+      r.bildirim = (K && K.bildirim) ? { yontemler: Object.keys(K.bildirim), donmus: Object.isFrozen(K.bildirim), durum: await zamanli(K.bildirim.durum()), ayarlar: await zamanli(K.bildirim.ayarlar()) } : 'yok';
     } catch (e) { r.bildirim = 'HATA: ' + e; }
     r.sesKancasi = { kurulu: window.__readcrewSesKancasi === true, oynat: String(HTMLMediaElement.prototype.play).indexOf('[native code]') < 0, konus: !!(window.speechSynthesis && String(Object.getPrototypeOf(speechSynthesis).speak).indexOf('[native code]') < 0) };
-    try { r.disAcGecersiz = K ? await K.disAc('javascript:alert(1)') : 'yok'; } catch (e) { r.disAcGecersiz = 'HATA: ' + e; }
-    try { r.disAc = K ? await K.disAc('https://example.com/kopru') : 'yok'; } catch (e) { r.disAc = 'HATA: ' + e; }
-    try { r.googleBosIstemci = K ? await K.googleGiris({}) : 'yok'; } catch (e) { r.googleBosIstemci = 'HATA: ' + e; }
+    try { r.disAcGecersiz = K ? await zamanli(K.disAc('javascript:alert(1)')) : 'yok'; } catch (e) { r.disAcGecersiz = 'HATA: ' + e; }
+    try { r.disAc = K ? await zamanli(K.disAc('https://example.com/kopru')) : 'yok'; } catch (e) { r.disAc = 'HATA: ' + e; }
+    try { r.googleBosIstemci = K ? await zamanli(K.googleGiris({})) : 'yok'; } catch (e) { r.googleBosIstemci = 'HATA: ' + e; }
     const dugme = (secici) => { const d = document.querySelector(secici); if (!d) return null; const img = d.querySelector('img'); return { gorunur: !!(d.offsetWidth || d.offsetHeight), yazi: (d.textContent || '').trim(), simge: img ? img.src.slice(0, 22) : '' }; };
     r.girisDugmeleri = { google: dugme('.gr-uyg-google'), apple: dugme('.gr-uyg-apple'), gisBetigi: !!document.querySelector('script[src*="accounts.google.com/gsi"]'), appleBetigi: !!document.querySelector('script[src*="appleid.cdn-apple.com"]') };
     r.swApi = 'serviceWorker' in navigator;
@@ -165,7 +177,7 @@ final class DenemeModu {
       } catch (e) { r.swKayit = 'HATA: ' + e; }
     }
     r.cacheApi = 'caches' in window;
-    if (r.cacheApi) { try { r.cacheAdlari = await caches.keys(); } catch (e) { r.cacheAdlari = 'HATA: ' + e; } }
+    if (r.cacheApi) { try { r.cacheAdlari = await zamanli(caches.keys()); } catch (e) { r.cacheAdlari = 'HATA: ' + e; } }
     r.indexedDB = typeof indexedDB;
     try { localStorage.setItem('rcDeneme', '1'); r.localStorage = localStorage.getItem('rcDeneme') === '1'; localStorage.removeItem('rcDeneme'); } catch (e) { r.localStorage = 'HATA: ' + e; }
     r.ekran = { gen: innerWidth, yuk: innerHeight, dpr: devicePixelRatio };
