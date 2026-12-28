@@ -43,6 +43,11 @@ if [ -z "$IPHONE" ]; then
   exit 1
 fi
 
+echo "== Ses betiği (sahte WebKit ortamında) =="
+DURUM_SES=0
+node araclar/ses-betigi-dene.js > "$SONUC/ses-betigi.txt" 2>&1 || DURUM_SES=$?
+cat "$SONUC/ses-betigi.txt"
+
 echo "== Birim testleri =="
 xcodebuild test \
   -project Readcrew.xcodeproj -scheme Readcrew \
@@ -134,7 +139,7 @@ if [ -n "$IPAD" ]; then
   dene "$IPAD" ipad $IPAD_DENEMELER
 fi
 
-echo "derleme=$DURUM_DERLEME test=$DURUM_TEST paket=$DURUM_PAKET" > "$SONUC/OZET.txt"
+echo "derleme=$DURUM_DERLEME test=$DURUM_TEST paket=$DURUM_PAKET ses=$DURUM_SES" > "$SONUC/OZET.txt"
 ls -la "$SONUC"
-[ "$DURUM_TEST" -eq 0 ] && [ "$DURUM_PAKET" -eq 0 ] || exit 1
+[ "$DURUM_TEST" -eq 0 ] && [ "$DURUM_PAKET" -eq 0 ] && [ "$DURUM_SES" -eq 0 ] || exit 1
 exit 0

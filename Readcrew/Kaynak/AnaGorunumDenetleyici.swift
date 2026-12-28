@@ -78,7 +78,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         let betik = Kopru.betik(simgeler: Simgeler.hepsi(), denemeModu: denemeModu != nil)
         icerik.addUserScript(WKUserScript(source: betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         icerik.addUserScript(WKUserScript(source: AnaGorunumDenetleyici.yakinlastirmaYok, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
-        icerik.add(sesUyarisi, contentWorld: .page, name: SesUyarisi.ad)  // ses kısıkken çalma: "Sesin kapalı" bandı
+        icerik.add(sesUyarisi, contentWorld: .page, name: SesUyarisi.ad)  // ses kapalıyken uyarı ve bekleme
         icerik.addUserScript(WKUserScript(source: SesUyarisi.betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
 
         let gorunum = WKWebView(frame: .zero, configuration: ayar)
@@ -299,6 +299,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
         hataEkraniniKaldir()
         renkleriGuncelle()
         AnaGorunumDenetleyici.yakinlastirmayiKapat(webView.scrollView)
+        sesUyarisi.sayfaYuklendi()  // yeni sayfadaki ses betiğine kabuğun bildiği ses durumu
         denemeModu?.sayfaYuklendi(self)
     }
 

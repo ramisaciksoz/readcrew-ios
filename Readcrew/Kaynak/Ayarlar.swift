@@ -68,7 +68,14 @@ enum Metin {
         (Locale.preferredLanguages.first ?? "tr").lowercased().hasPrefix("tr")
     }
 
+    static var almancaMi: Bool {
+        (Locale.preferredLanguages.first ?? "").lowercased().hasPrefix("de")
+    }
+
     static func sec(tr: String, en: String) -> String { turkceMi ? tr : en }
+
+    /// Almancası verilmişse Almanca cihazda o (sitenin de Almanca arayüzü var); yoksa Türkçe ya da İngilizce.
+    static func sec(tr: String, en: String, de: String) -> String { turkceMi ? tr : (almancaMi ? de : en) }
 }
 
 extension UIColor {

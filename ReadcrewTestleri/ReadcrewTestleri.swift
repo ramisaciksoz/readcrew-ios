@@ -216,32 +216,43 @@ final class BildirimTestleri: XCTestCase {
 final class SesUyarisiTestleri: XCTestCase {
     func testBetik() {
         let betik = SesUyarisi.betik
-        for parca in ["window.webkit.messageHandlers.readcrewSes", "HTMLMediaElement", "speechSynthesis", "data:audio", "__readcrewSesKancasi"] {
+        for parca in ["window.webkit.messageHandlers.readcrewSes", "HTMLMediaElement", "speechSynthesis", "data:audio",
+                      "__readcrewSesKancasi", "__readcrewSes", "playbackRate = 0", "readcrew-ses", "cancelable: true", "1500"] {
             XCTAssertTrue(betik.contains(parca), parca)
         }
+        XCTAssertFalse(betik.contains("__KANAL__"))
     }
 
-    func testYalnizTamamenKisikken() {
+    func testSesDuzeyi() {
         XCTAssertTrue(SesUyarisi.kapaliMi(0))
         XCTAssertFalse(SesUyarisi.kapaliMi(0.0625))  // en kısık açık seviye (16'da 1)
-        XCTAssertFalse(SesUyarisi.kapaliMi(1))
+        XCTAssertTrue(SesUyarisi.cokKisikMi(0.0625))
+        XCTAssertTrue(SesUyarisi.cokKisikMi(0.1))
+        XCTAssertFalse(SesUyarisi.cokKisikMi(0))
+        XCTAssertFalse(SesUyarisi.cokKisikMi(0.5))
     }
 
-    func testBantSikSikCikmaz() {
-        let simdi = Date()
-        XCTAssertTrue(SesUyarisi.gosterilsinMi(simdi: simdi, sonGosterim: nil, bantAcik: false))
-        XCTAssertFalse(SesUyarisi.gosterilsinMi(simdi: simdi, sonGosterim: nil, bantAcik: true))
-        XCTAssertFalse(SesUyarisi.gosterilsinMi(simdi: simdi, sonGosterim: simdi.addingTimeInterval(-5), bantAcik: false))
-        XCTAssertTrue(SesUyarisi.gosterilsinMi(simdi: simdi, sonGosterim: simdi.addingTimeInterval(-16), bantAcik: false))
+    func testDurumBetigi() {
+        XCTAssertEqual(SesUyarisi.durumBetigi(kapali: true), "window.__readcrewSes && window.__readcrewSes(true)")
+        XCTAssertEqual(SesUyarisi.durumBetigi(kapali: false), "window.__readcrewSes && window.__readcrewSes(false)")
     }
 
-    func testBant() {
-        let yazi = SesUyarisi.metin
-        XCTAssertFalse(yazi.baslik.isEmpty)
-        XCTAssertFalse(yazi.aciklama.isEmpty)
+    func testBantYazilari() {
+        for tur in [SesUyarisi.Bant.bekliyor, .uyari, .cokKisik] {
+            let yazi = SesUyarisi.metin(tur)
+            XCTAssertFalse(yazi.baslik.isEmpty)
+            XCTAssertFalse(yazi.aciklama.isEmpty)
+        }
+        XCTAssertNotEqual(SesUyarisi.metin(.bekliyor).aciklama, SesUyarisi.metin(.uyari).aciklama)
+        XCTAssertEqual(SesUyarisi.gorunmeSuresi, 8)
         let bant = SesBandi(baslik: "A", aciklama: "B") {}
         XCTAssertEqual(bant.accessibilityLabel, "A. B")
-        XCTAssertEqual(bant.accessibilityIdentifier, "sesBandi")
+        bant.guncelle(baslik: "C", aciklama: "D")
+        XCTAssertEqual(bant.accessibilityLabel, "C. D")
+    }
+
+    func testSecDilleri() {
+        XCTAssertFalse(Metin.sec(tr: "a", en: "b", de: "c").isEmpty)
     }
 }
 
