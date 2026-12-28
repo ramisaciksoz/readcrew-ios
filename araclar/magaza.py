@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """App Store Connect (API anahtarıyla): mağaza bilgilerini okur, yazar, incelemeye gönderir. (LiveInk'ten, aynı yol.)
 
-Kullanım:  magaza.py oku | yaz | gonder <derleme-no> | yetenek
+Kullanım:  magaza.py oku | yaz | gonder <derleme-no> | yetenek | surum <x.y>
+           (surum: mağazada yeni sürümü açar, ör. 1.1; açık bir sürüm varsa dokunmaz)
            (yetenek: uygulama kimliğinin yeteneklerini yazar, bildirim (PUSH_NOTIFICATIONS) kapalıysa açar)
 Gizli bilgiler yalnız ortam değişkeninden gelir: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (GitHub Secrets).
 Çıktıya (sonuc/) gizli bilgi, inceleme iletişim bilgisi ya da deneme hesabının şifresi yazılmaz.
@@ -357,6 +358,25 @@ def gonder(derleme_no):
     yaz_gunluk('İncelemeye gönderildi', d, (v.get('data') or {}).get('attributes'))
 
 
+# ---------------------------------------------------------------- surum
+def surum_ac(numara):
+    app = uygulama()
+    aid = app['id']
+    surumler = hepsi(f'/v1/apps/{aid}/appStoreVersions?filter[platform]=IOS')
+    for s in surumler:
+        a = s['attributes']
+        yaz_gunluk('Sürüm', a.get('versionString'), a.get('appStoreState') or a.get('appVersionState'))
+    if any(s['attributes'].get('versionString') == numara for s in surumler):
+        yaz_gunluk(numara, 'zaten var')
+        return
+    d, v = istek('POST', '/v1/appStoreVersions', {'data': {'type': 'appStoreVersions',
+                                                           'attributes': {'platform': 'IOS', 'versionString': numara},
+                                                           'relationships': {'app': {'data': {'type': 'apps', 'id': aid}}}}})
+    yaz_gunluk(numara, 'açıldı' if d < 400 else f'AÇILAMADI ({d})', ((v.get('data') or {}).get('attributes') or {}).get('appStoreState', ''))
+    if d >= 400:
+        sys.exit(1)
+
+
 # ---------------------------------------------------------------- yetenek
 GEREKEN_YETENEKLER = ['PUSH_NOTIFICATIONS']  # bildirimler (aps-environment); öbürleri 1.0'dan beri açık
 
@@ -393,7 +413,9 @@ if __name__ == '__main__':
             gonder(sys.argv[2])
         elif islem == 'yetenek':
             yetenek()
+        elif islem == 'surum':
+            surum_ac(sys.argv[2])
         else:
-            sys.exit('islem: oku | yaz | gonder <derleme-no> | yetenek')
+            sys.exit('islem: oku | yaz | gonder <derleme-no> | yetenek | surum <x.y>')
     finally:
         (SONUC / f'{islem}.txt').write_text('\n'.join(gunluk))

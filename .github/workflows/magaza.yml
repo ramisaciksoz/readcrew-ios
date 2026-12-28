@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       islem:
-        description: "oku | yaz | gonder | yetenek"
+        description: "oku | yaz | gonder | yetenek | surum"
         required: true
         default: "oku"
       derleme:
-        description: "gonder için derleme no (ör. 4.1)"
+        description: "gonder: derleme no (ör. 4.1); surum: sürüm (ör. 1.1)"
         required: false
         default: ""
       ekran:
