@@ -213,6 +213,38 @@ final class BildirimTestleri: XCTestCase {
     }
 }
 
+final class SesUyarisiTestleri: XCTestCase {
+    func testBetik() {
+        let betik = SesUyarisi.betik
+        for parca in ["window.webkit.messageHandlers.readcrewSes", "HTMLMediaElement", "speechSynthesis", "data:audio", "__readcrewSesKancasi"] {
+            XCTAssertTrue(betik.contains(parca), parca)
+        }
+    }
+
+    func testYalnizTamamenKisikken() {
+        XCTAssertTrue(SesUyarisi.kapaliMi(0))
+        XCTAssertFalse(SesUyarisi.kapaliMi(0.0625))  // en kısık açık seviye (16'da 1)
+        XCTAssertFalse(SesUyarisi.kapaliMi(1))
+    }
+
+    func testBantSikSikCikmaz() {
+        let simdi = Date()
+        XCTAssertTrue(SesUyarisi.gosterilsinMi(simdi: simdi, sonGosterim: nil, bantAcik: false))
+        XCTAssertFalse(SesUyarisi.gosterilsinMi(simdi: simdi, sonGosterim: nil, bantAcik: true))
+        XCTAssertFalse(SesUyarisi.gosterilsinMi(simdi: simdi, sonGosterim: simdi.addingTimeInterval(-5), bantAcik: false))
+        XCTAssertTrue(SesUyarisi.gosterilsinMi(simdi: simdi, sonGosterim: simdi.addingTimeInterval(-16), bantAcik: false))
+    }
+
+    func testBant() {
+        let yazi = SesUyarisi.metin
+        XCTAssertFalse(yazi.baslik.isEmpty)
+        XCTAssertFalse(yazi.aciklama.isEmpty)
+        let bant = SesBandi(baslik: "A", aciklama: "B") {}
+        XCTAssertEqual(bant.accessibilityLabel, "A. B")
+        XCTAssertEqual(bant.accessibilityIdentifier, "sesBandi")
+    }
+}
+
 final class AppleGirisTestleri: XCTestCase {
     func testNonce() {
         let izinli = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")

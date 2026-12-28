@@ -150,6 +150,7 @@ final class DenemeModu {
     try {
       r.bildirim = (K && K.bildirim) ? { yontemler: Object.keys(K.bildirim), donmus: Object.isFrozen(K.bildirim), durum: await K.bildirim.durum(), ayarlar: await K.bildirim.ayarlar() } : 'yok';
     } catch (e) { r.bildirim = 'HATA: ' + e; }
+    r.sesKancasi = { kurulu: window.__readcrewSesKancasi === true, oynat: String(HTMLMediaElement.prototype.play).indexOf('[native code]') < 0, konus: !!(window.speechSynthesis && String(Object.getPrototypeOf(speechSynthesis).speak).indexOf('[native code]') < 0) };
     try { r.disAcGecersiz = K ? await K.disAc('javascript:alert(1)') : 'yok'; } catch (e) { r.disAcGecersiz = 'HATA: ' + e; }
     try { r.disAc = K ? await K.disAc('https://example.com/kopru') : 'yok'; } catch (e) { r.disAc = 'HATA: ' + e; }
     try { r.googleBosIstemci = K ? await K.googleGiris({}) : 'yok'; } catch (e) { r.googleBosIstemci = 'HATA: ' + e; }

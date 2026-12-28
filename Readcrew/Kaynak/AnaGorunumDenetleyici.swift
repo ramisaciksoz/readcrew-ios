@@ -8,6 +8,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     private(set) var webView: WKWebView!
     private let ilkAdres: URL
     private let kopru = Kopru()
+    private let sesUyarisi = SesUyarisi()
     private let indirici = Indirici()
     private var hataEkrani: HataEkrani?
     private var yukleniyorEkrani: YukleniyorEkrani?
@@ -41,6 +42,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         kopru.sahip = self
         kopru.denemeModu = denemeModu != nil
         Bildirimler.paylasilan.gorunum = self
+        sesUyarisi.sahip = self
         indirici.sahip = self
         webView = webGorunumuKur()
         webView.translatesAutoresizingMaskIntoConstraints = false
@@ -76,6 +78,8 @@ final class AnaGorunumDenetleyici: UIViewController {
         let betik = Kopru.betik(simgeler: Simgeler.hepsi(), denemeModu: denemeModu != nil)
         icerik.addUserScript(WKUserScript(source: betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         icerik.addUserScript(WKUserScript(source: AnaGorunumDenetleyici.yakinlastirmaYok, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        icerik.add(sesUyarisi, contentWorld: .page, name: SesUyarisi.ad)  // ses kısıkken çalma: "Sesin kapalı" bandı
+        icerik.addUserScript(WKUserScript(source: SesUyarisi.betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
 
         let gorunum = WKWebView(frame: .zero, configuration: ayar)
         gorunum.navigationDelegate = self

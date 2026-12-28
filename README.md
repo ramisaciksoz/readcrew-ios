@@ -20,6 +20,10 @@ Firebase'den yalnız FirebaseMessaging.
   (`tur: "fid"` ya da `"mesaj"`). Cihazın adresi FID (FCM'in eski "registration token"ı değil). Kayıt yalnız kullanıcı
   açınca (Info.plist › `FirebaseMessagingAutoInitEnabled = NO`); öndeyken yalnız deneme bildirimi görünür; dokununca
   yalnız `/oku` ve `/` açılır. Firebase'in ayar dosyası yoksa köprüde `bildirim` olmaz.
+- **Ses kapalı uyarısı** (1.1): telefonun sesi tamamen kısıkken sayfa bir şey çalmaya başlarsa (dinleme, kelime sesi,
+  sesli mesaj, cihazın konuşması) üstte "Sesin kapalı" bandı çıkar; ses açılınca, dokununca ya da 4,5 sn sonra kaybolur,
+  ses hâlâ kapalıysa en çok 15 sn'de bir. Sitede değişiklik yok: kabuğun kendi betiği `HTMLMediaElement.play` ve
+  `speechSynthesis.speak` çağrılarını haber verir (`SesUyarisi.swift`).
 - **Arka plan sesi:** `UIBackgroundModes › audio`; sesli dinleme ekran kilitliyken ve başka uygulamaya geçince de sürer.
 
 ## Derleme
