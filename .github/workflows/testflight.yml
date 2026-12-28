@@ -25,6 +25,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Firebase ayar dosyası (bildirimler; gizli bilgiden, depoda yok)
+        env:
+          # Firebase › Readcrew › iOS uygulaması › GoogleService-Info.plist (dosyanın kendisi ya da base64'ü).
+          FIREBASE_IOS_PLIST: ${{ secrets.FIREBASE_IOS_PLIST }}
+        run: bash araclar/firebase-ayari.sh
+
       - name: XcodeGen ve proje dosyası
         run: |
           brew install xcodegen

@@ -7,3 +7,6 @@ xcuserdata/
 *.p8
 *.mobileprovision
 *.p12
+__pycache__/
+# Firebase'in iOS ayar dosyası depoda durmaz: derlemede GitHub › Secrets › FIREBASE_IOS_PLIST'ten yazılır
+GoogleService-Info.plist

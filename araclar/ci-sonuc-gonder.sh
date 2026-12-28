@@ -21,6 +21,12 @@ fi
 
 mkdir -p "$ETIKET"
 cp -R "$SONUC"/. "$ETIKET"/
+# Son bekçi (depo herkese açık): Google API anahtarı, özel anahtar ya da giriş belirteci içeren dosya gönderilmez.
+grep -r -l -I -E 'AIza[0-9A-Za-z_-]{30,}|PRIVATE KEY|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.' "$ETIKET" 2>/dev/null | while read -r g; do
+  rm -f "$g"
+  echo "gönderilmedi (gizli bilgi olabilir): ${g#"$ETIKET"/}"
+done
+find "$ETIKET" -name 'GoogleService-Info.plist' -delete 2>/dev/null || true
 ESKILER="$(ls -1d "$ON_EK"-* 2>/dev/null | sort)"
 SAYI="$(printf '%s\n' "$ESKILER" | grep -c . || true)"
 SIL=$((SAYI - 3))

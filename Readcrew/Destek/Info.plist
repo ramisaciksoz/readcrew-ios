@@ -31,6 +31,12 @@
 			</array>
 		</dict>
 	</array>
+	<key>FirebaseAppDelegateProxyEnabled</key>
+	<false/>
+	<key>FirebaseMessagingAutoInitEnabled</key>
+	<false/>
+	<key>FirebaseMessagingInstallationIdEnabled</key>
+	<true/>
 	<key>GIDClientID</key>
 	<string>$(READCREW_GOOGLE_IOS_ISTEMCI)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

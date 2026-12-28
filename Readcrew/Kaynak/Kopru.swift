@@ -28,8 +28,19 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
     private let appleGiris = AppleGiris()
     private let googleGiris = GoogleGiris()
 
-    static func betik(simgeler: [String: String], denemeModu: Bool) -> String {
+    /// `bildirim`: Firebase'in ayar dosyası uygulamada varsa (Bildirimler.hazir) köprüde bildirim nesnesi olur;
+    /// site yalnız o zaman "Kilit ekranında da bildir" düğmesini gösterir.
+    static func betik(simgeler: [String: String], denemeModu: Bool, bildirim: Bool = Bildirimler.hazir) -> String {
         let dene = denemeModu ? "K._dene = function (x) { return gonder('_dene', { x: x }); };" : ""
+        let bildirimNesnesi = bildirim ? """
+        ,
+            bildirim: Object.freeze({
+              durum: function () { return gonder('bildirimDurum'); },
+              iste: function () { return gonder('bildirimIste'); },
+              kapat: function () { return gonder('bildirimKapat'); },
+              ayarlar: function () { return gonder('bildirimAyarlar'); }
+            })
+        """ : ""
         return """
         (function () {
           if (window.ReadcrewUygulama) return;
@@ -50,7 +61,7 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             },
             appleGiris: function () { return gonder('appleGiris'); },
             disAc: function (adres) { return gonder('disAc', { adres: String(adres == null ? '' : adres) }); },
-            bildirimJetonu: function () { return gonder('bildirimJetonu'); }
+            bildirimJetonu: function () { return gonder('bildirimJetonu'); }\(bildirimNesnesi)
           };
           \(dene)
           Object.freeze(K);
@@ -92,11 +103,42 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
         case "disAc":
             disAc(govde["adres"] as? String ?? "", cevap)
         case "bildirimJetonu":
-            cevap(.hata("yok", "bildirim-henuz-yok"))  // yerel bildirim sonra (FCM ya da APNs)
+            cevap(.hata("yok", "bildirim-henuz-yok"))  // eski ad; site artık window.ReadcrewUygulama.bildirim'i kullanır
+        case "bildirimDurum", "bildirimIste", "bildirimKapat", "bildirimAyarlar":
+            bildirim(yontem, replyHandler)
         case "_dene" where denemeModu:
             replyHandler(["tamam": true, "x": govde["x"] ?? NSNull(), "surum": Ayarlar.surum], nil)
         default:
             cevap(.hata("basarisiz", "bilinmeyen-yontem"))
+        }
+    }
+
+    /// Bildirim yöntemleri Android'deki gibi düz değer döner: durum/iste nesne, kapat/ayarlar true ya da false.
+    private func bildirim(_ yontem: String, _ replyHandler: @escaping (Any?, String?) -> Void) {
+        let bildirimler = Bildirimler.paylasilan
+        guard Bildirimler.hazir else {
+            if yontem == "bildirimDurum" || yontem == "bildirimIste" {
+                let yok: [String: Any] = ["izin": "sorulmadi", "acik": false, "hata": "yapılandırma yok"]
+                replyHandler(yok, nil)
+            } else {
+                replyHandler(false, nil)
+            }
+            return
+        }
+        switch yontem {
+        case "bildirimDurum":
+            bildirimler.durum { replyHandler($0, nil) }
+        case "bildirimIste":
+            bildirimler.iste { replyHandler($0, nil) }
+        case "bildirimKapat":
+            bildirimler.kapat { replyHandler($0, nil) }
+        default:
+            if denemeModu {
+                sahip?.denemeModu?.kaydet(olay: "bildirimAyarlari", deger: "acildi")
+                replyHandler(true, nil)
+            } else {
+                bildirimler.ayarlar { replyHandler($0, nil) }
+            }
         }
     }
 

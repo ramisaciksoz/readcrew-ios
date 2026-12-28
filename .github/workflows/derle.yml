@@ -35,6 +35,11 @@ jobs:
       - name: XcodeGen
         run: brew install xcodegen
 
+      - name: Firebase ayar dosyası (bildirimler; gizli bilgiden, depoda yok)
+        env:
+          FIREBASE_IOS_PLIST: ${{ secrets.FIREBASE_IOS_PLIST }}
+        run: bash araclar/firebase-ayari.sh
+
       - name: Proje dosyası
         run: xcodegen generate
 

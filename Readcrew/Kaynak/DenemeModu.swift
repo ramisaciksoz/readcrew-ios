@@ -147,6 +147,9 @@ final class DenemeModu {
     } : null;
     try { r.kopruDene = (K && K._dene) ? await K._dene('merhaba') : 'yok'; } catch (e) { r.kopruDene = 'HATA: ' + e; }
     try { r.bildirimJetonu = K ? await K.bildirimJetonu() : 'yok'; } catch (e) { r.bildirimJetonu = 'HATA: ' + e; }
+    try {
+      r.bildirim = (K && K.bildirim) ? { yontemler: Object.keys(K.bildirim), donmus: Object.isFrozen(K.bildirim), durum: await K.bildirim.durum(), ayarlar: await K.bildirim.ayarlar() } : 'yok';
+    } catch (e) { r.bildirim = 'HATA: ' + e; }
     try { r.disAcGecersiz = K ? await K.disAc('javascript:alert(1)') : 'yok'; } catch (e) { r.disAcGecersiz = 'HATA: ' + e; }
     try { r.disAc = K ? await K.disAc('https://example.com/kopru') : 'yok'; } catch (e) { r.disAc = 'HATA: ' + e; }
     try { r.googleBosIstemci = K ? await K.googleGiris({}) : 'yok'; } catch (e) { r.googleBosIstemci = 'HATA: ' + e; }

@@ -96,6 +96,16 @@ final class KopruTestleri: XCTestCase {
         XCTAssertTrue(betik.contains("ReadcrewUygulama"))
     }
 
+    func testBetikteBildirimNesnesi() {
+        let olan = Kopru.betik(simgeler: [:], denemeModu: false, bildirim: true)
+        for yontem in ["bildirim: Object.freeze", "bildirimDurum", "bildirimIste", "bildirimKapat", "bildirimAyarlar"] {
+            XCTAssertTrue(olan.contains(yontem), yontem)
+        }
+        let yok = Kopru.betik(simgeler: [:], denemeModu: false, bildirim: false)
+        XCTAssertFalse(yok.contains("bildirimIste"))
+        XCTAssertTrue(yok.contains("bildirimJetonu"))
+    }
+
     func testYakinlastirmaYok() {
         let betik = AnaGorunumDenetleyici.yakinlastirmaYok
         XCTAssertTrue(betik.contains("user-scalable=no"))
@@ -143,6 +153,63 @@ final class KopruTestleri: XCTestCase {
         XCTAssertEqual(KopruSonucu.hata("iptal").sozluk, ["hata": "iptal"])
         XCTAssertEqual(KopruSonucu.hata("basarisiz", "x").sozluk, ["hata": "basarisiz", "ayrinti": "x"])
         XCTAssertEqual(KopruSonucu.tamam(["id_token": "J"]).sozluk, ["id_token": "J"])
+    }
+}
+
+final class BildirimTestleri: XCTestCase {
+    func testDokunulanBildirimYalnizOkuVeKokuAcar() {
+        for adres in ["/oku", "/oku?sohbet=12", "/oku#kitaplik", "/", "/?a=1", "https://\(A)/oku?x=1", "https://www.\(A)/", " /oku "] {
+            XCTAssertNotNil(Bildirimler.siteIciAdres(adres), adres)
+        }
+        XCTAssertEqual(Bildirimler.siteIciAdres("/oku?sohbet=12")?.absoluteString, "https://\(A)/oku?sohbet=12")
+        for adres in ["", "/api/x", "/oku/x", "/oku/../api", "/gizlilik", "//ornek.com/oku", "https://ornek.com/oku",
+                      "http://\(A)/oku", "javascript:alert(1)", "https://kim@\(A)/oku", "https://\(A):8443/oku", "oku"] {
+            XCTAssertNil(Bildirimler.siteIciAdres(adres), adres)
+        }
+    }
+
+    func testSunucununVerisi() {
+        let bilgi: [AnyHashable: Any] = [
+            "aps": ["alert": ["title": "T", "body": "B"]], "gcm.message_id": "1", "google.c.a.e": "1", "google.c.fid": "F",
+            "baslik": "Ayşe", "metin": "Merhaba", "tur": "mesaj", "url": "/oku?sohbet=3", "kimlik": "s3", "sayi": NSNumber(value: 5),
+        ]
+        XCTAssertEqual(Bildirimler.veriAlanlari(bilgi), ["baslik": "Ayşe", "metin": "Merhaba", "tur": "mesaj", "url": "/oku?sohbet=3", "kimlik": "s3", "sayi": "5"])
+        let ayrinti = Bildirimler.mesajAyrintisi(bilgi, baslik: "T", metin: "B")
+        XCTAssertEqual(ayrinti["tur"] as? String, "mesaj")
+        XCTAssertEqual(ayrinti["baslik"] as? String, "Ayşe")
+        XCTAssertEqual((ayrinti["veri"] as? [String: String])?["tur"], "mesaj")
+        XCTAssertEqual(Bildirimler.mesajAyrintisi(["aps": NSDictionary()], baslik: "T", metin: "B")["metin"] as? String, "B")
+        XCTAssertEqual(Bildirimler.acilacakAdres(bilgi)?.absoluteString, "https://\(A)/oku?sohbet=3")
+        XCTAssertNil(Bildirimler.acilacakAdres(["url": "https://ornek.com/"]))
+    }
+
+    func testOndeYalnizDenemeGosterilir() {
+        XCTAssertTrue(Bildirimler.ondeGosterilsinMi(["deneme": "1"]))
+        XCTAssertFalse(Bildirimler.ondeGosterilsinMi(["deneme": "0"]))
+        XCTAssertFalse(Bildirimler.ondeGosterilsinMi(["baslik": "x"]))
+    }
+
+    func testDurum() {
+        XCTAssertEqual(Bildirimler.izinAdi(.authorized), "verildi")
+        XCTAssertEqual(Bildirimler.izinAdi(.provisional), "verildi")
+        XCTAssertEqual(Bildirimler.izinAdi(.denied), "reddedildi")
+        XCTAssertEqual(Bildirimler.izinAdi(.notDetermined), "sorulmadi")
+        let acik = Bildirimler.durumSozlugu(izin: "verildi", acik: true, fid: "F1")
+        XCTAssertEqual(acik["acik"] as? Bool, true)
+        XCTAssertEqual(acik["fid"] as? String, "F1")
+        XCTAssertNil(acik["kalici"])
+        let red = Bildirimler.durumSozlugu(izin: "reddedildi", acik: true, fid: "F1")
+        XCTAssertEqual(red["acik"] as? Bool, false)
+        XCTAssertEqual(red["kalici"] as? Bool, true)
+        XCTAssertNil(red["fid"])
+        XCTAssertNil(Bildirimler.durumSozlugu(izin: "sorulmadi", acik: false, fid: nil)["kalici"])
+    }
+
+    func testFirebaseAyarlari() {
+        XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "FirebaseMessagingInstallationIdEnabled") as? Bool, true)
+        XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "FirebaseMessagingAutoInitEnabled") as? Bool, false)
+        XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "FirebaseAppDelegateProxyEnabled") as? Bool, false)
+        XCTAssertEqual(Bildirimler.kayitBeklemeSuresi, 20)
     }
 }
 

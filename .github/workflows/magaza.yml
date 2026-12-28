@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       islem:
-        description: "oku | yaz | gonder"
+        description: "oku | yaz | gonder | yetenek"
         required: true
         default: "oku"
       derleme:

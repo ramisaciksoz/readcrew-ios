@@ -40,6 +40,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         GeciciDosya.eskileriSil()
         kopru.sahip = self
         kopru.denemeModu = denemeModu != nil
+        Bildirimler.paylasilan.gorunum = self
         indirici.sahip = self
         webView = webGorunumuKur()
         webView.translatesAutoresizingMaskIntoConstraints = false

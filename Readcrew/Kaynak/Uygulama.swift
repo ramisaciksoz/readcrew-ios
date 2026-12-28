@@ -1,11 +1,22 @@
 import GoogleSignIn
 import UIKit
+import UserNotifications
 
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         SesOturumu.hazirla()
+        Bildirimler.paylasilan.acilista()
         return true
+    }
+
+    // Bildirimler (Firebase'in yöntem değiştirmesi kapalı: Info.plist › FirebaseAppDelegateProxyEnabled = NO).
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        Bildirimler.paylasilan.apnsGeldi(deviceToken)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        Bildirimler.paylasilan.apnsOlmadi(error)
     }
 
     func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
@@ -25,6 +36,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         var ilk = Ayarlar.baslangicAdresi
         let baglanti = connectionOptions.userActivities.first { $0.activityType == NSUserActivityTypeBrowsingWeb }
         if let adres = Ayarlar.uygulamaAdresi(baglanti?.webpageURL) { ilk = adres }
+        // Uygulamayı bir bildirime dokunuş açtıysa onun adresi (yalnız /oku ve /).
+        if let adres = Bildirimler.paylasilan.sahneyleGelen(connectionOptions.notificationResponse) ?? Bildirimler.paylasilan.bekleyenAdresiAl() {
+            ilk = adres
+        }
         if let yol = deneme?.yol, let adres = URL(string: yol, relativeTo: Ayarlar.baslangicAdresi)?.absoluteURL { ilk = adres }
         let denetleyici = AnaGorunumDenetleyici(ilkAdres: ilk, denemeModu: deneme)
         let pencere = UIWindow(windowScene: sahne)

@@ -70,7 +70,13 @@ echo "== Uygulama paketi =="
   for oge in "GoogleSignIn_GoogleSignIn.bundle/google@3x.png" "PrivacyInfo.xcprivacy" "tr.lproj/InfoPlist.strings" "en.lproj/InfoPlist.strings" "Assets.car"; do
     if [ -e "$UYGULAMA/$oge" ]; then echo "var: $oge"; else echo "YOK: $oge"; echo "eksik" > "$SONUC/.paket-eksik"; fi
   done
-  for anahtar in CFBundleIdentifier GIDClientID ReadcrewAlanAdi ReadcrewEskiAlanAdi WKAppBoundDomains CFBundleURLTypes:0:CFBundleURLSchemes:0; do
+  if grep -q '^firebase=var' "$SONUC/firebase.txt" 2>/dev/null; then
+    if [ -e "$UYGULAMA/GoogleService-Info.plist" ]; then echo "var: GoogleService-Info.plist"; else echo "YOK: GoogleService-Info.plist"; echo "eksik" > "$SONUC/.paket-eksik"; fi
+  else
+    echo "bildirim yok: Firebase ayar dosyası yok (GitHub › Secrets › FIREBASE_IOS_PLIST)"
+  fi
+  for anahtar in CFBundleIdentifier GIDClientID ReadcrewAlanAdi ReadcrewEskiAlanAdi WKAppBoundDomains CFBundleURLTypes:0:CFBundleURLSchemes:0 \
+      FirebaseMessagingInstallationIdEnabled FirebaseMessagingAutoInitEnabled FirebaseAppDelegateProxyEnabled; do
     deger="$(/usr/libexec/PlistBuddy -c "Print :$anahtar" "$UYGULAMA/Info.plist" 2>&1 | tr '\n' ' ')"
     echo "$anahtar = $deger"
     case "$deger" in *'$('*|*"Does Not Exist"*) echo "çözülmemiş: $anahtar"; echo "eksik" > "$SONUC/.paket-eksik" ;; esac

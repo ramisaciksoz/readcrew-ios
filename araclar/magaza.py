@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """App Store Connect (API anahtarıyla): mağaza bilgilerini okur, yazar, incelemeye gönderir. (LiveInk'ten, aynı yol.)
 
-Kullanım:  magaza.py oku | yaz | gonder <derleme-no>
+Kullanım:  magaza.py oku | yaz | gonder <derleme-no> | yetenek
+           (yetenek: uygulama kimliğinin yeteneklerini yazar, bildirim (PUSH_NOTIFICATIONS) kapalıysa açar)
 Gizli bilgiler yalnız ortam değişkeninden gelir: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (GitHub Secrets).
 Çıktıya (sonuc/) gizli bilgi, inceleme iletişim bilgisi ya da deneme hesabının şifresi yazılmaz.
 Yazılacak bilgiler: magaza/bilgiler.json, ekran görüntüleri: magaza/ekran/<görüntü türü>/<dil>/*.png
@@ -356,6 +357,31 @@ def gonder(derleme_no):
     yaz_gunluk('İncelemeye gönderildi', d, (v.get('data') or {}).get('attributes'))
 
 
+# ---------------------------------------------------------------- yetenek
+GEREKEN_YETENEKLER = ['PUSH_NOTIFICATIONS']  # bildirimler (aps-environment); öbürleri 1.0'dan beri açık
+
+
+def yetenek():
+    d, v = istek('GET', f'/v1/bundleIds?filter[identifier]={KIMLIK}&limit=20')
+    kayit = next((b for b in v.get('data', []) if b['attributes'].get('identifier') == KIMLIK), None)
+    if not kayit:
+        sys.exit(f'Uygulama kimliği bulunamadı: {KIMLIK}')
+    bid = kayit['id']
+    yaz_gunluk('Uygulama kimliği', KIMLIK, kayit['attributes'].get('name'), kayit['attributes'].get('platform'))
+    var = sorted(y['attributes'].get('capabilityType') for y in hepsi(f'/v1/bundleIds/{bid}/bundleIdCapabilities'))
+    yaz_gunluk('Açık yetenekler:', ', '.join(var) or '(yok)')
+    for tur in GEREKEN_YETENEKLER:
+        if tur in var:
+            yaz_gunluk(' ', tur, 'zaten açık')
+            continue
+        d, v = istek('POST', '/v1/bundleIdCapabilities', {'data': {
+            'type': 'bundleIdCapabilities', 'attributes': {'capabilityType': tur},
+            'relationships': {'bundleId': {'data': {'type': 'bundleIds', 'id': bid}}}}})
+        yaz_gunluk(' ', tur, 'açıldı' if d < 400 else f'AÇILAMADI ({d})')
+        if d >= 400:
+            sys.exit(1)
+
+
 if __name__ == '__main__':
     islem = sys.argv[1] if len(sys.argv) > 1 else 'oku'
     try:
@@ -365,7 +391,9 @@ if __name__ == '__main__':
             yaz()
         elif islem == 'gonder':
             gonder(sys.argv[2])
+        elif islem == 'yetenek':
+            yetenek()
         else:
-            sys.exit('islem: oku | yaz | gonder <derleme-no>')
+            sys.exit('islem: oku | yaz | gonder <derleme-no> | yetenek')
     finally:
         (SONUC / f'{islem}.txt').write_text('\n'.join(gunluk))

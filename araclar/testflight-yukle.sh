@@ -39,7 +39,10 @@ if [ "$DURUM_ARSIV" -eq 0 ]; then
   plutil -p "$SONUC/yetkiler.plist" > "$SONUC/yetkiler.txt" 2>&1 || true
   grep -q "com.apple.developer.applesignin" "$SONUC/yetkiler.txt" || DURUM_YETKI=1
   grep -q "applinks:$ALAN" "$SONUC/yetkiler.txt" || DURUM_YETKI=1
-  /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" -c "Print :CFBundleShortVersionString" -c "Print :CFBundleVersion" -c "Print :GIDClientID" "$UYGULAMA/Info.plist" > "$SONUC/surum.txt" 2>&1 || true
+  grep -q '"aps-environment" => "production"' "$SONUC/yetkiler.txt" || DURUM_YETKI=1
+  /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" -c "Print :CFBundleShortVersionString" -c "Print :CFBundleVersion" -c "Print :GIDClientID" \
+    -c "Print :FirebaseMessagingInstallationIdEnabled" -c "Print :FirebaseMessagingAutoInitEnabled" "$UYGULAMA/Info.plist" > "$SONUC/surum.txt" 2>&1 || true
+  if [ -e "$UYGULAMA/GoogleService-Info.plist" ]; then echo "Firebase ayar dosyası: var" >> "$SONUC/surum.txt"; else echo "Firebase ayar dosyası: YOK (bildirim yok)" >> "$SONUC/surum.txt"; fi
 fi
 
 if [ "$DURUM_ARSIV" -eq 0 ] && [ "$DURUM_YETKI" -eq 0 ] && [ -n "${ASC_KEY_ID:-}" ] && [ -n "${ASC_ISSUER_ID:-}" ] && [ -n "${ASC_KEY_P8:-}" ] && [ -n "${APPLE_TEAM_ID:-}" ]; then
@@ -113,7 +116,8 @@ done
 
 {
   echo "arsiv=$DURUM_ARSIV"
-  echo "yetkiler=$([ "$DURUM_YETKI" -eq 0 ] && echo tamam || echo 'EKSİK (Sign in with Apple ya da site bağı)')"
+  echo "yetkiler=$([ "$DURUM_YETKI" -eq 0 ] && echo tamam || echo 'EKSİK (Sign in with Apple, site bağı ya da bildirim)')"
+  head -1 "$SONUC/firebase.txt" 2>/dev/null || echo 'firebase=bilinmiyor'
   echo "yukleme=$DURUM_YUKLEME"
 } | tee "$SONUC/OZET.txt"
 
