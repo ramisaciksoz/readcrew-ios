@@ -162,6 +162,8 @@ final class BildirimTestleri: XCTestCase {
             XCTAssertNotNil(Bildirimler.siteIciAdres(adres), adres)
         }
         XCTAssertEqual(Bildirimler.siteIciAdres("/oku?sohbet=12")?.absoluteString, "https://\(A)/oku?sohbet=12")
+        // Kitap topluluğunun bildirimi (yanıt, @anılma): /oku?topluluk=ID.
+        XCTAssertEqual(Bildirimler.siteIciAdres("/oku?topluluk=42")?.absoluteString, "https://\(A)/oku?topluluk=42")
         for adres in ["", "/api/x", "/oku/x", "/oku/../api", "/gizlilik", "//ornek.com/oku", "https://ornek.com/oku",
                       "http://\(A)/oku", "javascript:alert(1)", "https://kim@\(A)/oku", "https://\(A):8443/oku", "oku"] {
             XCTAssertNil(Bildirimler.siteIciAdres(adres), adres)
