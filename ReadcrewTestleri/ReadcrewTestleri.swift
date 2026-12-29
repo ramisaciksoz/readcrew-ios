@@ -470,3 +470,79 @@ final class MedyaTestleri: XCTestCase {
         }
     }
 }
+
+final class EdgeSesTestleri: XCTestCase {
+    /// Değerler edge-tts 7.4.3'ün generate_sec_ms_gec_v2'sinden (Python, 30 Ara 2026).
+    func testBelirtecPythonlaAyni() {
+        XCTAssertEqual(EdgeBelirtec.uret(unix: 0),
+                       "52BC7A17B50DFEC9-28C4394775C8751CD2F6859C030C06DB1489ACAB3B3A7651831FC26895177ED6")
+        XCTAssertEqual(EdgeBelirtec.uret(unix: 1_767_225_600),
+                       "723A6EBC411B23BB-214991EA6B1E401F3D777A699DDDEE75E29740EA7A5DCD1007366FA1090DD267")
+        XCTAssertEqual(EdgeBelirtec.uret(unix: 1_798_586_688.5),
+                       "C8273F9A0861D0F4-CBE331E22E2B3727BB64EFC722114CF894B902403A60140D88A1538A7252B68B")
+        XCTAssertEqual(EdgeBelirtec.uret(unix: 1_800_000_000),
+                       "99E54519B490BE5C-E162DB0977FBDCB9B86DD8148BF1BCDC3C0303176CE39852A42B415935C20654")
+    }
+
+    func testIstekCozulur() {
+        let iyi = EdgeSes.coz(#"{"no":7,"metin":"  Hello   there ","ses":"en-US-AvaMultilingualNeural","oran":"+25%"}"#)
+        XCTAssertEqual(iyi, EdgeSes.Istek(no: 7, metin: "Hello there", ses: "en-US-AvaMultilingualNeural", oran: "+25%"))
+        XCTAssertNotNil(EdgeSes.coz(#"{"no":1,"metin":"Merhaba","ses":"tr-TR-EmelNeural","oran":"-10%"}"#))
+        XCTAssertNil(EdgeSes.coz(#"{"no":1,"metin":"x","ses":"en-US-Ava'><x","oran":"+0%"}"#))
+        XCTAssertNil(EdgeSes.coz(#"{"no":1,"metin":"x","ses":"en-US-AvaNeural","oran":"fast"}"#))
+        XCTAssertNil(EdgeSes.coz(#"{"no":1,"metin":"   ","ses":"en-US-AvaNeural"}"#))
+        XCTAssertNil(EdgeSes.coz("bozuk"))
+        XCTAssertEqual(EdgeSes.numara(#"{"no":12}"#), 12)
+    }
+
+    func testSsmlKacis() {
+        let s = EdgeSes.ssml(EdgeSes.Istek(no: 1, metin: "A & B <c>\u{1}", ses: "en-US-AvaNeural", oran: "+0%"))
+        XCTAssertTrue(s.contains("<voice name='en-US-AvaNeural'><prosody pitch='+0Hz' rate='+0%' volume='+0%'>A &amp; B &lt;c&gt; </prosody>"), s)
+    }
+
+    func testMesajlarCozulur() {
+        let yazi = "X-RequestId:abc\r\nContent-Type:application/json; charset=utf-8\r\nPath:audio.metadata\r\n\r\n"
+            + #"{"Metadata":[{"Type":"WordBoundary","Data":{"Offset":1000000,"Duration":3500000,"text":{"Text":"R&amp;D","Length":3}}}]}"#
+        let m = EdgeSes.yaziCoz(yazi)
+        XCTAssertEqual(m?.basliklar["Path"], "audio.metadata")
+        let s = EdgeSes.sinirlar(m!.govde)
+        XCTAssertEqual(s.count, 1)
+        XCTAssertEqual(s.first?["metin"] as? String, "R&D")
+        XCTAssertEqual(s.first?["bas_ms"] as? Int, 100)
+        XCTAssertEqual(s.first?["sure_ms"] as? Int, 350)
+        let baslik = Data("Path:audio\r\nContent-Type:audio/mpeg\r\n".utf8)
+        var ikili = Data([UInt8(baslik.count >> 8), UInt8(baslik.count & 0xFF)]) + baslik
+        ikili.append(contentsOf: [1, 2, 3])
+        let b = EdgeSes.ikiliCoz(ikili)
+        XCTAssertEqual(b?.basliklar["Content-Type"], "audio/mpeg")
+        XCTAssertEqual(b?.govde, Data([1, 2, 3]))
+        XCTAssertNil(EdgeSes.ikiliCoz(Data([0, 9, 1])))
+        XCTAssertTrue(EdgeSes.tarih(Date(timeIntervalSince1970: 0)).hasPrefix("Thu Jan 01 1970 00:00:00 GMT+0000"))
+    }
+
+    func testBetikteEdge() {
+        let betik = Kopru.betik(simgeler: [:], denemeModu: false, bildirim: false)
+        XCTAssertTrue(betik.contains("edgeSes: function"))
+    }
+
+    /// Gerçek Edge hizmeti (bulut makinesinin interneti). Ağ yoksa atlanır; sonucu birim-testleri.txt'de okunur.
+    func testEdgeCanli() throws {
+        let bekle = expectation(description: "edge")
+        var sonuc: Result<EdgeSes.Sonuc, Error>?
+        EdgeSes.paylasilan.uret(EdgeSes.Istek(no: 1, metin: "Hello there, my friend.", ses: "en-US-AvaMultilingualNeural", oran: "+0%")) {
+            sonuc = $0; bekle.fulfill()
+        }
+        wait(for: [bekle], timeout: 15)
+        switch sonuc {
+        case let .success(s)?:
+            print("EDGE-CANLI tamam: \(s.ses.count) bayt, \(s.sinirlar.count) sınır: \(s.sinirlar.map { $0["metin"] as? String ?? "" })")
+            XCTAssertGreaterThan(s.ses.count, 2000)
+            XCTAssertGreaterThanOrEqual(s.sinirlar.count, 4)
+        case let .failure(hata)?:
+            print("EDGE-CANLI olmadı: \(hata)")
+            throw XCTSkip("Edge hizmeti cevap vermedi: \(hata)")
+        case nil:
+            XCTFail("cevap yok")
+        }
+    }
+}

@@ -98,6 +98,11 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
               try { aynala(JSON.parse(metin) || {}); } catch (h) {}
               return gonder('medya', { json: metin });
             },
+            // Edge sesi telefondan (EdgeSes.swift): cevap readcrew-edge olayıyla gelir, {no, ses, sinirlar} ya da {no, hata}.
+            edgeSes: function (girdi) {
+              var metin = typeof girdi === 'string' ? girdi : JSON.stringify(girdi == null ? {} : girdi);
+              return gonder('edgeSes', { json: metin });
+            },
             bildirimJetonu: function () { return gonder('bildirimJetonu'); }\(bildirimNesnesi)
           };
           \(dene)
@@ -145,11 +150,32 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             bildirim(yontem, replyHandler)
         case "medya":
             replyHandler(Medya.paylasilan.guncelle(govde["json"] as? String), nil)  // kilit ekranı kartı: true ya da false
+        case "edgeSes":
+            edgeSes(govde["json"] as? String)
+            replyHandler(true, nil)
         case "_dene" where denemeModu:
             replyHandler(["tamam": true, "x": govde["x"] ?? NSNull(), "surum": Ayarlar.surum], nil)
         default:
             cevap(.hata("basarisiz", "bilinmeyen-yontem"))
         }
+    }
+
+    /// Edge sesi: hemen true döner, sonuç sayfaya readcrew-edge olayıyla gider (sayfa 8 sn bekler).
+    private func edgeSes(_ json: String?) {
+        let no = EdgeSes.numara(json)
+        guard let istek = EdgeSes.coz(json) else { return edgeSonucu(["no": no, "hata": "gecersiz"]) }
+        EdgeSes.paylasilan.uret(istek) { [weak self] sonuc in
+            let cevap = EdgeSes.cevap(no: istek.no, sonuc)
+            self?.sahip?.denemeModu?.kaydet(olay: "edgeSes", deger: cevap["hata"] as? String
+                                            ?? "\((cevap["ses"] as? String)?.count ?? 0) \((cevap["sinirlar"] as? [Any])?.count ?? 0)")
+            self?.edgeSonucu(cevap)
+        }
+    }
+
+    private func edgeSonucu(_ ayrinti: [String: Any]) {
+        sahip?.webView?.callAsyncJavaScript(
+            "window.dispatchEvent(new CustomEvent('readcrew-edge', { detail: d })); return true;",
+            arguments: ["d": ayrinti], in: nil, in: .page, completionHandler: nil)
     }
 
     /// Bildirim yöntemleri Android'deki gibi düz değer döner: durum/iste nesne, kapat/ayarlar true ya da false.
