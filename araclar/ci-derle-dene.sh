@@ -133,7 +133,9 @@ dene() {
 
 ADRES="https://$ALAN" PAKET="$PAKET" bash araclar/sunucu-kontrol.sh > "$SONUC/sunucu-kontrol.txt" 2>&1 || true
 
-IPHONE_DENEMELER="${IPHONE_DENEMELER:-canli konusma dis gizlilik:/gizlilik davet:/oku?davet=DENEME${ESKI:+ eskiad:https://$ESKI/oku}}"
+# "konusma" (telefonun sesi: sesler, kelime sınırları, cancel, pause/resume) istenince eklenir: simülatörde
+# 29 Ara 2026'da iki kez kayıt yazamadan takıldı (WebKit 304944: initializeVoiceList bekletebiliyor).
+IPHONE_DENEMELER="${IPHONE_DENEMELER:-canli dis gizlilik:/gizlilik davet:/oku?davet=DENEME${ESKI:+ eskiad:https://$ESKI/oku}}"
 IPAD_DENEMELER="${IPAD_DENEMELER:-canli}"
 # shellcheck disable=SC2086
 dene "$IPHONE" iphone $IPHONE_DENEMELER
