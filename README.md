@@ -23,7 +23,10 @@ Firebase'den yalnız FirebaseMessaging.
 - **Ses kapalıyken uyarı ve bekleme** (1.1, Android'le aynı): sayfa sesli bir şey çalınca (dinleme, konuşma, kelime
   sesi, önizleme, sesli mesaj, cihazın okuması) kabuğun betiği haber verir. Ses tamamen kapanınca (0) çalan sesler
   olduğu yerde bekler (hız 0, pause değil), cihazın okuması duraklar; açılınca kaldığı yerden sürer. Bant: "Ses kapalı ·
-  Ses açılınca devam eder" (ses açılana kadar), açılıp hâlâ çok kısıksa (≤ 0,1) "Ses çok kısık" (8 sn). Sayfaya
+  Ses açılınca devam eder" (ses açılana kadar), açılıp hâlâ çok kısıksa (≤ 0,1) "Ses çok kısık" (8 sn). Bandın yeri
+  (Android'in D'si): oynatıcının (`#dinleme_hap`) tam yerinde; kelime penceresi (`#panel`) açıksa onun hemen üstünde;
+  ikisi de yoksa altta (`window.__readcrewSesYeri()`). "Sesi aç" düğmesi: iOS'ta uygulama sesi kendisi açamaz, düğmenin
+  yerinde sistemin ses çubuğu (MPVolumeView, yalnız gerçek cihazda görünür) açılır. Sayfaya
   iptal edilebilir `readcrew-ses` olayı gider (`detail.tur`: `kapandi` | `acildi`; preventDefault: dokunulmaz, yalnız
   uyarı). `SesUyarisi.swift`; betiğin denemesi `node araclar/ses-betigi-dene.js` (bulutta da çalışır).
 - **"Readcrew'da aç"** (1.1): EPUB, PDF ve metin dosyaları (.txt, .md, .html, .xhtml, .rtf, .docx, .odt) başka

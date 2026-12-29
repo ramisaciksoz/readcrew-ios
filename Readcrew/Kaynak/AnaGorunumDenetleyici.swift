@@ -127,6 +127,12 @@ final class AnaGorunumDenetleyici: UIViewController {
     }
 
     /// Yalnız deneme kipinde (ekran görüntüsü): ses bandını gösterir (bekliyor | uyari | cokKisik).
+    override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        // Döndürünce oynatıcının yeri değişir: ses bandı yeniden yerleşir.
+        coordinator.animate(alongsideTransition: nil) { [weak self] _ in self?.sesUyarisi.boyutDegisti() }
+    }
+
     func denemeSesBandi(_ ad: String, yer: String? = nil) {
         guard denemeModu != nil else { return }
         let bant: SesUyarisi.Bant

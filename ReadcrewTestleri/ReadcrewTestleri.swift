@@ -217,7 +217,8 @@ final class SesUyarisiTestleri: XCTestCase {
     func testBetik() {
         let betik = SesUyarisi.betik
         for parca in ["window.webkit.messageHandlers.readcrewSes", "HTMLMediaElement", "speechSynthesis", "data:audio",
-                      "__readcrewSesKancasi", "__readcrewSes", "playbackRate = 0", "readcrew-ses", "cancelable: true", "1500"] {
+                      "__readcrewSesKancasi", "__readcrewSes", "playbackRate = 0", "readcrew-ses", "cancelable: true", "1500",
+                      "__readcrewSesYeri", "dinleme_hap", "'panel'"] {
             XCTAssertTrue(betik.contains(parca), parca)
         }
         XCTAssertFalse(betik.contains("__KANAL__"))
@@ -245,10 +246,56 @@ final class SesUyarisiTestleri: XCTestCase {
         }
         XCTAssertNotEqual(SesUyarisi.metin(.bekliyor).aciklama, SesUyarisi.metin(.uyari).aciklama)
         XCTAssertEqual(SesUyarisi.gorunmeSuresi, 8)
-        let bant = SesBandi(baslik: "A", aciklama: "B") {}
-        XCTAssertEqual(bant.accessibilityLabel, "A. B")
+        let bant = SesBandi(baslik: "A", aciklama: "B", hap: true, kapat: {}, cubukAcildi: {})
+        XCTAssertEqual(bant.metinler, ["A", "B"])
         bant.guncelle(baslik: "C", aciklama: "D")
-        XCTAssertEqual(bant.accessibilityLabel, "C. D")
+        XCTAssertEqual(bant.metinler, ["C", "D"])
+        XCTAssertFalse(bant.cubukAcik)
+        XCTAssertGreaterThan(bant.yukseklik(genislik: 352), 30)
+        XCTAssertFalse(SesBandi.dugmeYazisi.isEmpty)
+    }
+
+    func testVarsayilanYerOynatici() {
+        XCTAssertEqual(SesUyarisi.Yer(rawValue: "oynatici"), .oynatici)
+        XCTAssertEqual(SesUyarisi.Yer(rawValue: "ust"), .ust)
+        XCTAssertNil(SesUyarisi.Yer(rawValue: "orta"))
+    }
+
+    func testSayfaYeriCozulur() {
+        let yer = SesUyarisi.SayfaYeri.coz(#"{"yer":{"x":43,"y":768,"g":346,"h":54,"tur":"oynatici"},"gen":402,"yuk":874}"#)
+        XCTAssertEqual(yer?.tur, .oynatici)
+        XCTAssertEqual(yer?.cerceve, CGRect(x: 43, y: 768, width: 346, height: 54))
+        XCTAssertEqual(yer?.sayfaGenisligi, 402)
+        XCTAssertNil(SesUyarisi.SayfaYeri.coz(#"{"yer":null,"gen":402,"yuk":874}"#))
+        XCTAssertNil(SesUyarisi.SayfaYeri.coz(""))
+        XCTAssertNil(SesUyarisi.SayfaYeri.coz(nil))
+        XCTAssertNil(SesUyarisi.SayfaYeri.coz(#"{"yer":{"x":1,"y":2,"g":3,"h":4,"tur":"baska"}}"#))
+    }
+
+    func testBantOynaticininYerinde() {
+        let kok = CGRect(x: 0, y: 0, width: 402, height: 874)
+        let guvenli = CGRect(x: 0, y: 62, width: 402, height: 778)
+        let yer = SesUyarisi.SayfaYeri(tur: .oynatici, cerceve: CGRect(x: 43, y: 768, width: 346, height: 54), sayfaGenisligi: 402)
+        let cerceve = SesUyarisi.cerceve(sayfaYeri: yer, web: kok, guvenli: guvenli, kok: kok, yukseklik: { _ in 48 })
+        XCTAssertEqual(cerceve, CGRect(x: 40, y: 765, width: 352, height: 60))
+        // Yazı sığmazsa (büyük yazı boyu) ortası aynı kalıp uzar.
+        let uzun = SesUyarisi.cerceve(sayfaYeri: yer, web: kok, guvenli: guvenli, kok: kok, yukseklik: { _ in 80 })
+        XCTAssertEqual(uzun.midY, cerceve.midY)
+        XCTAssertEqual(uzun.height, 80)
+    }
+
+    func testBantPencereninUstundeYaDaAltta() {
+        let kok = CGRect(x: 0, y: 0, width: 402, height: 874)
+        let guvenli = CGRect(x: 0, y: 62, width: 402, height: 778)
+        let pencere = SesUyarisi.SayfaYeri(tur: .pencere, cerceve: CGRect(x: 0, y: 575, width: 402, height: 299), sayfaGenisligi: 402)
+        XCTAssertEqual(SesUyarisi.cerceve(sayfaYeri: pencere, web: kok, guvenli: guvenli, kok: kok, yukseklik: { _ in 62 }),
+                       CGRect(x: 12, y: 503, width: 378, height: 62))
+        // Pencere çok uzunsa (üstünde yer yok): en üstte.
+        let uzun = SesUyarisi.SayfaYeri(tur: .pencere, cerceve: CGRect(x: 0, y: 120, width: 402, height: 754), sayfaGenisligi: 402)
+        XCTAssertEqual(SesUyarisi.cerceve(sayfaYeri: uzun, web: kok, guvenli: guvenli, kok: kok, yukseklik: { _ in 62 }).minY, 72)
+        // Yer bilinmiyorsa: altta, ev çizgisinin üstünde.
+        XCTAssertEqual(SesUyarisi.cerceve(sayfaYeri: nil, web: kok, guvenli: guvenli, kok: kok, yukseklik: { _ in 62 }),
+                       CGRect(x: 12, y: 766, width: 378, height: 62))
     }
 
     func testSecDilleri() {

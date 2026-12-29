@@ -22,7 +22,14 @@ class SpeechSynthesis { constructor() { this.speaking = false; this.paused = fal
 const pencere = new Hedef();
 Object.assign(pencere, { HTMLMediaElement, speechSynthesis: new SpeechSynthesis(), webkit: { messageHandlers: { readcrewSes: { postMessage: m => mesajlar.push(m) } } } });
 global.window = pencere;
-global.document = { querySelectorAll: () => [] };
+// Yer sorusu için sayfadaki öğeler (13. durum): kimlik → { hidden, stil, kutu }.
+const ogeler = {};
+global.document = {
+  querySelectorAll: () => [],
+  getElementById: k => ogeler[k] ? Object.assign({ hidden: false, getBoundingClientRect: () => ogeler[k].kutu }, ogeler[k]) : null,
+};
+pencere.getComputedStyle = o => o.stil || { display: 'block', visibility: 'visible', opacity: '1' };
+pencere.innerWidth = 402; pencere.innerHeight = 874;
 global.CustomEvent = Olay;
 // Betik SesUyarisi.swift'teki dizgiden çıkarılır (tek kaynak): Swift kaçışları geri çevrilir.
 const swift = fs.readFileSync(require('path').join(__dirname, '..', 'Readcrew', 'Kaynak', 'SesUyarisi.swift'), 'utf8');
@@ -99,5 +106,19 @@ pencere.addEventListener('readcrew-ses', o => sesOlaylari.push(o.detail.tur));
   window.__readcrewSes(true); assert.strictEqual(f.playbackRate, 0);
   window.__readcrewSes(false); window.__readcrewSes(false); assert.strictEqual(f.playbackRate, 1);
 
-  console.log('ses betiği: 12 durum tamam;', mesajlar.length, 'haber');
+  // 13) Bandın yeri: kelime penceresi açıksa o, yoksa görünen oynatıcı, ikisi de yoksa null.
+  const yeri = () => JSON.parse(window.__readcrewSesYeri());
+  assert.deepStrictEqual(yeri(), { yer: null, gen: 402, yuk: 874 });
+  ogeler.dinleme_hap = { kutu: { left: 43, top: 768, width: 346, height: 54, bottom: 822 } };
+  assert.deepStrictEqual(yeri().yer, { x: 43, y: 768, g: 346, h: 54, tur: 'oynatici' });
+  ogeler.panel = { kutu: { left: 0, top: 575, width: 402, height: 299, bottom: 874 } };
+  assert.deepStrictEqual(yeri().yer, { x: 0, y: 575, g: 402, h: 299, tur: 'pencere' });
+  ogeler.panel.kutu = { left: 0, top: 874, width: 402, height: 299, bottom: 1173 };  // kapalı çekmece: ekranın altında
+  assert.strictEqual(yeri().yer.tur, 'oynatici');
+  ogeler.dinleme_hap.hidden = true;  // dinlemiyor: oynatıcı gizli
+  assert.strictEqual(yeri().yer, null);
+  ogeler.dinleme_hap.hidden = false; ogeler.dinleme_hap.stil = { display: 'none', visibility: 'visible', opacity: '1' };
+  assert.strictEqual(yeri().yer, null);
+
+  console.log('ses betiği: 13 durum tamam;', mesajlar.length, 'haber');
 })().catch(h => { console.error('HATA', h); process.exit(1); });
