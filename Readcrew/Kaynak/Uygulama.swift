@@ -47,7 +47,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         pencere.makeKeyAndVisible()
         window = pencere
         ana = denetleyici
-        for baglam in connectionOptions.urlContexts { _ = GIDSignIn.sharedInstance.handle(baglam.url) }
+        baglantilariAc(connectionOptions.urlContexts)
     }
 
     // Site bağı (Universal Links): davet ve grup bağlantıları (/oku?davet=KOD, /oku?grup=KOD) uygulamada açılır.
@@ -56,8 +56,18 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         ana?.yukle(adres: adres)
     }
 
-    // Google girişinin dönüşü (com.googleusercontent.apps.… şeması).
+    // Google girişinin dönüşü (com.googleusercontent.apps.… şeması) ve "Readcrew'da aç" ile gelen dosyalar.
     func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
-        for baglam in URLContexts { _ = GIDSignIn.sharedInstance.handle(baglam.url) }
+        baglantilariAc(URLContexts)
+    }
+
+    private func baglantilariAc(_ baglamlar: Set<UIOpenURLContext>) {
+        for baglam in baglamlar {
+            if baglam.url.isFileURL {
+                ana?.dosyaAc(baglam.url)
+            } else {
+                _ = GIDSignIn.sharedInstance.handle(baglam.url)
+            }
+        }
     }
 }

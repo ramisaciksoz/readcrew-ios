@@ -256,6 +256,44 @@ final class SesUyarisiTestleri: XCTestCase {
     }
 }
 
+final class GelenDosyaTestleri: XCTestCase {
+    private func tur(_ ad: String) -> DosyaCesidi? { GelenDosya.turu(URL(fileURLWithPath: "/tmp/\(ad)"))?.cesit }
+
+    func testDosyaTurleri() {
+        XCTAssertEqual(tur("Kitap.EPUB"), .epub)
+        XCTAssertEqual(tur("ders.pdf"), .pdf)
+        for ad in ["a.txt", "b.md", "c.markdown", "d.html", "e.htm", "f.xhtml", "g.rtf", "h.docx", "i.odt"] {
+            XCTAssertEqual(tur(ad), .metin, ad)
+        }
+        XCTAssertNil(tur("arsiv.zip"))
+        XCTAssertNil(tur("resim.jpg"))
+        XCTAssertEqual(GelenDosya.turu(URL(fileURLWithPath: "/tmp/x.epub"))?.mime, "application/epub+zip")
+        XCTAssertEqual(DosyaCesidi.epub.girdi, "kitap_dosya")
+        XCTAssertEqual(DosyaCesidi.pdf.girdi, "pdf_dosya")
+        XCTAssertEqual(DosyaCesidi.metin.girdi, "metin_dosya")
+    }
+
+    func testParcalar() {
+        XCTAssertEqual(GelenDosya.parcalar(0), [])
+        XCTAssertEqual(GelenDosya.parcalar(10, parca: 4), [0 ..< 4, 4 ..< 8, 8 ..< 10])
+        XCTAssertEqual(GelenDosya.parcalar(8, parca: 4), [0 ..< 4, 4 ..< 8])
+        XCTAssertEqual(GelenDosya.parcalar(GelenDosya.parcaBoyu * 2 + 1).count, 3)
+    }
+
+    func testBetikVeInfoPlist() {
+        for parca in ["__readcrewDosya", "readcrew-dosya", "DataTransfer", "cancelable: true"] {
+            XCTAssertTrue(GelenDosya.betik.contains(parca), parca)
+        }
+        let turler = Bundle.main.object(forInfoDictionaryKey: "CFBundleDocumentTypes") as? [[String: Any]] ?? []
+        let hepsi = Set(turler.flatMap { $0["LSItemContentTypes"] as? [String] ?? [] })
+        for uti in ["org.idpf.epub-container", "com.adobe.pdf", "public.plain-text", "org.openxmlformats.wordprocessingml.document"] {
+            XCTAssertTrue(hepsi.contains(uti), uti)
+        }
+        XCTAssertTrue(turler.allSatisfy { ($0["LSHandlerRank"] as? String) == "Alternate" })
+        XCTAssertEqual(Bundle.main.object(forInfoDictionaryKey: "LSSupportsOpeningDocumentsInPlace") as? Bool, false)
+    }
+}
+
 final class AppleGirisTestleri: XCTestCase {
     func testNonce() {
         let izinli = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_")

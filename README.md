@@ -26,6 +26,12 @@ Firebase'den yalnız FirebaseMessaging.
   Ses açılınca devam eder" (ses açılana kadar), açılıp hâlâ çok kısıksa (≤ 0,1) "Ses çok kısık" (8 sn). Sayfaya
   iptal edilebilir `readcrew-ses` olayı gider (`detail.tur`: `kapandi` | `acildi`; preventDefault: dokunulmaz, yalnız
   uyarı). `SesUyarisi.swift`; betiğin denemesi `node araclar/ses-betigi-dene.js` (bulutta da çalışır).
+- **"Readcrew'da aç"** (1.1): EPUB, PDF ve metin dosyaları (.txt, .md, .html, .xhtml, .rtf, .docx, .odt) başka
+  uygulamalarda (WhatsApp, Dosyalar, Mail…) "aç / paylaş" seçeneklerinde Readcrew'u gösterir (Info.plist ›
+  CFBundleDocumentTypes, LSHandlerRank Alternate). Gelen dosya parça parça sayfaya verilir, File olur ve iptal
+  edilebilir `readcrew-dosya` olayı gider (`detail: { dosya, cesit: "epub" | "pdf" | "metin" }`); sayfa üstlenmezse
+  sitenin gizli girdisine (#kitap_dosya, #pdf_dosya, #metin_dosya) konur (`GelenDosya.swift`; deneme:
+  `node araclar/dosya-betigi-dene.js`).
 - **Arka plan sesi:** `UIBackgroundModes › audio`; sesli dinleme ekran kilitliyken ve başka uygulamaya geçince de sürer.
 
 ## Derleme

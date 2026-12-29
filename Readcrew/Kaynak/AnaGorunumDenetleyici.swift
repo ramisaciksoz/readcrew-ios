@@ -9,6 +9,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     private let ilkAdres: URL
     private let kopru = Kopru()
     private let sesUyarisi = SesUyarisi()
+    private let gelenDosya = GelenDosya()
     private let indirici = Indirici()
     private var hataEkrani: HataEkrani?
     private var yukleniyorEkrani: YukleniyorEkrani?
@@ -43,6 +44,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         kopru.denemeModu = denemeModu != nil
         Bildirimler.paylasilan.gorunum = self
         sesUyarisi.sahip = self
+        gelenDosya.sahip = self
         indirici.sahip = self
         webView = webGorunumuKur()
         webView.translatesAutoresizingMaskIntoConstraints = false
@@ -80,6 +82,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         icerik.addUserScript(WKUserScript(source: AnaGorunumDenetleyici.yakinlastirmaYok, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         icerik.add(sesUyarisi, contentWorld: .page, name: SesUyarisi.ad)  // ses kapalıyken uyarı ve bekleme
         icerik.addUserScript(WKUserScript(source: SesUyarisi.betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        icerik.addUserScript(WKUserScript(source: GelenDosya.betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))  // "Readcrew'da aç"
 
         let gorunum = WKWebView(frame: .zero, configuration: ayar)
         gorunum.navigationDelegate = self
@@ -121,6 +124,11 @@ final class AnaGorunumDenetleyici: UIViewController {
         kaydirma.bouncesZoom = false
         kaydirma.alwaysBounceHorizontal = false
         kaydirma.pinchGestureRecognizer?.isEnabled = false
+    }
+
+    /// Başka uygulamadan "Readcrew'da aç" ile gelen kitap dosyası (EPUB, PDF, metin): Kitaplık'a eklenir.
+    func dosyaAc(_ url: URL) {
+        gelenDosya.ac(url)
     }
 
     func yukle(adres: URL) {
@@ -300,6 +308,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
         renkleriGuncelle()
         AnaGorunumDenetleyici.yakinlastirmayiKapat(webView.scrollView)
         sesUyarisi.sayfaYuklendi()  // yeni sayfadaki ses betiğine kabuğun bildiği ses durumu
+        gelenDosya.sayfaYuklendi()  // bekleyen "Readcrew'da aç" dosyası varsa şimdi
         denemeModu?.sayfaYuklendi(self)
     }
 
