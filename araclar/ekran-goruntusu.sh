@@ -50,8 +50,14 @@ hazirla() {
   xcrun simctl install "$cihaz" "$UYGULAMA"
 }
 
+# Ekran adı "<vitrin>[+<ses bandı>[+<tema>]]" olabilir: ör. dinle+bekliyor+acik (ses bandı: bekliyor | uyari | cokKisik).
 cek() {
-  local cihaz="$1" ad="$2" dil="$3" sira="$4" ekran="$5" yer veri kayit
+  local cihaz="$1" ad="$2" dil="$3" sira="$4" girdi="$5" yer veri kayit ekran bant="" tema="$TEMA" geri
+  ekran="${girdi%%+*}"
+  case "$girdi" in *+*) geri="${girdi#*+}"; bant="${geri%%+*}"; case "$geri" in *+*) tema="${geri#*+}" ;; esac ;; esac
+  local ek=()
+  [ -n "$bant" ] && ek+=(-readcrewSesBandi "$bant")
+  case "$tema" in acik) xcrun simctl ui "$cihaz" appearance light >/dev/null 2>&1 || true ;; *) xcrun simctl ui "$cihaz" appearance dark >/dev/null 2>&1 || true ;; esac
   case "$dil" in tr) yer="tr_TR" ;; *) yer="en_US" ;; esac
   xcrun simctl terminate "$cihaz" "$PAKET" >/dev/null 2>&1 || true
   veri="$(xcrun simctl get_app_container "$cihaz" "$PAKET" data 2>/dev/null)"
@@ -59,7 +65,7 @@ cek() {
   rm -f "$kayit"
   sleep 1
   xcrun simctl launch "$cihaz" "$PAKET" -AppleLanguages "($dil)" -AppleLocale "$yer" \
-    -readcrewDeneme YES -readcrewTur vitrin -readcrewYol "/oku?vitrin=$ekran&dil=$dil&tema=$TEMA" >/dev/null
+    -readcrewDeneme YES -readcrewTur vitrin -readcrewYol "/oku?vitrin=$ekran&dil=$dil&tema=$tema" ${ek[@]+"${ek[@]}"} >/dev/null
   local gecen=0
   while [ ! -f "$kayit" ] && [ "$gecen" -lt "$EN_COK_BEKLE" ]; do sleep 1; gecen=$((gecen + 1)); done
   sleep 1
@@ -72,7 +78,7 @@ cek() {
   else
     echo "$ad-$dil-$sira ($ekran): kayıt gelmedi ($EN_COK_BEKLE sn)" >> "$SONUC/UYARI.txt"
   fi
-  printf '%s-%s-%s %s\n' "$ad" "$dil" "$sira" "$ekran" >> "$SONUC/sira.txt"
+  printf '%s-%s-%s %s\n' "$ad" "$dil" "$sira" "$girdi" >> "$SONUC/sira.txt"
 }
 
 for ad in $CIHAZ_TURLERI; do

@@ -249,6 +249,11 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
         }
     }
 
+    /// Yalnız deneme kipinde: bandın ekran görüntüsü için (AnaGorunumDenetleyici.denemeSesBandi).
+    func denemeGoster(_ tur: Bant) {
+        goster(tur)
+    }
+
     /// Yeni sayfa yüklenince: betiğin durumu sıfırdan başlar, kabuğun bildiği durum söylenir.
     func sayfaYuklendi() {
         sayfayaSoyle(kapali: kapali)

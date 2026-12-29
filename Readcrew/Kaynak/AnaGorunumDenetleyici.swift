@@ -126,6 +126,18 @@ final class AnaGorunumDenetleyici: UIViewController {
         kaydirma.pinchGestureRecognizer?.isEnabled = false
     }
 
+    /// Yalnız deneme kipinde (ekran görüntüsü): ses bandını gösterir (bekliyor | uyari | cokKisik).
+    func denemeSesBandi(_ ad: String) {
+        guard denemeModu != nil else { return }
+        let bant: SesUyarisi.Bant
+        switch ad {
+        case "uyari": bant = .uyari
+        case "cokKisik", "cokkisik": bant = .cokKisik
+        default: bant = .bekliyor
+        }
+        sesUyarisi.denemeGoster(bant)
+    }
+
     /// Başka uygulamadan "Readcrew'da aç" ile gelen kitap dosyası (EPUB, PDF, metin): Kitaplık'a eklenir.
     func dosyaAc(_ url: URL) {
         gelenDosya.ac(url)
