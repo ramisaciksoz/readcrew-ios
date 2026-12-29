@@ -116,7 +116,8 @@ dene() {
     sleep 2
     xcrun simctl launch "$cihaz" "$PAKET" -AppleLanguages "(tr)" -AppleLocale tr_TR \
       -readcrewDeneme YES -readcrewTur "$tur" ${ek[@]+"${ek[@]}"} >/dev/null
-    sleep "$BEKLE"
+    # konusma: telefonun sesiyle okuma denemeleri (sesler, kelime sınırları, cancel, pause/resume) uzun sürer.
+    if [ "$tur" = konusma ]; then sleep $((BEKLE + 60)); else sleep "$BEKLE"; fi
     resim "$cihaz" "$etiket-$tur"
   done
   sleep 3
@@ -131,7 +132,7 @@ dene() {
 
 ADRES="https://$ALAN" PAKET="$PAKET" bash araclar/sunucu-kontrol.sh > "$SONUC/sunucu-kontrol.txt" 2>&1 || true
 
-IPHONE_DENEMELER="${IPHONE_DENEMELER:-canli dis gizlilik:/gizlilik davet:/oku?davet=DENEME${ESKI:+ eskiad:https://$ESKI/oku}}"
+IPHONE_DENEMELER="${IPHONE_DENEMELER:-canli konusma dis gizlilik:/gizlilik davet:/oku?davet=DENEME${ESKI:+ eskiad:https://$ESKI/oku}}"
 IPAD_DENEMELER="${IPAD_DENEMELER:-canli}"
 # shellcheck disable=SC2086
 dene "$IPHONE" iphone $IPHONE_DENEMELER

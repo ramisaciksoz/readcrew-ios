@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import os
 import WebKit
@@ -54,15 +55,17 @@ final class DenemeModu {
     }
 
     static let olcumEnCokSure: TimeInterval = 25  // ölçüm bitmezse o ana kadarki kayıt yine yazılır
+    static let konusmaEnCokSure: TimeInterval = 75  // "konusma" ölçümü (telefonun sesiyle okuma denemeleri) daha uzun
 
     private func olc(_ gorunum: WKWebView) {
         var yazildi = false
+        let enCok = tur == "konusma" ? DenemeModu.konusmaEnCokSure : DenemeModu.olcumEnCokSure
         // Ölçüm betiği bir yerde takılırsa (cevap vermeyen köprü yöntemi) sonuç yine yazılsın: neyin takıldığı görünür.
-        DispatchQueue.main.asyncAfter(deadline: .now() + DenemeModu.olcumEnCokSure) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + enCok) { [weak self] in
             guard let self = self, !yazildi else { return }
             yazildi = true
             self.yaz(["tur": self.tur, "surum": Ayarlar.surum, "zaman": ISO8601DateFormatter().string(from: Date()),
-                      "hata": "olcum-bitmedi (\(Int(DenemeModu.olcumEnCokSure)) sn)", "olaylar": self.olaylar])
+                      "hata": "olcum-bitmedi (\(Int(enCok)) sn)", "olaylar": self.olaylar])
         }
         gorunum.callAsyncJavaScript(DenemeModu.olcumBetigi, arguments: ["tur": tur], in: nil, in: .page) { [weak self] sonuc in
             guard let self = self, !yazildi else { return }
@@ -70,6 +73,7 @@ final class DenemeModu {
             var kayit: [String: Any] = [
                 "tur": self.tur,
                 "surum": Ayarlar.surum,
+                "cikisSesi": Double(AVAudioSession.sharedInstance().outputVolume),  // 0 ise kabuk sesleri bekletir
                 "zaman": ISO8601DateFormatter().string(from: Date()),
                 "yakinlastirma": [
                     "en_az": Double(gorunum.scrollView.minimumZoomScale),
@@ -202,6 +206,68 @@ final class DenemeModu {
     if (r.speechSynthesis) { try { r.sesSayisi = speechSynthesis.getVoices().length; } catch (e) { r.sesSayisi = 'HATA: ' + e; } }
     r.share = typeof navigator.share;
     r.dil = navigator.language;
+    if (tur === 'konusma') {
+      // Telefonun sesi (WKWebView speechSynthesis; ana chat 7.3: getVoices, onboundary, cancel). Kabuğun ses
+      // beklemesi pause/resume'a dayandığı için onlar da denenir.
+      const ss = window.speechSynthesis;
+      const k = { var: !!ss };
+      if (ss) {
+        let sesler = ss.getVoices();
+        k.ilkSesSayisi = sesler.length;
+        if (!sesler.length) {
+          await new Promise(res => { const t = setTimeout(res, 3000); ss.addEventListener('voiceschanged', () => { clearTimeout(t); res(); }, { once: true }); });
+          sesler = ss.getVoices();
+        }
+        k.sesSayisi = sesler.length;
+        const diller = {};
+        for (const v of sesler) { const d = String(v.lang || '?').slice(0, 2); diller[d] = (diller[d] || 0) + 1; }
+        k.diller = diller;
+        const ornek = l => { const v = sesler.find(x => String(x.lang || '').toLowerCase().startsWith(l)); return v ? { ad: v.name, dil: v.lang, yerel: v.localService, varsayilan: v.default } : null; };
+        k.ornek = { tr: ornek('tr'), en: ornek('en'), de: ornek('de'), ar: ornek('ar') };
+        k.varsayilan = (sesler.find(v => v.default) || {}).lang || null;
+        const konus = (metin, dil, ms, ara) => new Promise(res => {
+          const s = { olaylar: [], sinirlar: [] };
+          const bas = performance.now();
+          const an = () => Math.round(performance.now() - bas);
+          let bitti = false;
+          const bitir = neden => {
+            if (bitti) return;
+            bitti = true;
+            s.bitis = neden; s.sure = an(); s.sonraKonusuyor = ss.speaking; s.sonraBekleyen = ss.pending;
+            res(s);
+          };
+          const u = new SpeechSynthesisUtterance(metin);
+          u.lang = dil;
+          u.onstart = () => { s.olaylar.push('start@' + an()); if (ara) ara(s, bitir); };
+          u.onboundary = e => { if (s.sinirlar.length < 40) s.sinirlar.push([e.name, e.charIndex, e.charLength === undefined ? null : e.charLength, an()]); };
+          u.onpause = () => s.olaylar.push('pause@' + an());
+          u.onresume = () => s.olaylar.push('resume@' + an());
+          u.onend = () => { s.olaylar.push('end@' + an()); if (!ara) bitir('end'); };
+          u.onerror = e => { s.olaylar.push('error:' + e.error + '@' + an()); if (!ara) bitir('error:' + e.error); };
+          setTimeout(() => bitir('zaman-asimi'), ms);
+          ss.speak(u);
+        });
+        k.ingilizce = await konus('Hello world, this is a short test.', 'en-US', 9000);
+        k.turkce = await konus('Merhaba dünya, bu kısa bir denemedir.', 'tr-TR', 9000);
+        // cancel: başladıktan 0,6 sn sonra; ardından 1,5 sn olaylar beklenir.
+        k.iptal = await konus('This is a much longer sentence that keeps speaking for several seconds, so cancel can stop it in the middle.', 'en-US', 9000, (s, bitir) => {
+          setTimeout(() => { s.iptalOncesi = ss.speaking; ss.cancel(); s.olaylar.push('cancel()'); setTimeout(() => bitir('iptal-sonrasi'), 1500); }, 600);
+        });
+        k.iptalSonrasiYeniden = await konus('Hello again.', 'en-US', 6000);
+        // pause / resume: duraklarken yeni kelime sınırı gelmemeli, sürünce gelmeli.
+        k.durakla = await konus('Now we test pause and resume on one long sentence, which should go on after the pause ends.', 'en-US', 15000, (s, bitir) => {
+          setTimeout(() => {
+            ss.pause(); s.olaylar.push('pause()'); s.sinirDurakladiginda = s.sinirlar.length;
+            setTimeout(() => {
+              s.duraklamadaYeniSinir = s.sinirlar.length - s.sinirDurakladiginda; s.duraklamadaPaused = ss.paused;
+              ss.resume(); s.olaylar.push('resume()'); s.sinirSurdugunde = s.sinirlar.length;
+              setTimeout(() => { s.surunceYeniSinir = s.sinirlar.length - s.sinirSurdugunde; bitir('bekleme-bitti'); }, 6000);
+            }, 1200);
+          }, 700);
+        });
+      }
+      r.konusma = k;
+    }
     if (tur === 'dis') {
       const a1 = Object.assign(document.createElement('a'), { href: 'https://example.com/yeni-pencere', target: '_blank' });
       const a2 = Object.assign(document.createElement('a'), { href: 'https://example.com/ayni-pencere' });
