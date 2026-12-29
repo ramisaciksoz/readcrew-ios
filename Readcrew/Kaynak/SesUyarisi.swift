@@ -348,10 +348,22 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
 
     /// Döndürünce ya da pencere boyu değişince: çerçeveyle yerleşen bant yeniden yerleşir.
     func boyutDegisti() {
+        yenidenYerlestir(canli: false)
+    }
+
+    /// Sayfaya yeniden sorup bandı yeni yerine taşır (canli: kayarak). Biçim değiştiyse (oynatıcı ↔ pencere) yeniden
+    /// kurulur; kullanıcı çubukla ayarlıyorsa kurulmaz, yalnız taşınır.
+    private func yenidenYerlestir(canli: Bool) {
         guard let bant = bant, cerceveli, let kok = sahip?.view else { return }
         sayfadakiYer { [weak self, weak bant] yer in
             guard let self = self, let bant = bant, self.bant === bant else { return }
-            self.yerlestir(bant, kok: kok, sayfaYeri: yer)
+            if bant.hap != (yer?.tur == .oynatici), !bant.cubukAcik, let tur = self.bantTuru {
+                bant.removeFromSuperview()
+                self.bant = nil
+                self.bandiKur(tur, kok: kok, sayfaYeri: yer, sonraOlc: false)
+            } else {
+                self.yerlestir(bant, kok: kok, sayfaYeri: yer, canli: canli)
+            }
         }
     }
 
@@ -433,6 +445,7 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
         }
         if let bant = bant {
             bant.guncelle(baslik: yazi.baslik, aciklama: yazi.aciklama)
+            if cerceveli { yenidenYerlestir(canli: true) }  // bu arada pencere açılmış/oynatıcı gelmiş olabilir
         } else if yer == .oynatici {
             if !yerlesiyor {
                 yerlesiyor = true
@@ -459,7 +472,7 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
         DispatchQueue.main.asyncAfter(deadline: .now() + SesUyarisi.gorunmeSuresi, execute: is_)
     }
 
-    private func bandiKur(_ tur: Bant, kok: UIView, sayfaYeri: SayfaYeri?) {
+    private func bandiKur(_ tur: Bant, kok: UIView, sayfaYeri: SayfaYeri?, sonraOlc: Bool = true) {
         let yazi = SesUyarisi.metin(tur)
         let hap = yer == .oynatici && sayfaYeri?.tur == .oynatici
         let yeni = SesBandi(baslik: yazi.baslik, aciklama: yazi.aciklama, hap: hap,
@@ -472,6 +485,13 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
             yerlestir(yeni, kok: kok, sayfaYeri: sayfaYeri)
             if let deneme = sahip?.denemeModu {
                 deneme.kaydet(olay: "sesBandiYeri", deger: sayfaYeri?.tur.rawValue ?? "alt")
+            }
+            // Dinleme yeni başladıysa oynatıcı o an kayarak geliyor olabilir (yeri kayarken ölçülür): biraz sonra iki kez
+            // yeniden ölçülür, yeri değiştiyse bant da kayarak gider.
+            if sonraOlc {
+                for gecikme in [0.35, 1.0] {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + gecikme) { [weak self] in self?.yenidenYerlestir(canli: true) }
+                }
             }
         } else {
             cerceveli = false
@@ -496,13 +516,24 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
     /// Bant altta mı (giriş ve çıkış aşağıdan): alt ve oynatici (pencerenin üstündeyken de aşağıdan gelir).
     private var asagidanMi: Bool { yer == .alt || yer == .oynatici }
 
-    private func yerlestir(_ bant: SesBandi, kok: UIView, sayfaYeri: SayfaYeri?) {
+    private func yerlestir(_ bant: SesBandi, kok: UIView, sayfaYeri: SayfaYeri?, canli: Bool = false) {
         var web = kok.bounds
         if let gorunum = sahip?.webView { web = gorunum.convert(gorunum.bounds, to: kok) }
         let cerceve = SesUyarisi.cerceve(sayfaYeri: sayfaYeri, web: web, guvenli: kok.safeAreaLayoutGuide.layoutFrame,
-                                         kok: kok.bounds, yukseklik: { bant.yukseklik(genislik: $0) })
-        bant.transform = .identity
-        bant.frame = cerceve.integral
+                                         kok: kok.bounds, yukseklik: { bant.yukseklik(genislik: $0) }).integral
+        guard bant.frame != cerceve else { return }
+        if canli, bant.frame != .zero, bant.transform.isIdentity {
+            UIView.animate(withDuration: 0.2) {
+                bant.frame = cerceve
+                bant.layoutIfNeeded()
+            }
+        } else {
+            bant.transform = .identity
+            bant.frame = cerceve
+        }
+        if let deneme = sahip?.denemeModu, canli {
+            deneme.kaydet(olay: "sesBandiTasindi", deger: "\(Int(cerceve.minY))")
+        }
     }
 
     /// "Sesi aç"a basıldı, ses çubuğu açıldı: kullanıcı ayarlarken bant kendiliğinden kapanmaz.
@@ -540,7 +571,7 @@ final class SesBandi: UIView, UIGestureRecognizerDelegate {
 
     private let kapat: () -> Void
     private let cubukAcildi: () -> Void
-    private let hap: Bool
+    let hap: Bool  // oynatıcının yerinde (uçları tam yuvarlak, tek satır)
     private let zemin = UIView()
     private let ust = UILabel()
     private let alt = UILabel()
