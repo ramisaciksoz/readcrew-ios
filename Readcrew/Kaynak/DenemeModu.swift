@@ -8,14 +8,16 @@ final class DenemeModu {
     let tur: String
     let yol: String?
     let sesBandi: String?  // vitrinde ekran görüntüsü için ses bandı: bekliyor | uyari | cokKisik
+    let sesBandiYeri: String?  // ust | ustAlti | alt
     private var calisti = false
     private var olaylar: [[String: String]] = []
     private let gunluk = Logger(subsystem: Ayarlar.kimlik, category: "deneme")
 
-    init(tur: String, yol: String? = nil, sesBandi: String? = nil) {
+    init(tur: String, yol: String? = nil, sesBandi: String? = nil, sesBandiYeri: String? = nil) {
         self.tur = tur
         self.yol = yol
         self.sesBandi = sesBandi
+        self.sesBandiYeri = sesBandiYeri
     }
 
     static func argumanlardan() -> DenemeModu? {
@@ -24,7 +26,8 @@ final class DenemeModu {
         let tur = ayar.string(forKey: "readcrewTur") ?? "canli"
         let yol = ayar.string(forKey: "readcrewYol").flatMap { $0.isEmpty ? nil : $0 }
         let bant = ayar.string(forKey: "readcrewSesBandi").flatMap { $0.isEmpty ? nil : $0 }
-        return DenemeModu(tur: tur, yol: yol, sesBandi: bant)
+        let bantYeri = ayar.string(forKey: "readcrewSesBandiYeri").flatMap { $0.isEmpty ? nil : $0 }
+        return DenemeModu(tur: tur, yol: yol, sesBandi: bant, sesBandiYeri: bantYeri)
     }
 
     func kaydet(olay: String, deger: String) {
@@ -93,7 +96,7 @@ final class DenemeModu {
             guard let self = self, let denetleyici = denetleyici else { return }
             let hazir = (sonuc as? Bool) == true
             if hazir || deneme >= DenemeModu.vitrinEnCokDeneme {
-                if let bant = self.sesBandi { denetleyici.denemeSesBandi(bant) }  // ses bandının görüntüsü için
+                if let bant = self.sesBandi { denetleyici.denemeSesBandi(bant, yer: self.sesBandiYeri) }  // ses bandının görüntüsü için
                 // Çizim ve yazı tipleri otursun diye kısa bir pay.
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self, weak denetleyici] in
                     self?.vitrinYaz(denetleyici?.webView, hazir: hazir, bekleme: Double(deneme) * 0.5)

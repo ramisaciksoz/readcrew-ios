@@ -50,13 +50,20 @@ hazirla() {
   xcrun simctl install "$cihaz" "$UYGULAMA"
 }
 
-# Ekran adı "<vitrin>[+<ses bandı>[+<tema>]]" olabilir: ör. dinle+bekliyor+acik (ses bandı: bekliyor | uyari | cokKisik).
+# Ekran adı "<vitrin>[+<ses bandı>[+<tema>[+<bandın yeri>]]]" olabilir: ör. dinle+bekliyor+acik+alt
+# (ses bandı: bekliyor | uyari | cokKisik; yer: ust | ustAlti | alt).
 cek() {
-  local cihaz="$1" ad="$2" dil="$3" sira="$4" girdi="$5" yer veri kayit ekran bant="" tema="$TEMA" geri
-  ekran="${girdi%%+*}"
-  case "$girdi" in *+*) geri="${girdi#*+}"; bant="${geri%%+*}"; case "$geri" in *+*) tema="${geri#*+}" ;; esac ;; esac
+  local cihaz="$1" ad="$2" dil="$3" sira="$4" girdi="$5" yer veri kayit ekran bant="" tema="$TEMA" bantyeri="" parca
+  local IFS_ESKI="$IFS"
+  IFS='+' read -r -a parca <<< "$girdi"
+  IFS="$IFS_ESKI"
+  ekran="${parca[0]}"
+  [ "${#parca[@]}" -gt 1 ] && bant="${parca[1]}"
+  [ "${#parca[@]}" -gt 2 ] && [ -n "${parca[2]}" ] && tema="${parca[2]}"
+  [ "${#parca[@]}" -gt 3 ] && bantyeri="${parca[3]}"
   local ek=()
   [ -n "$bant" ] && ek+=(-readcrewSesBandi "$bant")
+  [ -n "$bantyeri" ] && ek+=(-readcrewSesBandiYeri "$bantyeri")
   case "$tema" in acik) xcrun simctl ui "$cihaz" appearance light >/dev/null 2>&1 || true ;; *) xcrun simctl ui "$cihaz" appearance dark >/dev/null 2>&1 || true ;; esac
   case "$dil" in tr) yer="tr_TR" ;; *) yer="en_US" ;; esac
   xcrun simctl terminate "$cihaz" "$PAKET" >/dev/null 2>&1 || true

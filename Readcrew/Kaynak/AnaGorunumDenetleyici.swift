@@ -127,7 +127,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     }
 
     /// Yalnız deneme kipinde (ekran görüntüsü): ses bandını gösterir (bekliyor | uyari | cokKisik).
-    func denemeSesBandi(_ ad: String) {
+    func denemeSesBandi(_ ad: String, yer: String? = nil) {
         guard denemeModu != nil else { return }
         let bant: SesUyarisi.Bant
         switch ad {
@@ -135,7 +135,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         case "cokKisik", "cokkisik": bant = .cokKisik
         default: bant = .bekliyor
         }
-        sesUyarisi.denemeGoster(bant)
+        sesUyarisi.denemeGoster(bant, yer: yer.flatMap { SesUyarisi.Yer(rawValue: $0) })
     }
 
     /// Başka uygulamadan "Readcrew'da aç" ile gelen kitap dosyası (EPUB, PDF, metin): Kitaplık'a eklenir.

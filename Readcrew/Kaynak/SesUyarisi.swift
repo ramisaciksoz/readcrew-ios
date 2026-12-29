@@ -16,11 +16,15 @@ import WebKit
 final class SesUyarisi: NSObject, WKScriptMessageHandler {
     enum Bant: Equatable { case bekliyor, uyari, cokKisik }
 
+    /// Bandın yeri: ust (durum çubuğunun altı), ustAlti (sitenin üst çubuklarının altı), alt (oynatıcının üstü).
+    enum Yer: String { case ust, ustAlti, alt }
+
     static let ad = "readcrewSes"
     static let gorunmeSuresi: TimeInterval = 8
     static let kisikSiniri: Float = 0.1
 
     weak var sahip: AnaGorunumDenetleyici?
+    var yer: Yer = .ust
     private var bant: SesBandi?
     private var bantTuru: Bant?
     private var bantSayaci: DispatchWorkItem?
@@ -250,8 +254,19 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
     }
 
     /// Yalnız deneme kipinde: bandın ekran görüntüsü için (AnaGorunumDenetleyici.denemeSesBandi).
-    func denemeGoster(_ tur: Bant) {
+    func denemeGoster(_ tur: Bant, yer: Yer? = nil) {
+        if let yer = yer { self.yer = yer }
         goster(tur)
+    }
+
+    /// Bandın dikey yeri (güvenli alana göre; sitenin üst çubukları iPhone'da ~87 nk, iPad'de ~78 nk; alttaki
+    /// "Türkçesi" düğmesi ve oynatıcı güvenli alanın altından ~120–135 nk yukarıda).
+    static func dikeyKisit(_ yer: Yer, bant: UIView, kok: UIView) -> NSLayoutConstraint {
+        switch yer {
+        case .ust: return bant.topAnchor.constraint(equalTo: kok.safeAreaLayoutGuide.topAnchor, constant: 10)
+        case .ustAlti: return bant.topAnchor.constraint(equalTo: kok.safeAreaLayoutGuide.topAnchor, constant: 96)
+        case .alt: return bant.bottomAnchor.constraint(equalTo: kok.safeAreaLayoutGuide.bottomAnchor, constant: -150)
+        }
     }
 
     /// Yeni sayfa yüklenince: betiğin durumu sıfırdan başlar, kabuğun bildiği durum söylenir.
@@ -306,7 +321,7 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
             yeni.translatesAutoresizingMaskIntoConstraints = false
             kok.addSubview(yeni)
             NSLayoutConstraint.activate([
-                yeni.topAnchor.constraint(equalTo: kok.safeAreaLayoutGuide.topAnchor, constant: 10),
+                SesUyarisi.dikeyKisit(yer, bant: yeni, kok: kok),
                 yeni.centerXAnchor.constraint(equalTo: kok.centerXAnchor),
                 yeni.leadingAnchor.constraint(greaterThanOrEqualTo: kok.leadingAnchor, constant: 16),
                 yeni.trailingAnchor.constraint(lessThanOrEqualTo: kok.trailingAnchor, constant: -16),
@@ -314,7 +329,7 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
             ])
             bant = yeni
             yeni.alpha = 0
-            yeni.transform = CGAffineTransform(translationX: 0, y: -24)
+            yeni.transform = CGAffineTransform(translationX: 0, y: yer == .alt ? 24 : -24)
             UIView.animate(withDuration: 0.25) {
                 yeni.alpha = 1
                 yeni.transform = .identity
@@ -338,9 +353,10 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
         bantTuru = nil
         guard let bant = bant else { return }
         self.bant = nil
+        let kayma: CGFloat = yer == .alt ? 24 : -24
         UIView.animate(withDuration: 0.25, animations: {
             bant.alpha = 0
-            bant.transform = CGAffineTransform(translationX: 0, y: -24)
+            bant.transform = CGAffineTransform(translationX: 0, y: kayma)
         }, completion: { _ in bant.removeFromSuperview() })
     }
 }
@@ -369,7 +385,8 @@ final class SesBandi: UIView {
         addSubview(zemin)
 
         let simge = UIImageView(image: UIImage(systemName: "speaker.slash.fill"))
-        simge.tintColor = Ayarlar.mavi
+        // Karanlıkta koyu mavi seçilmiyor: açık mavi.
+        simge.tintColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.45, green: 0.68, blue: 1, alpha: 1) : Ayarlar.mavi }
         simge.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: 22, weight: .semibold)
         simge.setContentHuggingPriority(.required, for: .horizontal)
 
