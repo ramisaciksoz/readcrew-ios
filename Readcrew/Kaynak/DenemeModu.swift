@@ -55,7 +55,7 @@ final class DenemeModu {
     }
 
     static let olcumEnCokSure: TimeInterval = 25  // ölçüm bitmezse o ana kadarki kayıt yine yazılır
-    static let konusmaEnCokSure: TimeInterval = 75  // "konusma" ölçümü (telefonun sesiyle okuma denemeleri) daha uzun
+    static let konusmaEnCokSure: TimeInterval = 70  // "konusma" ölçümü (telefonun sesiyle okuma denemeleri) daha uzun
 
     private func olc(_ gorunum: WKWebView) {
         var yazildi = false
@@ -247,21 +247,21 @@ final class DenemeModu {
           setTimeout(() => bitir('zaman-asimi'), ms);
           ss.speak(u);
         });
-        k.ingilizce = await konus('Hello world, this is a short test.', 'en-US', 9000);
-        k.turkce = await konus('Merhaba dünya, bu kısa bir denemedir.', 'tr-TR', 9000);
+        k.ingilizce = await konus('Hello world, this is a short test.', 'en-US', 6000);
+        k.turkce = await konus('Merhaba dünya, bu kısa bir denemedir.', 'tr-TR', 6000);
         // cancel: başladıktan 0,6 sn sonra; ardından 1,5 sn olaylar beklenir.
-        k.iptal = await konus('This is a much longer sentence that keeps speaking for several seconds, so cancel can stop it in the middle.', 'en-US', 9000, (s, bitir) => {
+        k.iptal = await konus('This is a much longer sentence that keeps speaking for several seconds, so cancel can stop it in the middle.', 'en-US', 5000, (s, bitir) => {
           setTimeout(() => { s.iptalOncesi = ss.speaking; ss.cancel(); s.olaylar.push('cancel()'); setTimeout(() => bitir('iptal-sonrasi'), 1500); }, 600);
         });
-        k.iptalSonrasiYeniden = await konus('Hello again.', 'en-US', 6000);
+        k.iptalSonrasiYeniden = await konus('Hello again.', 'en-US', 4000);
         // pause / resume: duraklarken yeni kelime sınırı gelmemeli, sürünce gelmeli.
-        k.durakla = await konus('Now we test pause and resume on one long sentence, which should go on after the pause ends.', 'en-US', 15000, (s, bitir) => {
+        k.durakla = await konus('Now we test pause and resume on one long sentence, which should go on after the pause ends.', 'en-US', 10000, (s, bitir) => {
           setTimeout(() => {
             ss.pause(); s.olaylar.push('pause()'); s.sinirDurakladiginda = s.sinirlar.length;
             setTimeout(() => {
               s.duraklamadaYeniSinir = s.sinirlar.length - s.sinirDurakladiginda; s.duraklamadaPaused = ss.paused;
               ss.resume(); s.olaylar.push('resume()'); s.sinirSurdugunde = s.sinirlar.length;
-              setTimeout(() => { s.surunceYeniSinir = s.sinirlar.length - s.sinirSurdugunde; bitir('bekleme-bitti'); }, 6000);
+              setTimeout(() => { s.surunceYeniSinir = s.sinirlar.length - s.sinirSurdugunde; bitir('bekleme-bitti'); }, 4000);
             }, 1200);
           }, 700);
         });
