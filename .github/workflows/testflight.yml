@@ -7,6 +7,10 @@ on:
         description: "Safari Web Inspector (YES: deneme sürümü, NO: mağaza sürümü)"
         required: true
         default: "YES"
+      makine:
+        description: "xcode-27 (varsayılan; mağaza için bu) | macos-26 (xcode-27 makinesi bulunamazsa; yalnız TestFlight denemesi)"
+        required: false
+        default: "xcode-27"
 
 permissions:
   contents: write
@@ -17,7 +21,7 @@ concurrency:
 
 jobs:
   yukle:
-    runs-on: xcode-27  # iOS 27 SDK (Apple Nisan 2027 kuralı, ITMS-90725); LiveInk'le aynı
+    runs-on: ${{ inputs.makine || 'xcode-27' }}  # iOS 27 SDK (Apple Nisan 2027 kuralı, ITMS-90725); LiveInk'le aynı
     timeout-minutes: 45
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
