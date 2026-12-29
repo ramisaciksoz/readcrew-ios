@@ -296,10 +296,14 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
         }
     }
 
-    /// Yalnız deneme kipinde: bandın ekran görüntüsü için (AnaGorunumDenetleyici.denemeSesBandi).
-    func denemeGoster(_ tur: Bant, yer: Yer? = nil) {
+    /// Yalnız deneme kipinde: bandın ekran görüntüsü için (AnaGorunumDenetleyici.denemeSesBandi). cubuk: "Sesi aç"a
+    /// basılmış hâli (simülatörde sistemin çubuğu görünmediği için yerine aynı boyda sıradan çubuk).
+    func denemeGoster(_ tur: Bant, yer: Yer? = nil, cubuk: Bool = false) {
         if let yer = yer { self.yer = yer }
+        SesBandi.denemeCubugu = true
         goster(tur)
+        guard cubuk else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.bant?.sesAcBasildi() }
     }
 
     /// Bandın dikey yeri (güvenli alana göre; sitenin üst çubukları iPhone'da ~87 nk, iPad'de ~78 nk; alttaki
@@ -577,7 +581,8 @@ final class SesBandi: UIView, UIGestureRecognizerDelegate {
     private let alt = UILabel()
     private let dugme = UIButton(type: .system)
     private let yigin = UIStackView()
-    private var cubuk: MPVolumeView?
+    private var cubuk: UIView?
+    static var denemeCubugu = false  // yalnız deneme kipinde (ekran görüntüsü): sistemin çubuğu yerine sıradan çubuk
     private(set) var cubukAcik = false
 
     init(baslik: String, aciklama: String, hap: Bool, kapat: @escaping () -> Void, cubukAcildi: @escaping () -> Void) {
@@ -691,12 +696,24 @@ final class SesBandi: UIView, UIGestureRecognizerDelegate {
     var metinler: [String] { [ust.text ?? "", alt.text ?? ""] }
 
     /// "Sesi aç": uygulama sesi kendisi açamaz; düğmenin yerinde sistemin ses çubuğu açılır (yalnız gerçek cihazda görünür).
-    @objc private func sesAcBasildi() {
+    @objc func sesAcBasildi() {
         guard !cubukAcik else { return }
         cubukAcik = true
-        let yeni = MPVolumeView(frame: .zero)
-        yeni.setValue(false, forKey: "showsRouteButton")  // yönlendirme düğmesi yok (özellik iOS 13'te eskidi; KVC ile)
-        yeni.tintColor = SesBandi.vurgu
+        let yeni: UIView
+        if SesBandi.denemeCubugu {
+            // Simülatörde sistemin çubuğu görünmez; görüntü için aynısı gibi sıradan çubuk (sistemin çubuğu da UISlider).
+            let sirada = UISlider()
+            sirada.minimumValue = 0
+            sirada.maximumValue = 1
+            sirada.value = 0
+            sirada.minimumTrackTintColor = SesBandi.vurgu
+            yeni = sirada
+        } else {
+            let sistem = MPVolumeView(frame: .zero)
+            sistem.setValue(false, forKey: "showsRouteButton")  // yönlendirme düğmesi yok (özellik iOS 13'te eskidi; KVC ile)
+            sistem.tintColor = SesBandi.vurgu
+            yeni = sistem
+        }
         yeni.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             yeni.widthAnchor.constraint(equalToConstant: hap ? 150 : 170),

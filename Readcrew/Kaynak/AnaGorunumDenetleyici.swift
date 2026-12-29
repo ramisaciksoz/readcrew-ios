@@ -135,13 +135,16 @@ final class AnaGorunumDenetleyici: UIViewController {
 
     func denemeSesBandi(_ ad: String, yer: String? = nil) {
         guard denemeModu != nil else { return }
+        // "<bant>Cubuk": "Sesi aç"a basılmış hâli (ör. bekliyorCubuk).
+        let cubuk = ad.hasSuffix("Cubuk")
+        let tur = cubuk ? String(ad.dropLast(5)) : ad
         let bant: SesUyarisi.Bant
-        switch ad {
+        switch tur {
         case "uyari": bant = .uyari
         case "cokKisik", "cokkisik": bant = .cokKisik
         default: bant = .bekliyor
         }
-        sesUyarisi.denemeGoster(bant, yer: yer.flatMap { SesUyarisi.Yer(rawValue: $0) })
+        sesUyarisi.denemeGoster(bant, yer: yer.flatMap { SesUyarisi.Yer(rawValue: $0) }, cubuk: cubuk)
     }
 
     /// Başka uygulamadan "Readcrew'da aç" ile gelen kitap dosyası (EPUB, PDF, metin): Kitaplık'a eklenir.
