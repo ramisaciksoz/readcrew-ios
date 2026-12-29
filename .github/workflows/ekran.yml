@@ -19,6 +19,10 @@ on:
         description: "iphone63 ipad13 (iphone69 isteğe bağlı)"
         required: false
         default: "iphone63 ipad13"
+      makine:
+        description: "xcode-27 (varsayılan) | macos-26 (xcode-27 makinesi bulunamazsa; görüntü için yeter)"
+        required: false
+        default: "xcode-27"
 
 permissions:
   contents: write
@@ -29,7 +33,7 @@ concurrency:
 
 jobs:
   ekran:
-    runs-on: xcode-27  # LiveInk'le aynı; açık depoda ücretsiz standart makine
+    runs-on: ${{ inputs.makine || 'xcode-27' }}  # LiveInk'le aynı; açık depoda ücretsiz standart makine
     timeout-minutes: 60
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
