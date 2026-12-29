@@ -1,6 +1,7 @@
 import AuthenticationServices
 import UIKit
 import WebKit
+import MediaPlayer
 import XCTest
 @testable import Readcrew
 
@@ -87,7 +88,7 @@ final class KopruTestleri: XCTestCase {
     func testBetik() {
         let betik = Kopru.betik(simgeler: ["apple": "data:image/png;base64,AAAA"], denemeModu: false)
         XCTAssertTrue(betik.contains("platform: 'ios'"))
-        for yontem in ["googleGiris", "appleGiris", "disAc", "bildirimJetonu", "simgeler", "window.webkit.messageHandlers.readcrew"] {
+        for yontem in ["googleGiris", "appleGiris", "disAc", "medya", "bildirimJetonu", "simgeler", "window.webkit.messageHandlers.readcrew"] {
             XCTAssertTrue(betik.contains(yontem), yontem)
         }
         XCTAssertTrue(betik.contains("{\"apple\":\"data:image/png;base64,AAAA\"}"))
@@ -417,5 +418,55 @@ final class YardimciTestleri: XCTestCase {
         let uzun = String(repeating: "a", count: 300) + ".epub"
         XCTAssertTrue(DosyaAdi.temizle(uzun).hasSuffix(".epub"))
         XCTAssertLessThanOrEqual(DosyaAdi.temizle(uzun).count, 120)
+    }
+}
+
+final class MedyaTestleri: XCTestCase {
+    func testDurumCozulur() {
+        let durum = Medya.Durum.coz(#"{"durum":"caliyor","kitap":" Walden ","bolum":"Economy","kapak":""}"#)
+        XCTAssertEqual(durum, Medya.Durum(tur: .caliyor, kitap: "Walden", bolum: "Economy", kapak: ""))
+        XCTAssertEqual(Medya.Durum.coz(#"{"durum":"kapandi"}"#)?.tur, .kapandi)
+        XCTAssertEqual(Medya.Durum.coz(#"{"durum":"duraklatildi","kitap":"A"}"#)?.bolum, "")
+        XCTAssertNil(Medya.Durum.coz(#"{"durum":"bilinmez"}"#))
+        XCTAssertNil(Medya.Durum.coz("bozuk {"))
+        XCTAssertNil(Medya.Durum.coz("{}"))
+        XCTAssertNil(Medya.Durum.coz(nil))
+    }
+
+    func testKartBilgisi() {
+        let calan = Medya.bilgi(Medya.Durum(tur: .caliyor, kitap: "Walden", bolum: "Economy", kapak: ""), kapak: nil)
+        XCTAssertEqual(calan[MPMediaItemPropertyTitle] as? String, "Walden")
+        XCTAssertEqual(calan[MPMediaItemPropertyArtist] as? String, "Economy")
+        XCTAssertEqual(calan[MPNowPlayingInfoPropertyPlaybackRate] as? Double, 1.0)
+        XCTAssertNil(calan[MPMediaItemPropertyPlaybackDuration])  // süre çubuğu yok
+        XCTAssertNil(calan[MPNowPlayingInfoPropertyElapsedPlaybackTime])
+        XCTAssertNil(calan[MPMediaItemPropertyArtwork])
+        let duran = Medya.bilgi(Medya.Durum(tur: .duraklatildi, kitap: "", bolum: "", kapak: ""), kapak: UIImage(systemName: "book"))
+        XCTAssertEqual(duran[MPMediaItemPropertyTitle] as? String, "Readcrew")
+        XCTAssertNil(duran[MPMediaItemPropertyArtist])
+        XCTAssertEqual(duran[MPNowPlayingInfoPropertyPlaybackRate] as? Double, 0.0)
+        XCTAssertNotNil(duran[MPMediaItemPropertyArtwork])
+    }
+
+    func testKapakResmi() {
+        let bicim = UIGraphicsImageRendererFormat.default()
+        bicim.scale = 1
+        let resim = UIGraphicsImageRenderer(size: CGSize(width: 1000, height: 600), format: bicim).image { baglam in
+            UIColor.red.setFill()
+            baglam.fill(CGRect(x: 0, y: 0, width: 1000, height: 600))
+        }
+        guard let png = resim.pngData() else { return XCTFail("png yok") }
+        let kapak = Medya.kapakResmi("data:image/png;base64," + png.base64EncodedString())
+        XCTAssertEqual(kapak.map { max($0.size.width, $0.size.height) }, 512)  // en çok 512
+        XCTAssertNil(Medya.kapakResmi("data:image/png;base64,bozuk!!"))
+        XCTAssertNil(Medya.kapakResmi("https://readcrew.app/kapak.png"))
+        XCTAssertNil(Medya.kapakResmi(""))
+    }
+
+    func testBetikteMedya() {
+        let betik = Kopru.betik(simgeler: [:], denemeModu: false, bildirim: false)
+        for parca in ["medya: function", "__readcrewMedyaKomutu", "readcrew-medya", "navigator.mediaSession", "previoustrack", "nexttrack"] {
+            XCTAssertTrue(betik.contains(parca), parca)
+        }
     }
 }

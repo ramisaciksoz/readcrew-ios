@@ -47,6 +47,7 @@ echo "== Ses ve dosya betikleri (sahte WebKit ortamında) =="
 DURUM_SES=0
 node araclar/ses-betigi-dene.js > "$SONUC/ses-betigi.txt" 2>&1 || DURUM_SES=$?
 node araclar/dosya-betigi-dene.js >> "$SONUC/ses-betigi.txt" 2>&1 || DURUM_SES=$?
+node araclar/kopru-betigi-dene.js >> "$SONUC/ses-betigi.txt" 2>&1 || DURUM_SES=$?
 cat "$SONUC/ses-betigi.txt"
 
 echo "== Birim testleri =="

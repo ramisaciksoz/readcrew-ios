@@ -51,6 +51,38 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             if (veri) for (var k in veri) m[k] = veri[k];
             return kanal.postMessage(m);
           };
+          // Kilit ekranı kartı (Medya.swift). Kabuktan sayfaya düğme: readcrew-medya olayı. WebKit çalan <audio> için
+          // kendi kartını da kurduğundan aynı bilgi navigator.mediaSession'a da yazılır; aynı düğme iki yoldan (kabuk ve
+          // WebKit) gelirse sayfaya bir kez gider.
+          var sonKomut = { komut: '', zaman: 0 };
+          var medyaKomutu = function (komut) {
+            var simdi = Date.now();
+            if (komut === sonKomut.komut && simdi - sonKomut.zaman < 400) return false;
+            sonKomut = { komut: komut, zaman: simdi };
+            window.dispatchEvent(new CustomEvent('readcrew-medya', { detail: { komut: komut } }));
+            return true;
+          };
+          Object.defineProperty(window, '__readcrewMedyaKomutu', { value: medyaKomutu });
+          var aynala = function (o) {
+            var ms = navigator.mediaSession;
+            if (!ms) return;
+            var eylemler = [['play', 'oynat'], ['pause', 'duraklat'], ['previoustrack', 'onceki'], ['nexttrack', 'sonraki']];
+            try {
+              if (o.durum === 'kapandi') {
+                ms.metadata = null;
+                ms.playbackState = 'none';
+                eylemler.forEach(function (e) { try { ms.setActionHandler(e[0], null); } catch (h) {} });
+                return;
+              }
+              if (window.MediaMetadata) {
+                ms.metadata = new MediaMetadata({ title: String(o.kitap || 'Readcrew'), artist: String(o.bolum || ''),
+                  artwork: o.kapak ? [{ src: String(o.kapak), sizes: '512x512' }] : [] });
+              }
+              ms.playbackState = o.durum === 'caliyor' ? 'playing' : 'paused';
+              eylemler.forEach(function (e) { try { ms.setActionHandler(e[0], function () { medyaKomutu(e[1]); }); } catch (h) {} });
+              ['seekbackward', 'seekforward', 'seekto'].forEach(function (a) { try { ms.setActionHandler(a, null); } catch (h) {} });
+            } catch (h) {}
+          };
           var K = {
             platform: 'ios',
             surum: \(json(Ayarlar.surum)),
@@ -61,6 +93,11 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             },
             appleGiris: function () { return gonder('appleGiris'); },
             disAc: function (adres) { return gonder('disAc', { adres: String(adres == null ? '' : adres) }); },
+            medya: function (girdi) {
+              var metin = typeof girdi === 'string' ? girdi : JSON.stringify(girdi == null ? {} : girdi);
+              try { aynala(JSON.parse(metin) || {}); } catch (h) {}
+              return gonder('medya', { json: metin });
+            },
             bildirimJetonu: function () { return gonder('bildirimJetonu'); }\(bildirimNesnesi)
           };
           \(dene)
@@ -106,6 +143,8 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             cevap(.hata("yok", "bildirim-henuz-yok"))  // eski ad; site artık window.ReadcrewUygulama.bildirim'i kullanır
         case "bildirimDurum", "bildirimIste", "bildirimKapat", "bildirimAyarlar":
             bildirim(yontem, replyHandler)
+        case "medya":
+            replyHandler(Medya.paylasilan.guncelle(govde["json"] as? String), nil)  // kilit ekranı kartı: true ya da false
         case "_dene" where denemeModu:
             replyHandler(["tamam": true, "x": govde["x"] ?? NSNull(), "surum": Ayarlar.surum], nil)
         default:

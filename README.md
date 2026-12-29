@@ -36,6 +36,11 @@ Firebase'den yalnız FirebaseMessaging.
   sitenin gizli girdisine (#kitap_dosya, #pdf_dosya, #metin_dosya) konur (`GelenDosya.swift`; deneme:
   `node araclar/dosya-betigi-dene.js`).
 - **Arka plan sesi:** `UIBackgroundModes › audio`; sesli dinleme ekran kilitliyken ve başka uygulamaya geçince de sürer.
+- **Kilit ekranı kartı** (1.1, Android'le aynı köprü): sayfa `medya(json)` ile `{durum: caliyor | duraklatildi | kapandi,
+  kitap, bolum, kapak}` söyler; kartta kitap, bölüm, kapak (yoksa amblem), ⏮ ⏯ ⏭; süre çubuğu ve sarma yok. Düğmeler
+  sayfaya `readcrew-medya` olayı `{komut: oynat | duraklat | onceki | sonraki}` olarak gider (kulaklık da: tek, iki, üç
+  basış). Telefon, başka ses ya da kulaklık çıkınca "duraklat"; kendiliğinden sürmez. WebKit'in `<audio>` için kurduğu
+  kendi kartına aynı bilgi `navigator.mediaSession`'dan yazılır; aynı komut iki yoldan gelirse sayfaya bir kez gider.
 
 ## Derleme
 

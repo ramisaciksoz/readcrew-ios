@@ -43,6 +43,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         kopru.sahip = self
         kopru.denemeModu = denemeModu != nil
         Bildirimler.paylasilan.gorunum = self
+        Medya.paylasilan.sahip = self
         sesUyarisi.sahip = self
         gelenDosya.sahip = self
         indirici.sahip = self
@@ -318,6 +319,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        Medya.paylasilan.sayfaDegisti()  // eski sayfanın dinlemesi bitti: kilit ekranı kartı kalkar
         hataEkraniniKaldir()
         AnaGorunumDenetleyici.yakinlastirmayiKapat(webView.scrollView)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.yukleniyorKaldir() }
@@ -343,6 +345,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
 
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         gunluk.error("içerik süreci kapandı; sayfa yeniden yükleniyor")
+        Medya.paylasilan.sayfaDegisti()
         denemeModu?.kaydet(olay: "surecKapandi", deger: sonIstenenAdres?.absoluteString ?? "")
         webView.load(URLRequest(url: sonIstenenAdres ?? ilkAdres))
     }

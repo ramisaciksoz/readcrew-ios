@@ -174,6 +174,24 @@ final class DenemeModu {
       r.bildirim = (K && K.bildirim) ? { yontemler: Object.keys(K.bildirim), donmus: Object.isFrozen(K.bildirim), durum: await zamanli(K.bildirim.durum()), ayarlar: await zamanli(K.bildirim.ayarlar()) } : 'yok';
     } catch (e) { r.bildirim = 'HATA: ' + e; }
     r.sesKancasi = { kurulu: window.__readcrewSesKancasi === true, durum: typeof window.__readcrewSes === 'function', oynat: String(HTMLMediaElement.prototype.play).indexOf('[native code]') < 0, konus: !!(window.speechSynthesis && String(Object.getPrototypeOf(speechSynthesis).speak).indexOf('[native code]') < 0) };
+    // Kilit ekranı kartı (medya): kabuk kartı kurar, denemede bir kez sayfaya "sonraki" yollar; aynı komut iki kez gelmez.
+    if (tur === 'canli' && K && typeof K.medya === 'function') {
+      const gelen = [];
+      const dinle = e => gelen.push(e.detail && e.detail.komut);
+      window.addEventListener('readcrew-medya', dinle);
+      try {
+        r.medya = { mediaSession: 'mediaSession' in navigator, mediaMetadata: typeof window.MediaMetadata };
+        r.medya.caliyor = await zamanli(K.medya(JSON.stringify({ durum: 'caliyor', kitap: 'Walden', bolum: 'Economy', kapak: '' })));
+        await new Promise(res => setTimeout(res, 1200));
+        r.medya.gelenKomutlar = gelen.slice();
+        r.medya.ikiKez = [window.__readcrewMedyaKomutu('onceki'), window.__readcrewMedyaKomutu('onceki')];
+        r.medya.webkitBilgi = navigator.mediaSession ? { baslik: navigator.mediaSession.metadata ? navigator.mediaSession.metadata.title : null, durum: navigator.mediaSession.playbackState } : null;
+        r.medya.gecersiz = await zamanli(K.medya('{"durum":"bilinmez"}'));
+        r.medya.kapandi = await zamanli(K.medya({ durum: 'kapandi' }));
+        r.medya.webkitSonra = navigator.mediaSession ? { baslik: navigator.mediaSession.metadata ? navigator.mediaSession.metadata.title : null, durum: navigator.mediaSession.playbackState } : null;
+      } catch (e) { r.medya = 'HATA: ' + e; }
+      window.removeEventListener('readcrew-medya', dinle);
+    }
     try { r.disAcGecersiz = K ? await zamanli(K.disAc('javascript:alert(1)')) : 'yok'; } catch (e) { r.disAcGecersiz = 'HATA: ' + e; }
     try { r.disAc = K ? await zamanli(K.disAc('https://example.com/kopru')) : 'yok'; } catch (e) { r.disAc = 'HATA: ' + e; }
     try { r.googleBosIstemci = K ? await zamanli(K.googleGiris({})) : 'yok'; } catch (e) { r.googleBosIstemci = 'HATA: ' + e; }
