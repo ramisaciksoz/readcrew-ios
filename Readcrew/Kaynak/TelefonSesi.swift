@@ -61,13 +61,32 @@ enum TelefonSesi {
         return ad.prefix(1).uppercased(with: yerel) + ad.dropFirst()
     }
 
-    static func rehber(dil kod: String, anaSurum: Int, ipad: Bool, kitapDili: String?) -> Rehber {
+    /// Okunan dilin lehçesi, dilin olağan bölgesinden başkaysa (en-GB, fr-CA, pt-PT gibi) arayüzün dilinde adı:
+    /// "İngilizce (Birleşik Krallık)". Olağan bölgeyse (en-US, tr-TR) ya da bölge yoksa nil: metinler değişmez.
+    /// Telefon'da sayfa aksanı lang'la seçer (en-GB) ve o bölgenin sesiyle okunur (YerelSes.sec): kaliteli sesi de
+    /// Ayarlar'da o lehçenin sesleri arasından seçmek gerekir.
+    static func lehceAdi(_ kod: String, arayuz: String) -> String? {
+        let parcalar = kod.replacingOccurrences(of: "_", with: "-").split(separator: "-").map(String.init)
+        guard parcalar.count >= 2, let bolge = parcalar.last?.uppercased(), bolge.count == 2, bolge.allSatisfy(\.isLetter)
+        else { return nil }
+        let kok = parcalar[0].lowercased()
+        let olagan = Locale.Language(identifier: kok).maximalIdentifier.split(separator: "-").last.map { $0.uppercased() }
+        guard bolge != olagan else { return nil }
+        let yerel = Locale(identifier: arayuz)
+        guard let ad = yerel.localizedString(forIdentifier: "\(kok)_\(bolge)"), !ad.isEmpty else { return nil }
+        return ad.prefix(1).uppercased(with: yerel) + ad.dropFirst()
+    }
+
+    /// okunanDil: Telefon'un son okuduğu lang (en-GB gibi); lehçesi olağan değilse 6. adım o lehçenin seslerini söyler.
+    static func rehber(dil kod: String, anaSurum: Int, ipad: Bool, kitapDili: String?, okunanDil: String? = nil) -> Rehber {
         let y = yol(dil: kod, anaSurum: anaSurum)
         let kitap = kitapDili.map { String($0.split(separator: "-").first ?? Substring($0)).lowercased() }
         let ingilizce = kitap == nil || kitap == "en"
+        let lehce: (String) -> String? = { arayuz in okunanDil.flatMap { lehceAdi($0, arayuz: arayuz) } }
         let cihaz = ipad ? "iPad" : "iPhone"
         switch dil(kod) {
         case .tr:
+            let ornek = lehce("tr").map { " (\($0) seslerinde)" } ?? (ingilizce ? " (İngilizcede ör. Ava, Zoe)" : "")
             let iyelik = ipad ? "iPad'in" : "iPhone'un"
             return Rehber(
                 baslik: "\(iyelik) sesini güzelleştir",
@@ -82,7 +101,7 @@ enum TelefonSesi {
                     Adim(simge: "globe", renk: "yesil", baslik: kitap.map { dilAdi($0, arayuz: kod) } ?? "Kitabın dili",
                          aciklama: kitap == nil ? "Ör. İngilizce" : "Okuduğun kitabın dili", ok: true),
                     Adim(simge: "icloud.and.arrow.down", renk: "turuncu", baslik: "Doğal bir ses indir",
-                         aciklama: "En doğalları Yüksek Kaliteli yazanlar" + (ingilizce ? " (İngilizcede ör. Ava, Zoe)" : "")
+                         aciklama: "En doğalları Yüksek Kaliteli yazanlar" + ornek
                             + "; yoksa Geliştirilmiş. Bulut simgesine bas; ses 100 MB'tan büyük olabilir, Wi‑Fi'de indir. "
                             + "İnince sese dokunup seç.",
                          ok: false),
@@ -92,6 +111,7 @@ enum TelefonSesi {
                 not: "\(cihaz) bu ayar sayfasını uygulamaların açmasına izin vermiyor; bu yüzden yolu adım adım gösteriyoruz.",
                 kapat: "Anladım")
         case .de:
+            let ornek = lehce("de").map { " (bei den Stimmen für \($0))" } ?? (ingilizce ? " (auf Englisch z. B. Ava, Zoe)" : "")
             return Rehber(
                 baslik: "Bessere Stimme für dein \(cihaz)",
                 giris: "Die Option Telefon liest mit der eigenen Stimme deines \(cihaz). Die vorinstallierte Stimme ist einfach "
@@ -105,7 +125,7 @@ enum TelefonSesi {
                     Adim(simge: "globe", renk: "yesil", baslik: kitap.map { dilAdi($0, arayuz: kod) } ?? "Sprache deines Buchs",
                          aciklama: kitap == nil ? "z. B. Englisch" : "Die Sprache deines Buchs", ok: true),
                     Adim(simge: "icloud.and.arrow.down", renk: "turuncu", baslik: "Natürliche Stimme laden",
-                         aciklama: "Am natürlichsten sind die mit Premium" + (ingilizce ? " (auf Englisch z. B. Ava, Zoe)" : "")
+                         aciklama: "Am natürlichsten sind die mit Premium" + ornek
                             + ". Tippe auf die Wolke; eine Stimme kann über 100 MB groß sein, nutze WLAN. Danach tippe auf die "
                             + "Stimme, um sie zu wählen.",
                          ok: false),
@@ -115,6 +135,7 @@ enum TelefonSesi {
                 not: "Das \(cihaz) lässt Apps diese Einstellungsseite nicht öffnen, darum zeigen wir dir den Weg Schritt für Schritt.",
                 kapat: "Verstanden")
         case .en:
+            let ornek = lehce("en").map { " (among the \($0) voices)" } ?? (ingilizce ? " (in English e.g. Ava, Zoe)" : "")
             return Rehber(
                 baslik: "Make your \(cihaz)'s voice better",
                 giris: "The Phone option reads with your \(cihaz)'s own voice. The voice it comes with is basic and sounds "
@@ -128,7 +149,7 @@ enum TelefonSesi {
                     Adim(simge: "globe", renk: "yesil", baslik: kitap.map { dilAdi($0, arayuz: kod) } ?? "Your book's language",
                          aciklama: kitap == nil ? "e.g. English" : "The language of your book", ok: true),
                     Adim(simge: "icloud.and.arrow.down", renk: "turuncu", baslik: "Download a natural voice",
-                         aciklama: "The most natural ones say Premium" + (ingilizce ? " (in English e.g. Ava, Zoe)" : "")
+                         aciklama: "The most natural ones say Premium" + ornek
                             + ". Tap the cloud icon; a voice can be over 100 MB, so use Wi‑Fi. When it's done, tap the voice "
                             + "to choose it.",
                          ok: false),

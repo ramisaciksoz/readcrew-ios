@@ -572,6 +572,13 @@ final class TelefonSesiTestleri: XCTestCase {
         XCTAssertEqual(r.kapat, "Anladım")
         XCTAssertEqual(r.adimlar.filter(\.ok).count, 5)
 
+        // İngiliz aksanıyla okunuyorsa (en-GB) 6. adım Amerikan örnek sesleri değil o lehçenin seslerini söyler.
+        let uk = TelefonSesi.rehber(dil: "tr-TR", anaSurum: 26, ipad: false, kitapDili: "en", okunanDil: "en-GB")
+        XCTAssertTrue(uk.adimlar[5].aciklama.contains("Birleşik Krallık"))
+        XCTAssertFalse(uk.adimlar[5].aciklama.contains("Ava"))
+        XCTAssertTrue(TelefonSesi.rehber(dil: "tr-TR", anaSurum: 26, ipad: false, kitapDili: "en", okunanDil: "en-US")
+                        .adimlar[5].aciklama.contains("Ava"))
+
         let ipad = TelefonSesi.rehber(dil: "de", anaSurum: 26, ipad: true, kitapDili: "de")
         XCTAssertEqual(ipad.adimlar[4].baslik, "Deutsch")
         XCTAssertFalse(ipad.adimlar[5].aciklama.contains("Ava"))   // örnek sesler yalnız İngilizce için
@@ -694,9 +701,28 @@ final class YerelSesTestleri: XCTestCase {
         XCTAssertTrue(betik.contains("telefonSesi: function (dil)"))
         XCTAssertTrue(betik.contains("sesOner: function (dil)"))
         XCTAssertEqual(AnaGorunumDenetleyici.sesDurumu(["ad": "Ava", "kalite": "yuksek", "dil": "en-US"]),
-                       SesRehberi.SesDurumu(ad: "Ava", kalite: .yuksek))
+                       SesRehberi.SesDurumu(ad: "Ava", kalite: .yuksek, dil: "en-US"))
         XCTAssertNil(AnaGorunumDenetleyici.sesDurumu(nil))
         XCTAssertNil(AnaGorunumDenetleyici.sesDurumu(["ad": "Ava", "kalite": "bilinmez"]))
+    }
+
+    func testLehce() {
+        XCTAssertEqual(TelefonSesi.lehceAdi("en-GB", arayuz: "tr")?.hasPrefix("İngilizce"), true)
+        XCTAssertEqual(TelefonSesi.lehceAdi("en_GB", arayuz: "en")?.contains("United Kingdom"), true)
+        XCTAssertNotNil(TelefonSesi.lehceAdi("pt-PT", arayuz: "de"))
+        XCTAssertNil(TelefonSesi.lehceAdi("en-US", arayuz: "tr"))
+        XCTAssertNil(TelefonSesi.lehceAdi("tr-TR", arayuz: "tr"))
+        XCTAssertNil(TelefonSesi.lehceAdi("pt-BR", arayuz: "en"))
+        XCTAssertNil(TelefonSesi.lehceAdi("en", arayuz: "tr"))
+        XCTAssertNil(TelefonSesi.lehceAdi("ar-001", arayuz: "tr"))
+        XCTAssertNil(TelefonSesi.lehceAdi("", arayuz: "tr"))
+        // Rehberin durum kartı ve alttan sayfa da o lehçeyi söyler; olağan bölgede metin değişmez.
+        let lehce = TelefonSesi.lehceAdi("en-GB", arayuz: Metin.arayuz) ?? "?"
+        XCTAssertTrue(SesRehberi.durumMetni(.init(ad: "Daniel", kalite: .basit, dil: "en-GB")).aciklama.contains(lehce))
+        XCTAssertEqual(SesRehberi.durumMetni(.init(ad: "Samantha", kalite: .basit, dil: "en-US")).aciklama,
+                       SesRehberi.durumMetni(.init(ad: "Samantha", kalite: .basit)).aciklama)
+        XCTAssertTrue(SesOneriSayfasi.metinler(lehce: lehce).aciklama.contains(lehce))
+        XCTAssertFalse(SesOneriSayfasi.metinler().aciklama.contains(lehce))
     }
 
     func testOneriSayfasi() {

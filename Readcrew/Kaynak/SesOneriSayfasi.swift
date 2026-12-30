@@ -5,12 +5,15 @@ import UIKit
 /// "Sonra" kapatır. Sayfa açtırır: ReadcrewUygulama.sesOner(dil) (AnaGorunumDenetleyici.sesOner).
 final class SesOneriSayfasi: UIViewController {
     private let ad: String
+    private let dil: String
     private let nasil: () -> Void
     private let yigin = UIStackView()
     private var icerikYuksekligi: CGFloat = 600
 
-    init(ad: String, nasil: @escaping () -> Void) {
+    /// dil: okuyan sesin dili (en-GB gibi); lehçesi olağan değilse metin o lehçenin seslerini söyler.
+    init(ad: String, dil: String = "", nasil: @escaping () -> Void) {
         self.ad = ad
+        self.dil = dil
         self.nasil = nasil
         super.init(nibName: nil, bundle: nil)
         let ipad = UIDevice.current.userInterfaceIdiom == .pad
@@ -28,12 +31,18 @@ final class SesOneriSayfasi: UIViewController {
 
     private static var cihaz: String { UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone" }
 
-    static var metinler: (baslik: String, aciklama: String, nasil: String, sonra: String, onerilen: String) {
+    static func metinler(lehce: String? = nil) -> (baslik: String, aciklama: String, nasil: String, sonra: String, onerilen: String) {
         let ipad = UIDevice.current.userInterfaceIdiom == .pad
+        let ayarlar = ipad ? "iPad'inin" : "telefonunun"
+        let aciklama = lehce.map { l in
+            Metin.sec(tr: "Daha doğal ses için \(ayarlar) ayarlarından \(l) sesleri arasından Yüksek Kaliteli bir ses seç; yoksa Geliştirilmiş olanı.",
+                      en: "For a more natural voice, pick a Premium voice among the \(l) voices in your \(cihaz)'s settings, or else an Enhanced one.",
+                      de: "Für eine natürlichere Stimme wähle in den Einstellungen deines \(cihaz) bei den Stimmen für \(l) eine Premium-Stimme, sonst eine erweiterte.")
+        } ?? Metin.sec(tr: "Daha doğal ses için \(ayarlar) ayarlarından bu dilin Yüksek Kaliteli sesini seç; yoksa Geliştirilmiş olanı.",
+                       en: "For a more natural voice, pick this language's Premium voice in your \(cihaz)'s settings, or else an Enhanced one.",
+                       de: "Für eine natürlichere Stimme wähle in den Einstellungen deines \(cihaz) die Premium-Stimme dieser Sprache, sonst eine erweiterte.")
         return (Metin.sec(tr: "Okuyan ses basit", en: "The reading voice is basic", de: "Die Vorlesestimme ist einfach"),
-                Metin.sec(tr: "Daha doğal ses için \(ipad ? "iPad'inin" : "telefonunun") ayarlarından bu dilin Yüksek Kaliteli sesini seç; yoksa Geliştirilmiş olanı.",
-                          en: "For a more natural voice, pick this language's Premium voice in your \(cihaz)'s settings, or else an Enhanced one.",
-                          de: "Für eine natürlichere Stimme wähle in den Einstellungen deines \(cihaz) die Premium-Stimme dieser Sprache, sonst eine erweiterte."),
+                aciklama,
                 Metin.sec(tr: "Nasıl yapılır?", en: "Show me how", de: "Wie geht das?"),
                 Metin.sec(tr: "Sonra", en: "Later", de: "Später"),
                 Metin.sec(tr: "önerilen", en: "recommended", de: "empfohlen"))
@@ -67,7 +76,7 @@ final class SesOneriSayfasi: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .systemGroupedBackground
         view.accessibilityIdentifier = "sesOneri"
-        let m = SesOneriSayfasi.metinler
+        let m = SesOneriSayfasi.metinler(lehce: TelefonSesi.lehceAdi(dil, arayuz: Metin.arayuz))
 
         let kaydir = UIScrollView()
         kaydir.alwaysBounceVertical = false

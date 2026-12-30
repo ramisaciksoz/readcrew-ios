@@ -263,7 +263,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         let rehber = TelefonSesi.rehber(dil: Locale.preferredLanguages.first ?? "tr",
                                         anaSurum: ProcessInfo.processInfo.operatingSystemVersion.majorVersion,
                                         ipad: UIDevice.current.userInterfaceIdiom == .pad,
-                                        kitapDili: TelefonSesi.sonKitapDili)
+                                        kitapDili: TelefonSesi.sonKitapDili, okunanDil: TelefonSesi.sonOkunanDil)
         if let deneme = denemeModu, !zorla {
             deneme.kaydet(olay: "sesAyarlari", deger: rehber.baslik + " | " + rehber.adimlar.map(\.baslik).joined(separator: " › "))
             return
@@ -279,7 +279,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         guard let bilgi = bilgi, let ad = bilgi["ad"], let kalite = bilgi["kalite"].flatMap(YerelSes.Kalite.init(rawValue:)) else {
             return nil
         }
-        return SesRehberi.SesDurumu(ad: ad, kalite: kalite)
+        return SesRehberi.SesDurumu(ad: ad, kalite: kalite, dil: bilgi["dil"] ?? "")
     }
 
     /// Sayfa Telefon seçilince sorar (ReadcrewUygulama.sesOner): okuyan ses basitse alttan sayfa açılır (Ramis'in seçimi,
@@ -299,7 +299,7 @@ final class AnaGorunumDenetleyici: UIViewController {
             }
             let ust = self.enUstteki()
             guard !(ust is SesOneriSayfasi), !(ust is SesRehberi) else { return bitti(false) }
-            _ = self.ustteGoster(SesOneriSayfasi(ad: durum.ad, nasil: { [weak self] in self?.telefonSesiRehberi() }))
+            _ = self.ustteGoster(SesOneriSayfasi(ad: durum.ad, dil: durum.dil, nasil: { [weak self] in self?.telefonSesiRehberi() }))
             bitti(true)
         }
     }

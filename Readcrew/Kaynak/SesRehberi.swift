@@ -9,6 +9,7 @@ final class SesRehberi: UIViewController {
     struct SesDurumu: Equatable {
         let ad: String
         let kalite: YerelSes.Kalite
+        var dil: String = ""   // okuyan sesin dili (en-GB gibi); lehçesi olağan değilse metin o lehçeyi söyler
     }
 
     private let rehber: TelefonSesi.Rehber
@@ -157,8 +158,15 @@ final class SesRehberi: UIViewController {
 
     static func durumMetni(_ durum: SesDurumu) -> (baslik: String, aciklama: String) {
         if durum.kalite == .basit {
-            return (Metin.sec(tr: "Şu an okuyan ses basit: \(durum.ad)", en: "The reading voice is basic: \(durum.ad)",
-                              de: "Die Vorlesestimme ist einfach: \(durum.ad)"),
+            let baslik = Metin.sec(tr: "Şu an okuyan ses basit: \(durum.ad)", en: "The reading voice is basic: \(durum.ad)",
+                                   de: "Die Vorlesestimme ist einfach: \(durum.ad)")
+            if let lehce = TelefonSesi.lehceAdi(durum.dil, arayuz: Metin.arayuz) {
+                return (baslik, Metin.sec(
+                    tr: "Aşağıdaki adımlarla \(lehce) sesleri arasından Yüksek Kaliteli bir ses seç; yoksa Geliştirilmiş olanı. Seçince burada yeşil ✓ görürsün.",
+                    en: "Use the steps below to pick a Premium voice among the \(lehce) voices, or else an Enhanced one. Then you'll see a green ✓ here.",
+                    de: "Wähle mit den Schritten unten bei den Stimmen für \(lehce) eine Premium-Stimme, sonst eine erweiterte. Dann siehst du hier ein grünes ✓."))
+            }
+            return (baslik,
                     Metin.sec(tr: "Aşağıdaki adımlarla bu dilin Yüksek Kaliteli sesini seç; yoksa Geliştirilmiş olanı. Seçince burada yeşil ✓ görürsün.",
                               en: "Use the steps below to pick this language's Premium voice, or else an Enhanced one. Then you'll see a green ✓ here.",
                               de: "Wähle mit den Schritten unten die Premium-Stimme dieser Sprache, sonst eine erweiterte. Dann siehst du hier ein grünes ✓."))

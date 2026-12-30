@@ -74,6 +74,9 @@ enum Metin {
 
     static func sec(tr: String, en: String) -> String { turkceMi ? tr : en }
 
+    /// sec(tr:en:de:) hangi dili seçiyorsa onun kodu (dil ve bölge adlarını aynı dilde yazmak için).
+    static var arayuz: String { turkceMi ? "tr" : (almancaMi ? "de" : "en") }
+
     /// Almancası verilmişse Almanca cihazda o (sitenin de Almanca arayüzü var); yoksa Türkçe ya da İngilizce.
     static func sec(tr: String, en: String, de: String) -> String { turkceMi ? tr : (almancaMi ? de : en) }
 }
