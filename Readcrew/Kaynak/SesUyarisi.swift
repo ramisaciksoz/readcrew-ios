@@ -6,7 +6,7 @@ import WebKit
 
 /// Ses kapalıyken uyarı ve ses tamamen kısılınca bekleme (Android'le aynı davranış; sitede değişiklik yok).
 /// - Sayfa sesli bir şey çalmaya başlarsa (dinleme, konuşma, kelime sesi, önizleme, sesli mesaj, cihazın okuması)
-///   kabuğun betiği haber verir ("caliyor", 1,5 sn'de en çok bir).
+///   kabuğun betiği haber verir ("caliyor|ses" ya da "caliyor|konusma", her biri 1,5 sn'de en çok bir).
 /// - Ses düzeyi izlenir (AVAudioSession.outputVolume). Tamamen kapanınca (0) sayfaya "kapandi" denir: betik çalan
 ///   sesleri olduğu yerde bekletir (hız 0; pause değil, sayfanın onpause'u işi bitirmesin), cihazın okumasını
 ///   duraklatır. Açılınca "acildi": kaldığı yerden sürer. Her haberde o anki durum yeniden söylenir: bir olay kaçarsa
@@ -79,8 +79,14 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
   if (!kanal || window.__readcrewSesKancasi) return;
   Object.defineProperty(window, '__readcrewSesKancasi', { value: true });
   var yolla = function (h) { try { kanal.postMessage(h); } catch (e) {} };
-  var sonCalma = 0;
-  var caliyor = function () { var t = Date.now(); if (t - sonCalma < 1500) return; sonCalma = t; yolla('caliyor'); };
+  // Çalma başlıyor: kabuk ses oturumunu sesin çeşidine göre ayarlar ('ses': WebKit <audio>, 'konusma': telefonun sesi).
+  var sonCalma = {};
+  var caliyor = function (tur) {
+    var t = Date.now();
+    if (t - (sonCalma[tur] || 0) < 1500) return;
+    sonCalma[tur] = t;
+    yolla('caliyor|' + tur);
+  };
   // Telefonun sesiyle okunan dil (her dil bir kez): kabuk o dilde kaliteli ses yoksa öneri bandını gösterir.
   var soylenenDiller = {};
   var konusmaDili = function (u) {
@@ -197,7 +203,7 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
     M.play = function () {
       var m = this, s = false;
       try { s = sesli(m); } catch (e) {}
-      if (s) { ekle(m); caliyor(); }
+      if (s) { ekle(m); caliyor('ses'); }
       var p = asilCal.apply(m, arguments);
       if (s && p && typeof p.then === 'function') {
         sozBekleyen.add(m);
@@ -223,7 +229,7 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
     S.speak = function (u) {
       var s = false;
       try { s = !u || u.volume !== 0; } catch (e) {}
-      if (s) { caliyor(); konusmaDili(u); }
+      if (s) { caliyor('konusma'); konusmaDili(u); }
       var sonuc = konus.apply(this, arguments);
       if (s && sesKapali) {
         if (izinli) {
@@ -298,12 +304,11 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
             return
         }
         switch haber {
-        case "caliyor":
-            // Çalma başlıyor: ses oturumu etkin olsun ki düzey haberleri gelsin; sonra o anki durum sayfaya.
-            DispatchQueue.global(qos: .userInitiated).async {
-                try? AVAudioSession.sharedInstance().setActive(true)
-                let seviye = AVAudioSession.sharedInstance().outputVolume
-                DispatchQueue.main.async { self.seviyeDegisti(seviye) }
+        case "caliyor", "caliyor|konusma", "caliyor|ses":
+            // Çalma başlıyor: ses oturumu etkin olsun ki düzey haberleri gelsin; sonra o anki durum sayfaya. WebKit
+            // <audio>'sunda oturum karışan olur (SesOturumu: yoksa WebKit'in sesiyle birbirini keser).
+            SesOturumu.calmaBasladi(haber == "caliyor|ses" ? .web : .konusma) { [weak self] seviye in
+                self?.seviyeDegisti(seviye)
             }
         case "tutuldu":
             tutuluyor = true
@@ -453,7 +458,7 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
     /// Beklerken düzey haberi kaçmasın diye saniyede bir bakılır (ses oturumu o sırada etkin olmayabilir).
     private func yoklamayiBaslat() {
         guard yoklama == nil else { return }
-        DispatchQueue.global(qos: .userInitiated).async { try? AVAudioSession.sharedInstance().setActive(true) }
+        SesOturumu.etkinlestir()
         yoklama = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             self?.seviyeDegisti(AVAudioSession.sharedInstance().outputVolume)
         }

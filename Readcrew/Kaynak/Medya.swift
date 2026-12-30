@@ -14,7 +14,10 @@ import WebKit
 /// - Kabuk → sayfa: `readcrew-medya` olayı `{komut: oynat | duraklat | onceki | sonraki}`. İşi sayfa yapar.
 /// - Kulaklık: tek basış oynat/duraklat, iki basış sonraki, üç basış önceki (iOS bunları togglePlayPause, nextTrack,
 ///   previousTrack komutu olarak verir).
-/// - Telefon gelince, başka uygulama sesi alınca ya da kulaklık çıkınca sayfaya "duraklat" gider; kendiliğinden sürmez.
+/// - Telefon gelince ya da başka uygulama sesi alınca (gerçek dış kesinti) sayfaya "kesinti" gider (sayfa tanımıyorsa
+///   "duraklat"); kulaklık çıkınca "duraklat". Kendiliğinden sürmez. WebKit <audio>'su çalarken bizim oturumun kesintisi
+///   sayfaya gitmez: o sesi WebKit kendi oturumunda çalar, gerçek kesintide onu WebKit durdurur (SesOturumu).
+///   Eskiden her kesinti "duraklat"tı: WebKit'in kendi sesi bizim oturumu kesince Edge ve Gemini 1 cümlede duruyordu.
 /// - WebKit çalan <audio> için kendi kartını da kurar ve aynı komut merkezine bağlanır: betik aynı bilgiyi
 ///   navigator.mediaSession'a da yazar (kart iki yoldan da aynı görünsün), aynı komut iki yoldan gelirse sayfaya bir
 ///   kez gider (betikteki __readcrewMedyaKomutu).
@@ -148,11 +151,9 @@ final class Medya {
             komut.isEnabled = false
         }
         let bildirim = NotificationCenter.default
-        // Telefon, alarm ya da başka bir uygulamanın sesi: duraklat; kesinti bitince kendiliğinden sürmez.
+        // Telefon, Siri, alarm ya da başka bir uygulamanın sesi: sayfa duraklar; kesinti bitince kendiliğinden sürmez.
         gozlemciler.append(bildirim.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] n in
-            guard let ham = n.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-                  AVAudioSession.InterruptionType(rawValue: ham) == .began, self?.son?.tur == .caliyor else { return }
-            _ = self?.sayfaya("duraklat")
+            self?.kesintiGeldi(n.userInfo ?? [:])
         })
         // Kulaklık (ya da Bluetooth hoparlör) çıktı: duraklat.
         gozlemciler.append(bildirim.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] n in
@@ -162,11 +163,42 @@ final class Medya {
         })
     }
 
+    /// Ses oturumu kesintisi: neyse günlüğe yazılır; gerçek dış kesintiyse sayfa duraklar.
+    private func kesintiGeldi(_ bilgi: [AnyHashable: Any]) {
+        guard let ham = bilgi[AVAudioSessionInterruptionTypeKey] as? UInt,
+              let tur = AVAudioSession.InterruptionType(rawValue: ham) else { return }
+        let askida = (bilgi[AVAudioSessionInterruptionWasSuspendedKey] as? NSNumber)?.boolValue ?? false
+        let neden = (bilgi[AVAudioSessionInterruptionReasonKey] as? UInt).map(String.init) ?? "-"
+        let kaynak = SesOturumu.kaynak
+        let karar = Medya.kesintiSayfayaGitsinMi(tur: tur, askida: askida, caliyor: son?.tur == .caliyor, kaynak: kaynak)
+        let tanim = "tur=\(tur == .began ? "basladi" : "bitti") neden=\(neden) askida=\(askida) ses=\(kaynak.rawValue) " +
+            (karar ? "sayfaya gitti" : "sayfaya gitmedi")
+        gunluk.info("ses kesintisi: \(tanim, privacy: .public)")
+        sahip?.denemeModu?.kaydet(olay: "kesinti", deger: tanim)
+        if karar { _ = sayfaya("kesinti") }
+    }
+
+    /// Kesinti sayfayı duraklatsın mı: yalnız başlarken, uygulama askıdayken birikmiş değilse, sayfa çalıyorken ve son
+    /// ses telefonun sesiyse (uygulamanın oturumunda). WebKit <audio>'su çalarken bizim oturumun kesintisi ya WebKit'in
+    /// kendi sesidir ya da WebKit'in sesini de kesen bir dış kesintidir; o sesi WebKit kendisi durdurur.
+    static func kesintiSayfayaGitsinMi(tur: AVAudioSession.InterruptionType, askida: Bool, caliyor: Bool,
+                                       kaynak: SesOturumu.Kaynak) -> Bool {
+        tur == .began && !askida && caliyor && kaynak != .web
+    }
+
     private func komutlariAc(_ acik: Bool) {
         let m = MPRemoteCommandCenter.shared()
         for komut in [m.playCommand, m.pauseCommand, m.togglePlayPauseCommand, m.previousTrackCommand, m.nextTrackCommand] {
             komut.isEnabled = acik
         }
+    }
+
+    /// "kesinti"yi tanımayan sayfaya "duraklat" gider (sayfa tanıyınca window.__readcrewKesintiTanir = true der).
+    static func komutBetigi(_ komut: String) -> String {
+        let js = komut == "kesinti"
+            ? "(window.__readcrewKesintiTanir ? 'kesinti' : 'duraklat')"
+            : Kopru.json(komut)
+        return "window.__readcrewMedyaKomutu && window.__readcrewMedyaKomutu(\(js))"
     }
 
     /// Komutu sayfaya iletir (readcrew-medya). Kart yoksa ya da sayfa bizim değilse komut işlenmez.
@@ -175,7 +207,7 @@ final class Medya {
         guard let web = sahip?.webView, Ayarlar.bizimMi(web.url) else { return .commandFailed }
         gunluk.info("medya komutu: \(komut, privacy: .public)")
         sahip?.denemeModu?.kaydet(olay: "medyaKomutu", deger: komut)
-        web.evaluateJavaScript("window.__readcrewMedyaKomutu && window.__readcrewMedyaKomutu(\(Kopru.json(komut)))") { _, hata in
+        web.evaluateJavaScript(Medya.komutBetigi(komut)) { _, hata in
             if let hata = hata { self.gunluk.error("medya komutu sayfaya gitmedi: \(String(describing: hata), privacy: .public)") }
         }
         return .success

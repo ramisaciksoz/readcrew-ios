@@ -317,6 +317,41 @@ final class DenemeModu {
       }
       r.konusma = k;
     }
+    if (tur === 'medya') {
+      // Ana sohbet, 30 Ara: Edge ve Gemini (<audio>) 1 cümlede duruyordu. Kart "çalıyor"ken sesli bir <audio> (1 sn ton)
+      // üç kez art arda çalınır: kabuktan sayfaya komut (duraklat, kesinti) gitmemeli, her biri sonuna dek çalmalı.
+      const m = { komutlar: [], sonuc: [] };
+      const dinle = e => m.komutlar.push(e.detail && e.detail.komut);
+      window.addEventListener('readcrew-medya', dinle);
+      try { m.kart = await zamanli(K.medya(JSON.stringify({ durum: 'caliyor', kitap: 'Deneme', bolum: 'Ses', kapak: '' }))); }
+      catch (e) { m.kart = 'HATA: ' + e; }
+      const ton = (() => {
+        const hz = 8000, n = hz, v = new DataView(new ArrayBuffer(44 + n * 2));
+        const yaz = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+        yaz(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); yaz(8, 'WAVEfmt '); v.setUint32(16, 16, true);
+        v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, hz, true); v.setUint32(28, hz * 2, true);
+        v.setUint16(32, 2, true); v.setUint16(34, 16, true); yaz(36, 'data'); v.setUint32(40, n * 2, true);
+        for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(Math.sin(i / hz * 2 * Math.PI * 440) * 6000), true);
+        let s = ''; const b = new Uint8Array(v.buffer);
+        for (let i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+        return 'data:audio/wav;base64,' + btoa(s);
+      })();
+      for (let i = 0; i < 3; i++) {
+        const a = new Audio(ton);
+        const bas = performance.now();
+        try { await a.play(); } catch (e) { m.sonuc.push('play-hata:' + e.name); continue; }
+        const son = await new Promise(res => {
+          a.onended = () => res('bitti'); a.onpause = () => res(a.ended ? 'bitti' : 'durdu');
+          setTimeout(() => res('zaman-asimi'), 4000);
+        });
+        m.sonuc.push(son + '@' + Math.round(performance.now() - bas));
+        await new Promise(res => setTimeout(res, 300));
+      }
+      await new Promise(res => setTimeout(res, 800));
+      window.removeEventListener('readcrew-medya', dinle);
+      try { await zamanli(K.medya(JSON.stringify({ durum: 'kapandi' }))); } catch (e) {}
+      r.medya = m;
+    }
     if (tur === 'dis') {
       const a1 = Object.assign(document.createElement('a'), { href: 'https://example.com/yeni-pencere', target: '_blank' });
       const a2 = Object.assign(document.createElement('a'), { href: 'https://example.com/ayni-pencere' });

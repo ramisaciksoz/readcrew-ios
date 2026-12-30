@@ -220,7 +220,7 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
                 soz.volume = hacim
                 soz.pitchMultiplier = perde
                 self.numaralar[ObjectIdentifier(soz)] = (no, soz)
-                try? AVAudioSession.sharedInstance().setActive(true)
+                SesOturumu.calmaBasladi(.konusma)   // uygulamanın oturumunda, karışmayan
                 self.sentez.speak(soz)
                 let tanim = "\(dil) \(ses?.name ?? "-") kalite=\(ses?.quality.rawValue ?? 0)"
                 self.sahip?.denemeModu?.kaydet(olay: "yerelSes", deger: tanim)

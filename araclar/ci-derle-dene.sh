@@ -118,7 +118,11 @@ dene() {
     xcrun simctl launch "$cihaz" "$PAKET" -AppleLanguages "(tr)" -AppleLocale tr_TR \
       -readcrewDeneme YES -readcrewTur "$tur" ${ek[@]+"${ek[@]}"} >/dev/null
     # konusma: telefonun sesiyle okuma denemeleri (sesler, kelime sınırları, cancel, pause/resume) uzun sürer.
-    if [ "$tur" = konusma ] || [ "$tur" = yerel ]; then sleep $((BEKLE + 80)); else sleep "$BEKLE"; fi
+    case "$tur" in
+      konusma|yerel) sleep $((BEKLE + 80)) ;;
+      medya) sleep $((BEKLE + 15)) ;;   # kart "çalıyor"ken üç <audio> (kesinti denemesi)
+      *) sleep "$BEKLE" ;;
+    esac
     resim "$cihaz" "$etiket-$tur"
   done
   sleep 3

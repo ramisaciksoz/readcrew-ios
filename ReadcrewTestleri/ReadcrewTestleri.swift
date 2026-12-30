@@ -780,3 +780,35 @@ final class YerelSesTestleri: XCTestCase {
         withExtendedLifetime(yukleme) {}
     }
 }
+
+/// Ana sohbet, 30 Ara: uygulamada Edge ve Gemini (<audio>) 1 cümlede duruyordu. WebKit'in sesi ile bizim oturum
+/// birbirini kesiyordu; Medya her kesintide sayfaya "duraklat" gönderiyordu.
+final class SesKesintisiTestleri: XCTestCase {
+    func testOturumSecenekleri() {
+        XCTAssertEqual(SesOturumu.secenekler(.web), [.mixWithOthers])   // WebKit'in sesini kesmesin, ondan kesilmesin
+        XCTAssertEqual(SesOturumu.secenekler(.konusma), [])
+        XCTAssertEqual(SesOturumu.secenekler(.yok), [])
+    }
+
+    func testKesintiKarari() {
+        XCTAssertTrue(Medya.kesintiSayfayaGitsinMi(tur: .began, askida: false, caliyor: true, kaynak: .konusma))
+        XCTAssertFalse(Medya.kesintiSayfayaGitsinMi(tur: .began, askida: false, caliyor: true, kaynak: .web))
+        XCTAssertFalse(Medya.kesintiSayfayaGitsinMi(tur: .ended, askida: false, caliyor: true, kaynak: .konusma))
+        XCTAssertFalse(Medya.kesintiSayfayaGitsinMi(tur: .began, askida: true, caliyor: true, kaynak: .konusma))
+        XCTAssertFalse(Medya.kesintiSayfayaGitsinMi(tur: .began, askida: false, caliyor: false, kaynak: .konusma))
+    }
+
+    func testKesintiKomutu() {
+        let kesinti = Medya.komutBetigi("kesinti")
+        XCTAssertTrue(kesinti.contains("__readcrewKesintiTanir ? 'kesinti' : 'duraklat'"))
+        XCTAssertTrue(Medya.komutBetigi("duraklat").contains("__readcrewMedyaKomutu(\"duraklat\")"))
+    }
+
+    func testBetikSesinCesidiniSoyler() {
+        let b = SesUyarisi.betik
+        XCTAssertTrue(b.contains("caliyor('ses')"))
+        XCTAssertTrue(b.contains("caliyor('konusma')"))
+        XCTAssertTrue(b.contains("yolla('caliyor|' + tur)"))
+        XCTAssertFalse(b.contains("yolla('caliyor')"))
+    }
+}
