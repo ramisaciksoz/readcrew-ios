@@ -14,6 +14,7 @@ final class SesRehberi: UIViewController {
             sayfa.detents = [.large()]
             sayfa.prefersGrabberVisible = true
         }
+        preferredContentSize = CGSize(width: 560, height: 780)   // iPad'de (formSheet) adımların çoğu görünsün
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) kullanılmaz") }
@@ -93,22 +94,44 @@ final class SesRehberi: UIViewController {
         })
         kapat.accessibilityIdentifier = "sesRehberiKapat"
 
-        for gorunum in [simge, baslik, giris, kart, not, kapat] { yigin.addArrangedSubview(gorunum) }
+        for gorunum in [simge, baslik, giris, kart, not] { yigin.addArrangedSubview(gorunum) }
         yigin.setCustomSpacing(6, after: simge)
         yigin.setCustomSpacing(8, after: baslik)
         yigin.setCustomSpacing(20, after: giris)
-        yigin.setCustomSpacing(18, after: not)
+
+        // "Anladım" altta sabit (adımlar uzun: kaydırmadan da görünsün).
+        let alt = UIView()
+        alt.backgroundColor = .systemGroupedBackground
+        alt.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(alt)
+        let cizgi = UIView()
+        cizgi.backgroundColor = .separator
+        cizgi.translatesAutoresizingMaskIntoConstraints = false
+        alt.addSubview(cizgi)
+        kapat.translatesAutoresizingMaskIntoConstraints = false
+        alt.addSubview(kapat)
 
         let icerik = kaydir.contentLayoutGuide, cerceve = kaydir.frameLayoutGuide
         NSLayoutConstraint.activate([
             kaydir.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            kaydir.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            kaydir.bottomAnchor.constraint(equalTo: alt.topAnchor),
             kaydir.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             kaydir.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             yigin.topAnchor.constraint(equalTo: icerik.topAnchor, constant: 26),
-            yigin.bottomAnchor.constraint(equalTo: icerik.bottomAnchor, constant: -24),
+            yigin.bottomAnchor.constraint(equalTo: icerik.bottomAnchor, constant: -18),
             yigin.leadingAnchor.constraint(equalTo: cerceve.leadingAnchor, constant: 20),
             yigin.trailingAnchor.constraint(equalTo: cerceve.trailingAnchor, constant: -20),
+            alt.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            alt.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            alt.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            cizgi.topAnchor.constraint(equalTo: alt.topAnchor),
+            cizgi.leadingAnchor.constraint(equalTo: alt.leadingAnchor),
+            cizgi.trailingAnchor.constraint(equalTo: alt.trailingAnchor),
+            cizgi.heightAnchor.constraint(equalToConstant: 1 / max(1, view.traitCollection.displayScale)),
+            kapat.topAnchor.constraint(equalTo: alt.topAnchor, constant: 12),
+            kapat.leadingAnchor.constraint(equalTo: alt.leadingAnchor, constant: 20),
+            kapat.trailingAnchor.constraint(equalTo: alt.trailingAnchor, constant: -20),
+            kapat.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -10),
             kapat.heightAnchor.constraint(greaterThanOrEqualToConstant: 50),
         ])
     }
