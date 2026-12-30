@@ -747,6 +747,13 @@ final class YerelSesTestleri: XCTestCase {
         k.push('iptalSonrasi=' + ss.speaking);
         ol({ no: 2, tur: 'boundary', charIndex: 0 });
         ol({ no: 2, tur: 'error', hata: 'interrupted' });
+        const u4 = new SpeechSynthesisUtterance('Fourth');
+        u4.onend = () => k.push('end4');
+        u4.onerror = e => k.push('error4:' + e.error);
+        ss.speak(u4);
+        ol({ no: 4, tur: 'start' });
+        ss.cancel();
+        ol({ no: 4, tur: 'end' });   // iOS durdurulan söz için "bitti" diyebiliyor
         window.__readcrewYerelSesAc(false);
         k.push('acik=' + window.__readcrewYerelSesAcik);
         return k;
@@ -759,13 +766,14 @@ final class YerelSesTestleri: XCTestCase {
         }
         wait(for: [bitti], timeout: 15)
         XCTAssertEqual(sonuc, ["speaking=true", "start", "boundary:6:word", "paused=true", "end", "speaking=false",
-                               "pending=true", "error3:canceled", "iptalSonrasi=false", "error2:interrupted", "acik=false"])
+                               "pending=true", "error3:canceled", "iptalSonrasi=false", "error2:interrupted",
+                               "error4:interrupted", "acik=false"])
 
         let mesajlar = expectation(description: "mesajlar")
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { mesajlar.fulfill() }
         wait(for: [mesajlar], timeout: 5)
         let turler = dinleyici.mesajlar.compactMap { $0["tur"] as? String }
-        XCTAssertEqual(turler, ["konus", "konus", "konus", "sustur"])
+        XCTAssertEqual(turler, ["konus", "konus", "konus", "sustur", "konus", "sustur"])
         XCTAssertEqual(dinleyici.mesajlar.first?["metin"] as? String, "Hello there friend")
         XCTAssertEqual(dinleyici.mesajlar.first?["dil"] as? String, "en-US")
         XCTAssertEqual((dinleyici.mesajlar.first?["hiz"] as? NSNumber)?.doubleValue, 1)

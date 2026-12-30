@@ -107,7 +107,12 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
           Object.defineProperty(window, '__readcrewYerelSesAcik', { get: function () { return acik; } });
           Object.defineProperty(window, '__readcrewYerelSesOlay', { value: function (o) {
             if (!o) return;
-            if (o.tur === 'end' || o.tur === 'error') { bitir(o.no, o.tur, o); return; }
+            if (o.tur === 'end' || o.tur === 'error') {
+              // Susturulan söz: iOS durdurunca "bitti" de diyebiliyor (simülatörde görüldü); sayfaya 'interrupted' gider.
+              if (bitecek[o.no]) bitir(o.no, 'error', { hata: 'interrupted' });
+              else bitir(o.no, o.tur, o);
+              return;
+            }
             var u = bekleyen[o.no];
             if (!u) return;  // susturulmuşun başlangıcı ve sınırları yok sayılır
             if (o.tur === 'start') { konusan = o.no; baslangic[o.no] = performance.now(); olay(o.no, u, 'start', o); }

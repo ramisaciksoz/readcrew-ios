@@ -158,25 +158,27 @@ final class SesRehberi: UIViewController {
             en: "Which one should the Phone option read with? Listen to the same sentence with both.",
             de: "Womit soll die Option Telefon lesen? Hör dir denselben Satz mit beiden an."),
             SesRehberi.yazi(.subheadline), renk: .secondaryLabel)
+        let cihaz = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
+        let cihazda = cihaz == "iPad" ? "iPad'de" : "iPhone'da"
         let secim = UISegmentedControl(items: [
             Metin.sec(tr: "Sayfanın sesi", en: "Web voice", de: "Web-Stimme"),
-            Metin.sec(tr: "iPhone motoru", en: "iPhone engine", de: "iPhone-Engine"),
+            Metin.sec(tr: "\(cihaz) motoru", en: "\(cihaz) engine", de: "\(cihaz)-Engine"),
         ])
         secim.selectedSegmentIndex = motor.yerel ? 1 : 0
         secim.accessibilityIdentifier = "sesMotoru"
-        let ses = SesRehberi.etiket(Metin.sec(tr: "iPhone motorunun sesi aranıyor…", en: "Finding the iPhone engine's voice…",
-                                              de: "Stimme der iPhone-Engine wird gesucht …"),
+        let ses = SesRehberi.etiket(Metin.sec(tr: "\(cihaz) motorunun sesi aranıyor…", en: "Finding the \(cihaz) engine's voice…",
+                                              de: "Stimme der \(cihaz)-Engine wird gesucht …"),
                                     SesRehberi.yazi(.footnote), renk: .secondaryLabel)
         ses.accessibilityIdentifier = "sesMotoruSesi"
         ses.isHidden = !motor.yerel
         motor.sesAdi { [weak ses] ad in
             guard let ses = ses else { return }
             if let ad = ad {
-                ses.text = Metin.sec(tr: "iPhone motoru bu sesle okur: ", en: "The iPhone engine reads with: ",
-                                     de: "Die iPhone-Engine liest mit: ") + ad
+                ses.text = Metin.sec(tr: "\(cihaz) motoru bu sesle okur: ", en: "The \(cihaz) engine reads with: ",
+                                     de: "Die \(cihaz)-Engine liest mit: ") + ad
             } else {
-                ses.text = Metin.sec(tr: "Bu dilde iPhone'da ses bulunamadı.", en: "No voice for this language on this iPhone.",
-                                     de: "Keine Stimme für diese Sprache auf diesem iPhone.")
+                ses.text = Metin.sec(tr: "Bu dilde \(cihazda) ses bulunamadı.", en: "No voice for this language on this \(cihaz).",
+                                     de: "Keine Stimme für diese Sprache auf diesem \(cihaz).")
             }
         }
         secim.addAction(UIAction { [weak secim, weak ses] _ in
