@@ -1,5 +1,6 @@
 import AVFoundation
 import os
+import UIKit
 import WebKit
 
 /// Telefonun sesi iPhone'un kendi ses motoruyla (AVSpeechSynthesizer) — deneme (Ramis, 30 Ara 2026: "bi buton daha koy,
@@ -14,6 +15,8 @@ import WebKit
 /// Hız WebKit'teki gibi çevrilir (Web Speech 1 = AVSpeechUtteranceDefaultSpeechRate); karşılaştırma yalnız motoru ayırsın.
 /// Seçim rehberdeki deneme anahtarından (SesRehberi), UserDefaults'ta kalır. Betik SesUyarisi'nin betiğinden önce kurulur:
 /// ses kancası (uyarı, bekleme, öneri) bu okumada da çalışır.
+/// Ses listesi (speechVoices, AVSpeechSynthesisVoice(language:)) yalnız sesKuyrugu'nda sorulur: ana iş parçacığını uzun
+/// süre bekletebiliyor (bulutta simülatörde "yerel" denemesi bu yüzden takıldı; WebKit 304944'teki gibi).
 final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDelegate {
     static let ad = "readcrewYerelSes"
     private static let anahtar = "readcrewYerelSes"
@@ -23,15 +26,38 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
         set { UserDefaults.standard.set(newValue, forKey: anahtar) }
     }
 
+    /// Ses sorguları için sıralı arka kuyruk (cümleler sırasını korur). TelefonSesi.kaliteliSesVar da burada sorulur.
+    static let sesKuyrugu = DispatchQueue(label: "app.readcrew.yerelSes", qos: .userInitiated)
+    private static var onbellek: [String: String] = [:]  // yalnız sesKuyrugu'nda: dil → ses kimliği ("" = yok)
+
     weak var webView: WKWebView?
     weak var sahip: AnaGorunumDenetleyici?
     private let sentez = AVSpeechSynthesizer()
     private var numaralar: [ObjectIdentifier: (no: Int, soz: AVSpeechUtterance)] = [:]  // söz de tutulur: adres yeniden kullanılmasın
+    private var nesil = 0  // sustur ve sayfa değişimi artırır: hazırlanırken susturulan cümle okunmaz
+    private var duraklatIstendi = false  // söz başlamadan duraklat geldiyse başlar başlamaz durur
     private let gunluk = Logger(subsystem: Ayarlar.kimlik, category: "yerelSes")
 
     override init() {
         super.init()
         sentez.delegate = self
+        // Ayarlar'da ses indirilip dönülünce yeni ses seçilsin.
+        NotificationCenter.default.addObserver(self, selector: #selector(sesleriUnut),
+                                               name: UIApplication.willEnterForegroundNotification, object: nil)
+        if #available(iOS 17.0, *) {
+            NotificationCenter.default.addObserver(self, selector: #selector(sesleriUnut),
+                                                   name: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil)
+        }
+        if YerelSes.acik { YerelSes.isit() }
+    }
+
+    @objc private func sesleriUnut() {
+        YerelSes.sesKuyrugu.async { YerelSes.onbellek.removeAll() }
+    }
+
+    /// İlk cümle beklemesin: ses listesi önceden yüklenir.
+    static func isit() {
+        sesKuyrugu.async { _ = AVSpeechSynthesisVoice.speechVoices() }
     }
 
     // MARK: - Betik
@@ -152,9 +178,16 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
               let tur = o["tur"] as? String else { return }
         switch tur {
         case "konus": konus(o)
-        case "sustur": sentez.stopSpeaking(at: .immediate)
-        case "duraklat": sentez.pauseSpeaking(at: .immediate)
-        case "surdur": sentez.continueSpeaking()
+        case "sustur":
+            nesil += 1
+            duraklatIstendi = false
+            sentez.stopSpeaking(at: .immediate)
+        case "duraklat":
+            duraklatIstendi = true
+            if sentez.isSpeaking { sentez.pauseSpeaking(at: .immediate) }
+        case "surdur":
+            duraklatIstendi = false
+            sentez.continueSpeaking()
         default: break
         }
     }
@@ -168,24 +201,37 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
             yolla(["no": no, "tur": "end"])
             return
         }
-        let soz = AVSpeechUtterance(string: metin)
-        let ses = YerelSes.ses(dil: dil)
-        if let ses = ses { soz.voice = ses }
-        soz.rate = YerelSes.hiz((o["hiz"] as? NSNumber)?.floatValue ?? 1)
-        soz.volume = max(0, min(1, (o["hacim"] as? NSNumber)?.floatValue ?? 1))
-        soz.pitchMultiplier = YerelSes.perde((o["perde"] as? NSNumber)?.floatValue ?? 1)
-        numaralar[ObjectIdentifier(soz)] = (no, soz)
-        try? AVAudioSession.sharedInstance().setActive(true)
-        sentez.speak(soz)
-        let tanim = "\(dil) \(ses?.name ?? "-") kalite=\(ses?.quality.rawValue ?? 0)"
-        sahip?.denemeModu?.kaydet(olay: "yerelSes", deger: tanim)
-        gunluk.info("yerel ses: \(tanim, privacy: .public)")
+        let hiz = YerelSes.hiz((o["hiz"] as? NSNumber)?.floatValue ?? 1)
+        let hacim = max(0, min(1, (o["hacim"] as? NSNumber)?.floatValue ?? 1))
+        let perde = YerelSes.perde((o["perde"] as? NSNumber)?.floatValue ?? 1)
+        let simdikiNesil = nesil
+        YerelSes.sesKuyrugu.async { [weak self] in
+            let ses = YerelSes.secilenSes(dil: dil)
+            DispatchQueue.main.async {
+                guard let self = self, simdikiNesil == self.nesil else { return }   // bu arada susturuldu
+                let soz = AVSpeechUtterance(string: metin)
+                if let ses = ses { soz.voice = ses }
+                soz.rate = hiz
+                soz.volume = hacim
+                soz.pitchMultiplier = perde
+                self.numaralar[ObjectIdentifier(soz)] = (no, soz)
+                try? AVAudioSession.sharedInstance().setActive(true)
+                self.sentez.speak(soz)
+                let tanim = "\(dil) \(ses?.name ?? "-") kalite=\(ses?.quality.rawValue ?? 0)"
+                self.sahip?.denemeModu?.kaydet(olay: "yerelSes", deger: tanim)
+                self.gunluk.info("yerel ses: \(tanim, privacy: .public)")
+            }
+        }
     }
 
     // MARK: - Motorun olayları
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
         olay(utterance, "start")
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, self.duraklatIstendi else { return }
+            self.sentez.pauseSpeaking(at: .immediate)
+        }
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString characterRange: NSRange,
@@ -250,6 +296,8 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
 
     /// Sayfa değişti (yeniden yüklendi ya da başka sayfa): okunan susar, eski numaralar unutulur.
     func sayfaDegisti() {
+        nesil += 1
+        duraklatIstendi = false
         numaralar.removeAll()
         if sentez.isSpeaking || sentez.isPaused { sentez.stopSpeaking(at: .immediate) }
     }
@@ -277,6 +325,15 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
         return uygun.max { puan($0) < puan($1) }?.kimlik
     }
 
+    /// Yalnız sesKuyrugu'nda: dil başına bir kez seçilir (uygulama öne gelince ya da sesler değişince yeniden).
+    private static func secilenSes(dil: String) -> AVSpeechSynthesisVoice? {
+        if let kimlik = onbellek[dil] { return kimlik.isEmpty ? nil : AVSpeechSynthesisVoice(identifier: kimlik) }
+        let bulunan = ses(dil: dil)
+        onbellek[dil] = bulunan?.identifier ?? ""
+        return bulunan
+    }
+
+    /// Yalnız sesKuyrugu'nda çağrılır (ana iş parçacığını bekletebilir).
     static func ses(dil: String) -> AVSpeechSynthesisVoice? {
         let adaylar = AVSpeechSynthesisVoice.speechVoices().map { v -> Aday in
             var ozel = false
@@ -293,14 +350,20 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
     }
 
     /// Rehberdeki deneme anahtarının altında: iPhone motorunun bu dilde okuyacağı ses ("Ava · Premium · en-US").
-    static func sesTanimi(dil: String) -> String? {
-        guard let ses = ses(dil: dil) else { return nil }
-        let kalite: String
-        switch ses.quality {
-        case .premium: kalite = "Premium"
-        case .enhanced: kalite = Metin.sec(tr: "Gelişmiş", en: "Enhanced", de: "Erweitert")
-        default: kalite = Metin.sec(tr: "basit", en: "basic", de: "einfach")
+    /// Arka kuyrukta bulunur, sonuç ana iş parçacığında verilir.
+    static func sesTanimi(dil: String, bitti: @escaping (String?) -> Void) {
+        sesKuyrugu.async {
+            var tanim: String?
+            if let ses = secilenSes(dil: dil) {
+                let kalite: String
+                switch ses.quality {
+                case .premium: kalite = "Premium"
+                case .enhanced: kalite = Metin.sec(tr: "Gelişmiş", en: "Enhanced", de: "Erweitert")
+                default: kalite = Metin.sec(tr: "basit", en: "basic", de: "einfach")
+                }
+                tanim = "\(ses.name) · \(kalite) · \(ses.language)"
+            }
+            DispatchQueue.main.async { bitti(tanim) }
         }
-        return "\(ses.name) · \(kalite) · \(ses.language)"
     }
 }

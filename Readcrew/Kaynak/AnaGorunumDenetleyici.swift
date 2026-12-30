@@ -256,7 +256,8 @@ final class AnaGorunumDenetleyici: UIViewController {
             return
         }
         guard !(enUstteki() is SesRehberi) else { return }
-        let motor = SesRehberi.Motor(yerel: YerelSes.acik, sesAdi: YerelSes.sesTanimi(dil: TelefonSesi.sonKitapDili ?? "en"),
+        let dil = TelefonSesi.sonKitapDili ?? "en"
+        let motor = SesRehberi.Motor(yerel: YerelSes.acik, sesAdi: { bitti in YerelSes.sesTanimi(dil: dil, bitti: bitti) },
                                      degisti: { [weak self] yerel in self?.yerelSesSec(yerel) })
         _ = ustteGoster(SesRehberi(rehber: rehber, motor: motor))
     }
@@ -264,6 +265,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     /// Deneme anahtarı: Telefon seçeneği iPhone'un motoruyla mı (YerelSes) sayfanın sesiyle mi okusun.
     func yerelSesSec(_ yerel: Bool) {
         YerelSes.acik = yerel
+        if yerel { YerelSes.isit() }
         webView?.evaluateJavaScript(YerelSes.secimBetigi(acik: yerel), completionHandler: nil)
         denemeModu?.kaydet(olay: "yerelSesSecimi", deger: yerel ? "iPhone motoru" : "sayfanın sesi")
     }

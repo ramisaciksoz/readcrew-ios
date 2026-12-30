@@ -662,7 +662,7 @@ final class YerelSesTestleri: XCTestCase {
 
     func testRehberdeMotorAnahtari() {
         var secilen: Bool?
-        let motor = SesRehberi.Motor(yerel: false, sesAdi: "Ava · Premium · en-US", degisti: { secilen = $0 })
+        let motor = SesRehberi.Motor(yerel: false, sesAdi: { $0("Ava · Premium · en-US") }, degisti: { secilen = $0 })
         let ekran = SesRehberi(rehber: TelefonSesi.rehber(dil: "tr", anaSurum: 26, ipad: false, kitapDili: "en"), motor: motor)
         ekran.loadViewIfNeeded()
         func bul(_ v: UIView) -> UISegmentedControl? {
@@ -694,11 +694,19 @@ final class YerelSesTestleri: XCTestCase {
         }
         final class Yukleme: NSObject, WKNavigationDelegate {
             let bitti: XCTestExpectation
+            var hata: Error?
             init(_ b: XCTestExpectation) { bitti = b }
             func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { bitti.fulfill() }
+            func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) { hata = error; bitti.fulfill() }
+            func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+                hata = error
+                bitti.fulfill()
+            }
         }
         let dinleyici = Dinleyici()
         let ayar = WKWebViewConfiguration()
+        // Uygulamada WKAppBoundDomains var: betikler ve mesajlar yalnız kendi adımızda çalışır (uygulamadaki gibi).
+        ayar.limitsNavigationsToAppBoundDomains = true
         let icerik = ayar.userContentController
         icerik.add(dinleyici, contentWorld: .page, name: YerelSes.ad)
         icerik.addUserScript(WKUserScript(source: YerelSes.betik(acik: true), injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -708,8 +716,9 @@ final class YerelSesTestleri: XCTestCase {
         let yuklendi = expectation(description: "yüklendi")
         let yukleme = Yukleme(yuklendi)
         web.navigationDelegate = yukleme
-        web.loadHTMLString("<!DOCTYPE html><html><body>deneme</body></html>", baseURL: URL(string: "https://example.com/"))
+        web.loadHTMLString("<!DOCTYPE html><html><body>deneme</body></html>", baseURL: URL(string: "https://\(Ayarlar.alanAdi)/yerel-ses-testi"))
         wait(for: [yuklendi], timeout: 15)
+        XCTAssertNil(yukleme.hata, "\(String(describing: yukleme.hata))")
 
         let senaryo = """
         if (!window.speechSynthesis || !window.__readcrewYerelSesKurulu) return ['yok'];

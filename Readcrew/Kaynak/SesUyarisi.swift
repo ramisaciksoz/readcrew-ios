@@ -476,11 +476,17 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
         TelefonSesi.sonKitapDili = kok
         guard !onerilenDiller.contains(kok) else { return }
         onerilenDiller.insert(kok)
-        let iyi = TelefonSesi.kaliteliSesVar(dil: kok)
-        sahip?.denemeModu?.kaydet(olay: "telefonSesi", deger: "\(kok) \(iyi ? "kaliteli" : "basit")")
-        guard !iyi else { return }
-        // Okuma başlasın, oynatıcı yerine otursun; sonra bant (ses bandı çıktıysa öneri çıkmaz).
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.goster(.sesOnerisi) }
+        // Ses listesi arka kuyrukta (ana iş parçacığını bekletebiliyor: YerelSes).
+        YerelSes.sesKuyrugu.async { [weak self] in
+            let iyi = TelefonSesi.kaliteliSesVar(dil: kok)
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.sahip?.denemeModu?.kaydet(olay: "telefonSesi", deger: "\(kok) \(iyi ? "kaliteli" : "basit")")
+                guard !iyi else { return }
+                // Okuma başlasın, oynatıcı yerine otursun; sonra bant (ses bandı çıktıysa öneri çıkmaz).
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.goster(.sesOnerisi) }
+            }
+        }
     }
 
     // MARK: - Bant

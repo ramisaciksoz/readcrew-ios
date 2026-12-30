@@ -4,10 +4,11 @@ import UIKit
 /// "Ses robot gibi mi?" bandının "Nasıl?" düğmesi açar. Adımlar Ayarlar'ın satırlarına benzer: renkli kare simge, ad ve
 /// sağda ›. Uygulama Ayarlar'ın o sayfasını açamadığı için (TelefonSesi) yalnız yolu gösterir; "Anladım" kapatır.
 final class SesRehberi: UIViewController {
-    /// Deneme: Telefon seçeneği hangi motorla okusun (YerelSes). sesAdi: iPhone motorunun okuyacağı ses.
+    /// Deneme: Telefon seçeneği hangi motorla okusun (YerelSes). sesAdi: iPhone motorunun okuyacağı sesi bulup verir
+    /// (bulunamazsa nil; arka kuyrukta bulunur, sonra ana iş parçacığında).
     struct Motor {
         let yerel: Bool
-        let sesAdi: String?
+        let sesAdi: (@escaping (String?) -> Void) -> Void
         let degisti: (Bool) -> Void
     }
 
@@ -163,21 +164,24 @@ final class SesRehberi: UIViewController {
         ])
         secim.selectedSegmentIndex = motor.yerel ? 1 : 0
         secim.accessibilityIdentifier = "sesMotoru"
-        let ses = SesRehberi.etiket("", SesRehberi.yazi(.footnote), renk: .secondaryLabel)
-        let sesYaz = { (yerel: Bool) in
-            if let ad = motor.sesAdi {
+        let ses = SesRehberi.etiket(Metin.sec(tr: "iPhone motorunun sesi aranıyor…", en: "Finding the iPhone engine's voice…",
+                                              de: "Stimme der iPhone-Engine wird gesucht …"),
+                                    SesRehberi.yazi(.footnote), renk: .secondaryLabel)
+        ses.accessibilityIdentifier = "sesMotoruSesi"
+        ses.isHidden = !motor.yerel
+        motor.sesAdi { [weak ses] ad in
+            guard let ses = ses else { return }
+            if let ad = ad {
                 ses.text = Metin.sec(tr: "iPhone motoru bu sesle okur: ", en: "The iPhone engine reads with: ",
                                      de: "Die iPhone-Engine liest mit: ") + ad
             } else {
                 ses.text = Metin.sec(tr: "Bu dilde iPhone'da ses bulunamadı.", en: "No voice for this language on this iPhone.",
                                      de: "Keine Stimme für diese Sprache auf diesem iPhone.")
             }
-            ses.isHidden = !yerel
         }
-        sesYaz(motor.yerel)
-        secim.addAction(UIAction { [weak secim] _ in
+        secim.addAction(UIAction { [weak secim, weak ses] _ in
             let yerel = secim?.selectedSegmentIndex == 1
-            sesYaz(yerel)
+            ses?.isHidden = !yerel
             motor.degisti(yerel)
         }, for: .valueChanged)
 
