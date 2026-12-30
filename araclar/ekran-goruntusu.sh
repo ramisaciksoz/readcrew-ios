@@ -52,6 +52,7 @@ hazirla() {
 
 # Ekran adı "<vitrin>[+<ses bandı>[+<tema>[+<bandın yeri>]]]" olabilir: ör. dinle+bekliyor+acik+alt
 # (ses bandı: bekliyor | uyari | cokKisik, sonuna Cubuk: "Sesi aç"a basılmış; yer: oynatici (varsayılan) | ust | ustAlti | alt).
+# Bandın yerine: oneri ("Ses robot gibi mi?"), rehber (sesi güzelleştirme rehberi), sesayar (Dinleme ayarları, Telefon seçili).
 cek() {
   local cihaz="$1" ad="$2" dil="$3" sira="$4" girdi="$5" yer veri kayit ekran bant="" tema="$TEMA" bantyeri="" parca
   local IFS_ESKI="$IFS"

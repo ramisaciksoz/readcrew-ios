@@ -148,6 +148,15 @@ final class AnaGorunumDenetleyici: UIViewController {
         // "<bant>Cubuk": "Sesi aç"a basılmış hâli (ör. bekliyorCubuk).
         let cubuk = ad.hasSuffix("Cubuk")
         let tur = cubuk ? String(ad.dropLast(5)) : ad
+        if tur == "sesayar" {
+            // Tasarım soruları için gerçek ekran: Dinleme ayarları, Ses'te Telefon seçili (notu ve "Ses ayarlarını aç").
+            // Seçim kaydedilmez, dinleme yeniden başlamaz (motoruSec değil: o telefonla okumaya başlardı).
+            webView?.evaluateJavaScript("""
+                try { O.motor = 'telefon'; } catch (e) {}
+                try { yapragiAc(true); } catch (e) {}
+                """, completionHandler: nil)
+            return
+        }
         if tur == "rehber" {                                      // iPhone'un sesi rehberi (ekran görüntüsü için)
             if TelefonSesi.sonKitapDili == nil { TelefonSesi.sonKitapDili = "en" }
             telefonSesiRehberi(zorla: true)
