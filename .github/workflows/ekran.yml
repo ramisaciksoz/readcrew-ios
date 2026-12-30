@@ -38,7 +38,7 @@ concurrency:
 jobs:
   ekran:
     runs-on: ${{ inputs.makine || 'xcode-27' }}  # LiveInk'le aynı; açık depoda ücretsiz standart makine
-    timeout-minutes: 60
+    timeout-minutes: ${{ inputs.makine == 'macos-15-intel' && 90 || 60 }}  # Intel makine ~2 kat yavaş
     env:
       HOMEBREW_NO_AUTO_UPDATE: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
