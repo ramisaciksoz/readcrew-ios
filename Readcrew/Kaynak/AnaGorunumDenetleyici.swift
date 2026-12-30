@@ -8,6 +8,7 @@ final class AnaGorunumDenetleyici: UIViewController {
     private(set) var webView: WKWebView!
     private let ilkAdres: URL
     private let kopru = Kopru()
+    private let yerelSes = YerelSes()
     private let sesUyarisi = SesUyarisi()
     private let gelenDosya = GelenDosya()
     private let indirici = Indirici()
@@ -45,9 +46,11 @@ final class AnaGorunumDenetleyici: UIViewController {
         Bildirimler.paylasilan.gorunum = self
         Medya.paylasilan.sahip = self
         sesUyarisi.sahip = self
+        yerelSes.sahip = self
         gelenDosya.sahip = self
         indirici.sahip = self
         webView = webGorunumuKur()
+        yerelSes.webView = webView
         webView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(webView)
         NSLayoutConstraint.activate([
@@ -72,6 +75,9 @@ final class AnaGorunumDenetleyici: UIViewController {
         ayar.allowsAirPlayForMediaPlayback = true
         ayar.allowsPictureInPictureMediaPlayback = true
         ayar.preferences.javaScriptCanOpenWindowsAutomatically = true
+        // Uygulama arkadayken (ekran kilitli, ses çalıyor) sayfa askıya alınmasın: iPhone motoruyla okurken sıradaki
+        // cümleyi sayfa söyler (YerelSes); kabuktan gelen olaylar beklemesin.
+        if #available(iOS 17.0, *) { ayar.preferences.inactiveSchedulingPolicy = .none }
         ayar.dataDetectorTypes = []
         ayar.limitsNavigationsToAppBoundDomains = true  // hizmet çalışanı (çevrimdışı okuma) bunu ister
         let varsayilanAd = ayar.applicationNameForUserAgent ?? ""
@@ -81,6 +87,9 @@ final class AnaGorunumDenetleyici: UIViewController {
         let betik = Kopru.betik(simgeler: Simgeler.hepsi(), denemeModu: denemeModu != nil)
         icerik.addUserScript(WKUserScript(source: betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         icerik.addUserScript(WKUserScript(source: AnaGorunumDenetleyici.yakinlastirmaYok, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        icerik.add(yerelSes, contentWorld: .page, name: YerelSes.ad)  // deneme: telefonun sesi iPhone'un motoruyla
+        icerik.addUserScript(WKUserScript(source: YerelSes.betik(acik: YerelSes.acik), injectionTime: .atDocumentStart,
+                                          forMainFrameOnly: true))  // (ses kancasından önce: kanca bunu da sarar)
         icerik.add(sesUyarisi, contentWorld: .page, name: SesUyarisi.ad)  // ses kapalıyken uyarı ve bekleme
         icerik.addUserScript(WKUserScript(source: SesUyarisi.betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         icerik.addUserScript(WKUserScript(source: GelenDosya.betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))  // "Readcrew'da aç"
@@ -247,7 +256,16 @@ final class AnaGorunumDenetleyici: UIViewController {
             return
         }
         guard !(enUstteki() is SesRehberi) else { return }
-        _ = ustteGoster(SesRehberi(rehber: rehber))
+        let motor = SesRehberi.Motor(yerel: YerelSes.acik, sesAdi: YerelSes.sesTanimi(dil: TelefonSesi.sonKitapDili ?? "en"),
+                                     degisti: { [weak self] yerel in self?.yerelSesSec(yerel) })
+        _ = ustteGoster(SesRehberi(rehber: rehber, motor: motor))
+    }
+
+    /// Deneme anahtarı: Telefon seçeneği iPhone'un motoruyla mı (YerelSes) sayfanın sesiyle mi okusun.
+    func yerelSesSec(_ yerel: Bool) {
+        YerelSes.acik = yerel
+        webView?.evaluateJavaScript(YerelSes.secimBetigi(acik: yerel), completionHandler: nil)
+        denemeModu?.kaydet(olay: "yerelSesSecimi", deger: yerel ? "iPhone motoru" : "sayfanın sesi")
     }
 
     func paylas(_ yol: URL, bitti: @escaping (Bool) -> Void) {
@@ -343,6 +361,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         Medya.paylasilan.sayfaDegisti()  // eski sayfanın dinlemesi bitti: kilit ekranı kartı kalkar
+        yerelSes.sayfaDegisti()  // iPhone motoru eski sayfanın cümlesini okumaya devam etmesin
         hataEkraniniKaldir()
         AnaGorunumDenetleyici.yakinlastirmayiKapat(webView.scrollView)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.yukleniyorKaldir() }
@@ -369,6 +388,7 @@ extension AnaGorunumDenetleyici: WKNavigationDelegate {
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         gunluk.error("içerik süreci kapandı; sayfa yeniden yükleniyor")
         Medya.paylasilan.sayfaDegisti()
+        yerelSes.sayfaDegisti()
         denemeModu?.kaydet(olay: "surecKapandi", deger: sonIstenenAdres?.absoluteString ?? "")
         webView.load(URLRequest(url: sonIstenenAdres ?? ilkAdres))
     }

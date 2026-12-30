@@ -1,3 +1,4 @@
+import AVFoundation
 import AuthenticationServices
 import UIKit
 import WebKit
@@ -610,5 +611,155 @@ final class TelefonSesiTestleri: XCTestCase {
         let ekran = SesRehberi(rehber: TelefonSesi.rehber(dil: "tr", anaSurum: 26, ipad: false, kitapDili: "en"))
         ekran.loadViewIfNeeded()
         XCTAssertEqual(ekran.view.accessibilityIdentifier, "sesRehberi")
+    }
+}
+
+final class YerelSesTestleri: XCTestCase {
+    /// Hız ve perde WebKit'in çevirdiği gibi (karşılaştırma yalnız motoru ayırsın).
+    func testHizVePerde() {
+        let v = AVSpeechUtteranceDefaultSpeechRate, m = AVSpeechUtteranceMaximumSpeechRate
+        XCTAssertEqual(YerelSes.hiz(1), v, accuracy: 0.0001)
+        XCTAssertEqual(YerelSes.hiz(0.5), 0.5 * v, accuracy: 0.0001)
+        XCTAssertEqual(YerelSes.hiz(1.5), v + 0.5 * (m - v), accuracy: 0.0001)
+        XCTAssertEqual(YerelSes.hiz(50), m, accuracy: 0.0001)
+        XCTAssertEqual(YerelSes.hiz(.nan), v, accuracy: 0.0001)
+        XCTAssertEqual(YerelSes.perde(1), 1, accuracy: 0.0001)
+        XCTAssertEqual(YerelSes.perde(0), 0.5, accuracy: 0.0001)
+        XCTAssertEqual(YerelSes.perde(0.5), 0.75, accuracy: 0.0001)
+        XCTAssertEqual(YerelSes.perde(2), 2, accuracy: 0.0001)
+        XCTAssertEqual(YerelSes.perde(9), 2, accuracy: 0.0001)
+    }
+
+    func testSesSecimi() {
+        let samantha = YerelSes.Aday(kimlik: "samantha", dil: "en-US", kalite: 1, ozel: false)
+        let ava = YerelSes.Aday(kimlik: "ava", dil: "en-US", kalite: 2, ozel: false)
+        let serena = YerelSes.Aday(kimlik: "serena", dil: "en-GB", kalite: 3, ozel: false)
+        let zoe = YerelSes.Aday(kimlik: "zoe", dil: "en_US", kalite: 3, ozel: false)
+        let saka = YerelSes.Aday(kimlik: "saka", dil: "en-US", kalite: 3, ozel: true)
+        let yelda = YerelSes.Aday(kimlik: "yelda", dil: "tr-TR", kalite: 1, ozel: false)
+        let hepsi = [saka, samantha, ava, serena, zoe, yelda]
+        // Seçili ses basitse en kalitelisi, eşitse istenen bölge; şaka sesleri hiç.
+        XCTAssertEqual(YerelSes.sec(hepsi, istenen: "en-US", varsayilan: "samantha"), "zoe")
+        XCTAssertEqual(YerelSes.sec(hepsi, istenen: "en-GB", varsayilan: "samantha"), "serena")
+        // Kişi Ayarlar'da kaliteli bir ses seçtiyse o.
+        XCTAssertEqual(YerelSes.sec(hepsi, istenen: "en-US", varsayilan: "ava"), "ava")
+        XCTAssertEqual(YerelSes.sec(hepsi, istenen: "en", varsayilan: "zoe"), "zoe")
+        XCTAssertEqual(YerelSes.sec(hepsi, istenen: "tr-TR", varsayilan: "yelda"), "yelda")
+        XCTAssertNil(YerelSes.sec(hepsi, istenen: "de-DE", varsayilan: nil))
+        XCTAssertNil(YerelSes.sec([saka], istenen: "en-US", varsayilan: nil))
+        XCTAssertNil(YerelSes.sec(hepsi, istenen: "", varsayilan: nil))
+    }
+
+    func testBetik() {
+        let acik = YerelSes.betik(acik: true), kapali = YerelSes.betik(acik: false)
+        XCTAssertTrue(acik.contains("messageHandlers.\(YerelSes.ad)"))
+        XCTAssertTrue(acik.contains("var acik = true;"))
+        XCTAssertTrue(kapali.contains("var acik = false;"))
+        XCTAssertTrue(acik.contains("__readcrewYerelSesOlay"))
+        XCTAssertTrue(YerelSes.secimBetigi(acik: true).contains("__readcrewYerelSesAc(true)"))
+        XCTAssertTrue(YerelSes.secimBetigi(acik: false).contains("speechSynthesis.cancel()"))
+    }
+
+    func testRehberdeMotorAnahtari() {
+        var secilen: Bool?
+        let motor = SesRehberi.Motor(yerel: false, sesAdi: "Ava · Premium · en-US", degisti: { secilen = $0 })
+        let ekran = SesRehberi(rehber: TelefonSesi.rehber(dil: "tr", anaSurum: 26, ipad: false, kitapDili: "en"), motor: motor)
+        ekran.loadViewIfNeeded()
+        func bul(_ v: UIView) -> UISegmentedControl? {
+            if let s = v as? UISegmentedControl, s.accessibilityIdentifier == "sesMotoru" { return s }
+            for alt in v.subviews { if let s = bul(alt) { return s } }
+            return nil
+        }
+        let anahtar = try? XCTUnwrap(bul(ekran.view))
+        XCTAssertEqual(anahtar?.numberOfSegments, 2)
+        XCTAssertEqual(anahtar?.selectedSegmentIndex, 0)
+        anahtar?.selectedSegmentIndex = 1
+        anahtar?.sendActions(for: .valueChanged)
+        XCTAssertEqual(secilen, true)
+    }
+
+    /// Betik gerçek WebKit'te: sayfanın speak/cancel'ı kabuğa gider, kabuğun olayları aynı sözün onstart/onboundary/
+    /// onend/onerror'una döner; ses kancası (SesUyarisi) ondan sonra kurulunca da speak kabuğa ulaşır.
+    func testBetikWebKitte() throws {
+        final class Dinleyici: NSObject, WKScriptMessageHandler {
+            var mesajlar: [[String: Any]] = []
+            func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
+                guard let metin = m.body as? String, let veri = metin.data(using: .utf8),
+                      let o = (try? JSONSerialization.jsonObject(with: veri)) as? [String: Any] else { return }
+                mesajlar.append(o)
+            }
+        }
+        final class Bos: NSObject, WKScriptMessageHandler {
+            func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {}
+        }
+        final class Yukleme: NSObject, WKNavigationDelegate {
+            let bitti: XCTestExpectation
+            init(_ b: XCTestExpectation) { bitti = b }
+            func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { bitti.fulfill() }
+        }
+        let dinleyici = Dinleyici()
+        let ayar = WKWebViewConfiguration()
+        let icerik = ayar.userContentController
+        icerik.add(dinleyici, contentWorld: .page, name: YerelSes.ad)
+        icerik.addUserScript(WKUserScript(source: YerelSes.betik(acik: true), injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        icerik.add(Bos(), contentWorld: .page, name: SesUyarisi.ad)
+        icerik.addUserScript(WKUserScript(source: SesUyarisi.betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        let web = WKWebView(frame: CGRect(x: 0, y: 0, width: 320, height: 480), configuration: ayar)
+        let yuklendi = expectation(description: "yüklendi")
+        let yukleme = Yukleme(yuklendi)
+        web.navigationDelegate = yukleme
+        web.loadHTMLString("<!DOCTYPE html><html><body>deneme</body></html>", baseURL: URL(string: "https://example.com/"))
+        wait(for: [yuklendi], timeout: 15)
+
+        let senaryo = """
+        if (!window.speechSynthesis || !window.__readcrewYerelSesKurulu) return ['yok'];
+        const k = [], ss = speechSynthesis, ol = window.__readcrewYerelSesOlay;
+        const u = new SpeechSynthesisUtterance('Hello there friend');
+        u.lang = 'en-US';
+        u.onstart = () => k.push('start');
+        u.onboundary = e => k.push('boundary:' + e.charIndex + ':' + e.name);
+        u.onend = () => k.push('end');
+        ss.speak(u);
+        k.push('speaking=' + ss.speaking);
+        ol({ no: 1, tur: 'start' });
+        ol({ no: 1, tur: 'boundary', charIndex: 6, charLength: 5 });
+        ol({ no: 1, tur: 'pause' });
+        k.push('paused=' + ss.paused);
+        ol({ no: 1, tur: 'resume' });
+        ol({ no: 1, tur: 'end' });
+        k.push('speaking=' + ss.speaking);
+        const u2 = new SpeechSynthesisUtterance('Second'), u3 = new SpeechSynthesisUtterance('Third');
+        u2.onerror = e => k.push('error2:' + e.error);
+        u3.onerror = e => k.push('error3:' + e.error);
+        ss.speak(u2); ss.speak(u3);
+        ol({ no: 2, tur: 'start' });
+        k.push('pending=' + ss.pending);
+        ss.cancel();
+        k.push('iptalSonrasi=' + ss.speaking);
+        ol({ no: 2, tur: 'boundary', charIndex: 0 });
+        ol({ no: 2, tur: 'error', hata: 'interrupted' });
+        window.__readcrewYerelSesAc(false);
+        k.push('acik=' + window.__readcrewYerelSesAcik);
+        return k;
+        """
+        let bitti = expectation(description: "senaryo")
+        var sonuc: [String] = []
+        web.callAsyncJavaScript(senaryo, arguments: [:], in: nil, in: .page) { r in
+            if case .success(let deger) = r, let dizi = deger as? [String] { sonuc = dizi }
+            bitti.fulfill()
+        }
+        wait(for: [bitti], timeout: 15)
+        XCTAssertEqual(sonuc, ["speaking=true", "start", "boundary:6:word", "paused=true", "end", "speaking=false",
+                               "pending=true", "error3:canceled", "iptalSonrasi=false", "error2:interrupted", "acik=false"])
+
+        let mesajlar = expectation(description: "mesajlar")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { mesajlar.fulfill() }
+        wait(for: [mesajlar], timeout: 5)
+        let turler = dinleyici.mesajlar.compactMap { $0["tur"] as? String }
+        XCTAssertEqual(turler, ["konus", "konus", "konus", "sustur"])
+        XCTAssertEqual(dinleyici.mesajlar.first?["metin"] as? String, "Hello there friend")
+        XCTAssertEqual(dinleyici.mesajlar.first?["dil"] as? String, "en-US")
+        XCTAssertEqual((dinleyici.mesajlar.first?["hiz"] as? NSNumber)?.doubleValue, 1)
+        withExtendedLifetime(yukleme) {}
     }
 }

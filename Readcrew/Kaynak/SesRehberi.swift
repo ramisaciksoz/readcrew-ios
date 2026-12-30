@@ -4,10 +4,19 @@ import UIKit
 /// "Ses robot gibi mi?" bandının "Nasıl?" düğmesi açar. Adımlar Ayarlar'ın satırlarına benzer: renkli kare simge, ad ve
 /// sağda ›. Uygulama Ayarlar'ın o sayfasını açamadığı için (TelefonSesi) yalnız yolu gösterir; "Anladım" kapatır.
 final class SesRehberi: UIViewController {
-    private let rehber: TelefonSesi.Rehber
+    /// Deneme: Telefon seçeneği hangi motorla okusun (YerelSes). sesAdi: iPhone motorunun okuyacağı ses.
+    struct Motor {
+        let yerel: Bool
+        let sesAdi: String?
+        let degisti: (Bool) -> Void
+    }
 
-    init(rehber: TelefonSesi.Rehber) {
+    private let rehber: TelefonSesi.Rehber
+    private let motor: Motor?
+
+    init(rehber: TelefonSesi.Rehber, motor: Motor? = nil) {
         self.rehber = rehber
+        self.motor = motor
         super.init(nibName: nil, bundle: nil)
         modalPresentationStyle = UIDevice.current.userInterfaceIdiom == .pad ? .formSheet : .pageSheet
         if let sayfa = sheetPresentationController {
@@ -94,7 +103,10 @@ final class SesRehberi: UIViewController {
         })
         kapat.accessibilityIdentifier = "sesRehberiKapat"
 
-        for gorunum in [simge, baslik, giris, kart, not] { yigin.addArrangedSubview(gorunum) }
+        var gorunumler: [UIView] = [simge, baslik, giris]
+        if let motor = motor { gorunumler.append(motorKarti(motor)) }
+        gorunumler += [kart, not]
+        for gorunum in gorunumler { yigin.addArrangedSubview(gorunum) }
         yigin.setCustomSpacing(6, after: simge)
         yigin.setCustomSpacing(8, after: baslik)
         yigin.setCustomSpacing(20, after: giris)
@@ -134,6 +146,53 @@ final class SesRehberi: UIViewController {
             kapat.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -10),
             kapat.heightAnchor.constraint(greaterThanOrEqualToConstant: 50),
         ])
+    }
+
+    /// Deneme anahtarı: "Sayfanın sesi | iPhone motoru". Seçilince hemen geçerli (o an okunan susar).
+    private func motorKarti(_ motor: Motor) -> UIView {
+        let baslik = SesRehberi.etiket(Metin.sec(tr: "Deneme · okuma motoru", en: "Test · reading engine",
+                                                 de: "Test · Vorlese-Engine"), SesRehberi.yazi(.headline))
+        let aciklama = SesRehberi.etiket(Metin.sec(
+            tr: "Telefon seçeneği hangisiyle okusun? Aynı cümleyi ikisiyle dinleyip karşılaştır.",
+            en: "Which one should the Phone option read with? Listen to the same sentence with both.",
+            de: "Womit soll die Option Telefon lesen? Hör dir denselben Satz mit beiden an."),
+            SesRehberi.yazi(.subheadline), renk: .secondaryLabel)
+        let secim = UISegmentedControl(items: [
+            Metin.sec(tr: "Sayfanın sesi", en: "Web voice", de: "Web-Stimme"),
+            Metin.sec(tr: "iPhone motoru", en: "iPhone engine", de: "iPhone-Engine"),
+        ])
+        secim.selectedSegmentIndex = motor.yerel ? 1 : 0
+        secim.accessibilityIdentifier = "sesMotoru"
+        let ses = SesRehberi.etiket("", SesRehberi.yazi(.footnote), renk: .secondaryLabel)
+        let sesYaz = { (yerel: Bool) in
+            if let ad = motor.sesAdi {
+                ses.text = Metin.sec(tr: "iPhone motoru bu sesle okur: ", en: "The iPhone engine reads with: ",
+                                     de: "Die iPhone-Engine liest mit: ") + ad
+            } else {
+                ses.text = Metin.sec(tr: "Bu dilde iPhone'da ses bulunamadı.", en: "No voice for this language on this iPhone.",
+                                     de: "Keine Stimme für diese Sprache auf diesem iPhone.")
+            }
+            ses.isHidden = !yerel
+        }
+        sesYaz(motor.yerel)
+        secim.addAction(UIAction { [weak secim] _ in
+            let yerel = secim?.selectedSegmentIndex == 1
+            sesYaz(yerel)
+            motor.degisti(yerel)
+        }, for: .valueChanged)
+
+        let yigin = UIStackView(arrangedSubviews: [baslik, aciklama, secim, ses])
+        yigin.axis = .vertical
+        yigin.spacing = 8
+        yigin.setCustomSpacing(12, after: aciklama)
+        yigin.isLayoutMarginsRelativeArrangement = true
+        yigin.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14)
+        yigin.backgroundColor = .secondarySystemGroupedBackground
+        yigin.layer.cornerRadius = 14
+        yigin.layer.cornerCurve = .continuous
+        yigin.layer.borderWidth = 2
+        yigin.layer.borderColor = UIColor.systemOrange.cgColor
+        return yigin
     }
 
     /// Ayarlar'daki gibi bir satır: sıra numarası, renkli kare simge, ad (ve açıklama), sağda ›.

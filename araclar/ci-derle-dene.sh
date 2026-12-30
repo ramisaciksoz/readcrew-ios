@@ -118,7 +118,7 @@ dene() {
     xcrun simctl launch "$cihaz" "$PAKET" -AppleLanguages "(tr)" -AppleLocale tr_TR \
       -readcrewDeneme YES -readcrewTur "$tur" ${ek[@]+"${ek[@]}"} >/dev/null
     # konusma: telefonun sesiyle okuma denemeleri (sesler, kelime sınırları, cancel, pause/resume) uzun sürer.
-    if [ "$tur" = konusma ]; then sleep $((BEKLE + 80)); else sleep "$BEKLE"; fi
+    if [ "$tur" = konusma ] || [ "$tur" = yerel ]; then sleep $((BEKLE + 80)); else sleep "$BEKLE"; fi
     resim "$cihaz" "$etiket-$tur"
   done
   sleep 3
@@ -133,6 +133,7 @@ dene() {
 
 ADRES="https://$ALAN" PAKET="$PAKET" bash araclar/sunucu-kontrol.sh > "$SONUC/sunucu-kontrol.txt" 2>&1 || true
 
+# "yerel": aynı denemeler iPhone'un kendi ses motoruyla (YerelSes). İkisi de derle.yml'nin "denemeler" girdisiyle istenir.
 # "konusma" (telefonun sesi: sesler, kelime sınırları, cancel, pause/resume) istenince eklenir: simülatörde
 # 29 Ara 2026'da iki kez kayıt yazamadan takıldı (WebKit 304944: initializeVoiceList bekletebiliyor).
 IPHONE_DENEMELER="${IPHONE_DENEMELER:-canli dis gizlilik:/gizlilik davet:/oku?davet=DENEME${ESKI:+ eskiad:https://$ESKI/oku}}"

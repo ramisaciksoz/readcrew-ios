@@ -19,6 +19,10 @@ on:
         description: "xcode-27 (varsayılan) | macos-26 (xcode-27 makinesi bulunamazsa; deneme için yeter, mağazaya değil)"
         required: false
         default: "xcode-27"
+      denemeler:
+        description: "iPhone simülatöründe denemeler (boş: varsayılanlar). Örnek: canli yerel konusma"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -49,6 +53,8 @@ jobs:
         run: xcodegen generate
 
       - name: Derle, birim testleri, simülatörde aç
+        env:
+          IPHONE_DENEMELER: ${{ inputs.denemeler }}
         run: bash araclar/ci-derle-dene.sh
 
       - name: Sonuçları ci-sonuc dalına yaz

@@ -59,7 +59,7 @@ final class DenemeModu {
 
     private func olc(_ gorunum: WKWebView) {
         var yazildi = false
-        let enCok = tur == "konusma" ? DenemeModu.konusmaEnCokSure : DenemeModu.olcumEnCokSure
+        let enCok = tur == "konusma" || tur == "yerel" ? DenemeModu.konusmaEnCokSure : DenemeModu.olcumEnCokSure
         // Ölçüm betiği bir yerde takılırsa (cevap vermeyen köprü yöntemi) sonuç yine yazılsın: neyin takıldığı görünür.
         DispatchQueue.main.asyncAfter(deadline: .now() + enCok) { [weak self] in
             guard let self = self, !yazildi else { return }
@@ -249,15 +249,21 @@ final class DenemeModu {
         r.saklananSayfa = c && c.headers ? { etag: c.headers.get('ETag'), parcalar: c.headers.get('X-Sayfa-Parcalari') } : 'yok';
       } catch (e) { r.saklananSayfa = 'HATA: ' + e; }
     }
-    if (tur === 'konusma') {
+    if (tur === 'konusma' || tur === 'yerel') {
       // Telefonun sesi (WKWebView speechSynthesis; ana chat 7.3: getVoices, onboundary, cancel). Kabuğun ses
-      // beklemesi pause/resume'a dayandığı için onlar da denenir.
+      // beklemesi pause/resume'a dayandığı için onlar da denenir. "yerel": aynı denemeler iPhone'un kendi ses motoruyla
+      // (YerelSes; getVoices atlanır: WebKit 304944 simülatörde bekletebiliyor).
       const ss = window.speechSynthesis;
       const k = { var: !!ss };
+      if (tur === 'yerel') {
+        k.yerelKurulu = !!window.__readcrewYerelSesKurulu;
+        if (typeof window.__readcrewYerelSesAc === 'function') window.__readcrewYerelSesAc(true);
+        k.yerelAcik = window.__readcrewYerelSesAcik === true;
+      }
       if (ss) {
-        let sesler = ss.getVoices();
+        let sesler = tur === 'yerel' ? [] : ss.getVoices();
         k.ilkSesSayisi = sesler.length;
-        if (!sesler.length) {
+        if (!sesler.length && tur !== 'yerel') {
           await new Promise(res => { const t = setTimeout(res, 3000); ss.addEventListener('voiceschanged', () => { clearTimeout(t); res(); }, { once: true }); });
           sesler = ss.getVoices();
         }
