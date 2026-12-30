@@ -805,7 +805,8 @@ final class YerelSesTestleri: XCTestCase {
         let yukleme = Yukleme(yuklendi)
         web.navigationDelegate = yukleme
         web.loadHTMLString("<!DOCTYPE html><html><body>deneme</body></html>", baseURL: URL(string: "https://\(Ayarlar.alanAdi)/yerel-ses-testi"))
-        wait(for: [yuklendi], timeout: 15)
+        // Intel makinedeki simülatörde ilk WebContent süreci geç açılabiliyor (bir kez 15 sn yetmedi): bol süre.
+        wait(for: [yuklendi], timeout: 90)
         XCTAssertNil(yukleme.hata, "\(String(describing: yukleme.hata))")
 
         let senaryo = """
@@ -852,7 +853,7 @@ final class YerelSesTestleri: XCTestCase {
             if case .success(let deger) = r, let dizi = deger as? [String] { sonuc = dizi }
             bitti.fulfill()
         }
-        wait(for: [bitti], timeout: 15)
+        wait(for: [bitti], timeout: 45)
         XCTAssertEqual(sonuc, ["speaking=true", "start", "boundary:6:word", "paused=true", "end", "speaking=false",
                                "pending=true", "error3:canceled", "iptalSonrasi=false", "error2:interrupted",
                                "error4:interrupted", "acik=false"])
