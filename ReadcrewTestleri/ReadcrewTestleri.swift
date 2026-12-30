@@ -546,3 +546,33 @@ final class EdgeSesTestleri: XCTestCase {
         }
     }
 }
+
+final class TelefonSesiTestleri: XCTestCase {
+    func testYollarApplenKilavuzuylaAyni() {
+        XCTAssertTrue(TelefonSesi.metinler(dil: "tr-TR", anaSurum: 26, ipad: false).mesaj
+            .contains("Ayarlar › Erişilebilirlik › Oku ve Seslendir › Sesler"))
+        XCTAssertTrue(TelefonSesi.metinler(dil: "tr", anaSurum: 18, ipad: false).mesaj
+            .contains("Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler"))
+        XCTAssertTrue(TelefonSesi.metinler(dil: "en-US", anaSurum: 27, ipad: false).mesaj
+            .contains("Settings › Accessibility › Read & Speak › Voices"))
+        XCTAssertTrue(TelefonSesi.metinler(dil: "en-GB", anaSurum: 17, ipad: false).mesaj
+            .contains("Settings › Accessibility › Spoken Content › Voices"))
+        XCTAssertTrue(TelefonSesi.metinler(dil: "de-DE", anaSurum: 26, ipad: false).mesaj
+            .contains("Einstellungen › Bedienungshilfen › Lesen & Sprechen › Stimmen"))
+        XCTAssertTrue(TelefonSesi.metinler(dil: "de", anaSurum: 18, ipad: false).mesaj.contains("Gesprochene Inhalte"))
+    }
+
+    func testCihazVeDil() {
+        let ipad = TelefonSesi.metinler(dil: "tr", anaSurum: 26, ipad: true)
+        XCTAssertTrue(ipad.mesaj.contains("iPad'in kendi sesiyle"))
+        XCTAssertEqual(ipad.ac, "Ayarlar'ı aç")
+        XCTAssertEqual(TelefonSesi.metinler(dil: "fr-FR", anaSurum: 26, ipad: false).ac, "Open Settings")
+        XCTAssertEqual(TelefonSesi.metinler(dil: "de", anaSurum: 26, ipad: false).tamam, "OK")
+    }
+
+    func testBetikteSesAyarlari() {
+        let betik = Kopru.betik(simgeler: [:], denemeModu: false, bildirim: false)
+        XCTAssertTrue(betik.contains("sesAyarlari: function"))
+        XCTAssertTrue(betik.contains("gonder('sesAyarlari')"))
+    }
+}

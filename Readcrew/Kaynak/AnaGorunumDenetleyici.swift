@@ -227,6 +227,23 @@ final class AnaGorunumDenetleyici: UIViewController {
         if !ustteGoster(uyari) { tamam?() }
     }
 
+    /// Sayfanın "Ses ayarlarını aç" düğmesi (köprü sesAyarlari): iPhone'un ses ayarının yolunu söyler (TelefonSesi).
+    func telefonSesiAyarlari() {
+        let m = TelefonSesi.metinler(dil: Locale.preferredLanguages.first ?? "tr",
+                                     anaSurum: ProcessInfo.processInfo.operatingSystemVersion.majorVersion,
+                                     ipad: UIDevice.current.userInterfaceIdiom == .pad)
+        if let deneme = denemeModu {
+            deneme.kaydet(olay: "sesAyarlari", deger: m.baslik + " | " + m.mesaj)
+            return
+        }
+        let pencere = UIAlertController(title: m.baslik, message: m.mesaj, preferredStyle: .alert)
+        pencere.addAction(UIAlertAction(title: m.tamam, style: .cancel))
+        pencere.addAction(UIAlertAction(title: m.ac, style: .default) { _ in
+            if let adres = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(adres) }
+        })
+        _ = ustteGoster(pencere)
+    }
+
     func paylas(_ yol: URL, bitti: @escaping (Bool) -> Void) {
         if let deneme = denemeModu {
             deneme.kaydet(olay: "paylas", deger: yol.lastPathComponent)

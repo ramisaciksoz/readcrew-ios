@@ -236,6 +236,9 @@ final class DenemeModu {
         utterance: typeof window.SpeechSynthesisUtterance
       };
     } catch (e) { r.telefonSecenegi = 'HATA: ' + e; }
+    if (tur === 'canli' && K && typeof K.sesAyarlari === 'function') {
+      try { r.sesAyarlari = await zamanli(K.sesAyarlari()); } catch (e) { r.sesAyarlari = 'HATA: ' + e; }
+    } else { r.sesAyarlari = K ? typeof K.sesAyarlari : 'yok'; }
     // Sayfanın sürümü (parça adlarında içeriğin özeti) ve hizmet çalışanının sakladığı kopya: canlıyla aynı mı.
     r.sayfaParcalari = Array.from(document.querySelectorAll('script[src], link[rel="stylesheet"][href]'))
       .map(e => e.src || e.href).filter(a => /\\/oku-[0-9a-f]{16}\\./.test(a)).map(a => a.split('/').pop());

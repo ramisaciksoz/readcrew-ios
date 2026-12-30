@@ -98,6 +98,8 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
               try { aynala(JSON.parse(metin) || {}); } catch (h) {}
               return gonder('medya', { json: metin });
             },
+            // Ses'te Telefon seçiliyken "Ses ayarlarını aç" (TelefonSesi.swift): iPhone'un ses ayarının yolu.
+            sesAyarlari: function () { return gonder('sesAyarlari'); },
             // Edge sesi telefondan (EdgeSes.swift): cevap readcrew-edge olayıyla gelir, {no, ses, sinirlar} ya da {no, hata}.
             edgeSes: function (girdi) {
               var metin = typeof girdi === 'string' ? girdi : JSON.stringify(girdi == null ? {} : girdi);
@@ -150,6 +152,9 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             bildirim(yontem, replyHandler)
         case "medya":
             replyHandler(Medya.paylasilan.guncelle(govde["json"] as? String), nil)  // kilit ekranı kartı: true ya da false
+        case "sesAyarlari":
+            sahip?.telefonSesiAyarlari()
+            replyHandler(true, nil)
         case "edgeSes":
             edgeSes(govde["json"] as? String)
             replyHandler(true, nil)
