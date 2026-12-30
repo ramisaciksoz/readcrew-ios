@@ -225,7 +225,7 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
     private func yolla(_ o: [String: Any]) {
         guard let veri = try? JSONSerialization.data(withJSONObject: o),
               let json = String(data: veri, encoding: .utf8) else { return }
-        let calistir = { [weak self] in
+        let calistir: () -> Void = { [weak self] in
             self?.webView?.evaluateJavaScript("window.__readcrewYerelSesOlay && window.__readcrewYerelSesOlay(\(json))",
                                               completionHandler: nil)
         }
