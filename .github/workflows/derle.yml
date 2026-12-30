@@ -16,11 +16,15 @@ on:
   workflow_dispatch:
     inputs:
       makine:
-        description: "xcode-27 (varsayılan) | macos-26 (xcode-27 makinesi bulunamazsa; deneme için yeter, mağazaya değil)"
+        description: "xcode-27 (varsayılan) | macos-26 ya da macos-15-intel + xcode 26 (xcode-27 makinesi bulunamazsa; deneme için yeter, mağazaya değil)"
         required: false
         default: "xcode-27"
       denemeler:
         description: "iPhone simülatöründe denemeler (boş: varsayılanlar). Örnek: canli yerel konusma"
+        required: false
+        default: ""
+      xcode:
+        description: "Boş: makinenin varsayılanı. Ör. 26: /Applications/Xcode_26*.app'in en yenisi (macos-15-intel'de gerekli: Firebase 13 Swift 6.2 ister)"
         required: false
         default: ""
 
@@ -40,6 +44,17 @@ jobs:
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
     steps:
       - uses: actions/checkout@v4
+
+      - name: Xcode seç
+        if: ${{ inputs.xcode != '' }}
+        env:
+          XCODE: ${{ inputs.xcode }}
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          secilen="$(ls -d /Applications/Xcode_${XCODE}*.app 2>/dev/null | sort -V | tail -1)"
+          [ -n "$secilen" ] || { echo "Xcode $XCODE yok"; exit 1; }
+          sudo xcode-select -s "$secilen"
+          xcodebuild -version
 
       - name: XcodeGen
         run: brew install xcodegen

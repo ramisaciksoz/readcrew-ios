@@ -639,13 +639,22 @@ final class YerelSesTestleri: XCTestCase {
         let saka = YerelSes.Aday(kimlik: "saka", dil: "en-US", kalite: 3, ozel: true)
         let yelda = YerelSes.Aday(kimlik: "yelda", dil: "tr-TR", kalite: 1, ozel: false)
         let hepsi = [saka, samantha, ava, serena, zoe, yelda]
-        // Seçili ses basitse en kalitelisi, eşitse istenen bölge; şaka sesleri hiç.
+        // Seçili ses basitse o bölgenin en kalitelisi; şaka sesleri hiç.
         XCTAssertEqual(YerelSes.sec(hepsi, istenen: "en-US", varsayilan: "samantha"), "zoe")
         XCTAssertEqual(YerelSes.sec(hepsi, istenen: "en-GB", varsayilan: "samantha"), "serena")
         // Kişi Ayarlar'da kaliteli bir ses seçtiyse o.
         XCTAssertEqual(YerelSes.sec(hepsi, istenen: "en-US", varsayilan: "ava"), "ava")
         XCTAssertEqual(YerelSes.sec(hepsi, istenen: "en", varsayilan: "zoe"), "zoe")
         XCTAssertEqual(YerelSes.sec(hepsi, istenen: "tr-TR", varsayilan: "yelda"), "yelda")
+        // Bölge verildiyse ve o bölgenin sesi varsa aksan korunur: İngiliz sesi basit olsa da Amerikan Premium'a geçilmez.
+        let daniel = YerelSes.Aday(kimlik: "daniel", dil: "en-GB", kalite: 1, ozel: false)
+        let ingilizler = [samantha, ava, zoe, daniel]
+        XCTAssertEqual(YerelSes.sec(ingilizler, istenen: "en-GB", varsayilan: "daniel"), "daniel")
+        XCTAssertEqual(YerelSes.sec(ingilizler + [serena], istenen: "en-GB", varsayilan: "daniel"), "serena")
+        XCTAssertEqual(YerelSes.sec(ingilizler, istenen: "en-US", varsayilan: "samantha"), "zoe")
+        // O bölgenin sesi yoksa dilin en kalitelisi; yalnız dil verildiyse de.
+        XCTAssertEqual(YerelSes.sec(ingilizler, istenen: "en-AU", varsayilan: nil), "zoe")
+        XCTAssertEqual(YerelSes.sec(ingilizler, istenen: "en", varsayilan: "samantha"), "zoe")
         XCTAssertNil(YerelSes.sec(hepsi, istenen: "de-DE", varsayilan: nil))
         XCTAssertNil(YerelSes.sec([saka], istenen: "en-US", varsayilan: nil))
         XCTAssertNil(YerelSes.sec(hepsi, istenen: "", varsayilan: nil))
