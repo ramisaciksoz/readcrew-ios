@@ -88,7 +88,7 @@ final class AnaGorunumDenetleyici: UIViewController {
         icerik.addUserScript(WKUserScript(source: betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         icerik.addUserScript(WKUserScript(source: AnaGorunumDenetleyici.yakinlastirmaYok, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         icerik.add(yerelSes, contentWorld: .page, name: YerelSes.ad)  // deneme: telefonun sesi iPhone'un motoruyla
-        icerik.addUserScript(WKUserScript(source: YerelSes.betik(acik: YerelSes.acik), injectionTime: .atDocumentStart,
+        icerik.addUserScript(WKUserScript(source: YerelSes.betik(), injectionTime: .atDocumentStart,
                                           forMainFrameOnly: true))  // (ses kancasından önce: kanca bunu da sarar)
         icerik.add(sesUyarisi, contentWorld: .page, name: SesUyarisi.ad)  // ses kapalıyken uyarı ve bekleme
         icerik.addUserScript(WKUserScript(source: SesUyarisi.betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -155,6 +155,10 @@ final class AnaGorunumDenetleyici: UIViewController {
                 try { O.motor = 'telefon'; } catch (e) {}
                 try { yapragiAc(true); } catch (e) {}
                 """, completionHandler: nil)
+            return
+        }
+        if tur == "sesoner" {                                     // basit ses sayfası (ekran görüntüsü için)
+            _ = ustteGoster(SesOneriSayfasi(ad: "Samantha", nasil: {}))
             return
         }
         if tur == "rehber" {                                      // iPhone'un sesi rehberi (ekran görüntüsü için)
@@ -265,18 +269,38 @@ final class AnaGorunumDenetleyici: UIViewController {
             return
         }
         guard !(enUstteki() is SesRehberi) else { return }
-        let dil = TelefonSesi.sonKitapDili ?? "en"
-        let motor = SesRehberi.Motor(yerel: YerelSes.acik, sesAdi: { bitti in YerelSes.sesTanimi(dil: dil, bitti: bitti) },
-                                     degisti: { [weak self] yerel in self?.yerelSesSec(yerel) })
-        _ = ustteGoster(SesRehberi(rehber: rehber, motor: motor))
+        let dil = TelefonSesi.sonOkunanDil ?? TelefonSesi.sonKitapDili ?? "en"
+        _ = ustteGoster(SesRehberi(rehber: rehber, sesDurumu: { bitti in
+            YerelSes.sesBilgisi(dil: dil) { bilgi in bitti(AnaGorunumDenetleyici.sesDurumu(bilgi)) }
+        }))
     }
 
-    /// Deneme anahtarı: Telefon seçeneği iPhone'un motoruyla mı (YerelSes) sayfanın sesiyle mi okusun.
-    func yerelSesSec(_ yerel: Bool) {
-        YerelSes.acik = yerel
-        if yerel { YerelSes.isit() }
-        webView?.evaluateJavaScript(YerelSes.secimBetigi(acik: yerel), completionHandler: nil)
-        denemeModu?.kaydet(olay: "yerelSesSecimi", deger: yerel ? "iPhone motoru" : "sayfanın sesi")
+    static func sesDurumu(_ bilgi: [String: String]?) -> SesRehberi.SesDurumu? {
+        guard let bilgi = bilgi, let ad = bilgi["ad"], let kalite = bilgi["kalite"].flatMap(YerelSes.Kalite.init(rawValue:)) else {
+            return nil
+        }
+        return SesRehberi.SesDurumu(ad: ad, kalite: kalite)
+    }
+
+    /// Sayfa Telefon seçilince sorar (ReadcrewUygulama.sesOner): okuyan ses basitse alttan sayfa açılır (Ramis'in seçimi,
+    /// Soru 2 › B). Açıldıysa true.
+    func sesOner(dil: String, bitti: @escaping (Bool) -> Void) {
+        if !dil.isEmpty {
+            TelefonSesi.sonOkunanDil = dil
+            TelefonSesi.sonKitapDili = String(dil.split(separator: "-").first ?? Substring(dil)).lowercased()
+        }
+        YerelSes.sesBilgisi(dil: dil) { [weak self] bilgi in
+            guard let self = self, let durum = AnaGorunumDenetleyici.sesDurumu(bilgi), durum.kalite == .basit else {
+                return bitti(false)
+            }
+            if let deneme = self.denemeModu {
+                deneme.kaydet(olay: "sesOner", deger: "\(dil) \(durum.ad)")
+                return bitti(false)
+            }
+            let ust = self.enUstteki()
+            guard !(ust is SesOneriSayfasi), !(ust is SesRehberi) else { return bitti(false) }
+            _ = self.ustteGoster(SesOneriSayfasi(ad: durum.ad, nasil: { [weak self] in self?.telefonSesiRehberi() }))
+            bitti(true)
     }
 
     func paylas(_ yol: URL, bitti: @escaping (Bool) -> Void) {

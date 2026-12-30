@@ -479,6 +479,7 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
         let kok = String(dil.split(separator: "-").first ?? Substring(dil)).lowercased()
         guard !kok.isEmpty, kok.allSatisfy({ $0.isLetter }) else { return }
         TelefonSesi.sonKitapDili = kok
+        TelefonSesi.sonOkunanDil = dil
         guard !onerilenDiller.contains(kok) else { return }
         onerilenDiller.insert(kok)
         // Ses listesi arka kuyrukta (ana iş parçacığını bekletebiliyor: YerelSes).

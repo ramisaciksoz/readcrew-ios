@@ -33,6 +33,8 @@ enum TelefonSesi {
 
     /// Sayfanın telefonun sesiyle son okuttuğu dil ("en", "de"…; SesUyarisi yazar). Rehberin 5. adımı onu söyler.
     static var sonKitapDili: String?
+    /// Okunan dilin tamamı (ör. en-US): okuyan sesi bulmak için (YerelSes.sesBilgisi).
+    static var sonOkunanDil: String?
 
     private enum Dil { case tr, de, en }
 
@@ -80,8 +82,9 @@ enum TelefonSesi {
                     Adim(simge: "globe", renk: "yesil", baslik: kitap.map { dilAdi($0, arayuz: kod) } ?? "Kitabın dili",
                          aciklama: kitap == nil ? "Ör. İngilizce" : "Okuduğun kitabın dili", ok: true),
                     Adim(simge: "icloud.and.arrow.down", renk: "turuncu", baslik: "Doğal bir ses indir",
-                         aciklama: "En doğalları Premium yazanlar" + (ingilizce ? " (İngilizcede ör. Ava, Zoe)" : "")
-                            + ". Bulut simgesine bas; ses 100 MB'tan büyük olabilir, Wi‑Fi'de indir. İnince sese dokunup seç.",
+                         aciklama: "En doğalları Yüksek Kaliteli yazanlar" + (ingilizce ? " (İngilizcede ör. Ava, Zoe)" : "")
+                            + "; yoksa Geliştirilmiş. Bulut simgesine bas; ses 100 MB'tan büyük olabilir, Wi‑Fi'de indir. "
+                            + "İnince sese dokunup seç.",
                          ok: false),
                     Adim(simge: "checkmark.circle.fill", renk: "yesil", baslik: "Readcrew'a dön",
                          aciklama: "Telefon seçiliyken artık bu sesle okur.", ok: false),

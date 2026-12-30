@@ -4,20 +4,23 @@ import UIKit
 /// "Ses robot gibi mi?" bandının "Nasıl?" düğmesi açar. Adımlar Ayarlar'ın satırlarına benzer: renkli kare simge, ad ve
 /// sağda ›. Uygulama Ayarlar'ın o sayfasını açamadığı için (TelefonSesi) yalnız yolu gösterir; "Anladım" kapatır.
 final class SesRehberi: UIViewController {
-    /// Deneme: Telefon seçeneği hangi motorla okusun (YerelSes). sesAdi: iPhone motorunun okuyacağı sesi bulup verir
-    /// (bulunamazsa nil; arka kuyrukta bulunur, sonra ana iş parçacığında).
-    struct Motor {
-        let yerel: Bool
-        let sesAdi: (@escaping (String?) -> Void) -> Void
-        let degisti: (Bool) -> Void
+    /// Okuyan ses (rehberin en üstünde): basitse turuncu uyarı, iyiyse yeşil ✓ (Ramis, 30 Ara 2026; deneme anahtarının
+    /// yerine). sesDurumu sesi arka kuyrukta bulur; Ayarlar'dan dönünce (YerelSes.seslerDegisti) yeniden sorulur.
+    struct SesDurumu: Equatable {
+        let ad: String
+        let kalite: YerelSes.Kalite
     }
 
     private let rehber: TelefonSesi.Rehber
-    private let motor: Motor?
+    private let sesDurumu: ((@escaping (SesDurumu?) -> Void) -> Void)?
+    private let durumKarti = UIStackView()
+    private let durumSimge = UIImageView()
+    private let durumBaslik = UILabel()
+    private let durumAciklama = UILabel()
 
-    init(rehber: TelefonSesi.Rehber, motor: Motor? = nil) {
+    init(rehber: TelefonSesi.Rehber, sesDurumu: ((@escaping (SesDurumu?) -> Void) -> Void)? = nil) {
         self.rehber = rehber
-        self.motor = motor
+        self.sesDurumu = sesDurumu
         super.init(nibName: nil, bundle: nil)
         modalPresentationStyle = UIDevice.current.userInterfaceIdiom == .pad ? .formSheet : .pageSheet
         if let sayfa = sheetPresentationController {
@@ -105,7 +108,10 @@ final class SesRehberi: UIViewController {
         kapat.accessibilityIdentifier = "sesRehberiKapat"
 
         var gorunumler: [UIView] = [simge, baslik, giris]
-        if let motor = motor { gorunumler.append(motorKarti(motor)) }
+        if sesDurumu != nil {
+            durumKartiniKur()
+            gorunumler.append(durumKarti)
+        }
         gorunumler += [kart, not]
         for gorunum in gorunumler { yigin.addArrangedSubview(gorunum) }
         yigin.setCustomSpacing(6, after: simge)
@@ -149,56 +155,64 @@ final class SesRehberi: UIViewController {
         ])
     }
 
-    /// Deneme anahtarı: "Sayfanın sesi | iPhone motoru". Seçilince hemen geçerli (o an okunan susar).
-    private func motorKarti(_ motor: Motor) -> UIView {
-        let baslik = SesRehberi.etiket(Metin.sec(tr: "Deneme · okuma motoru", en: "Test · reading engine",
-                                                 de: "Test · Vorlese-Engine"), SesRehberi.yazi(.headline))
-        let aciklama = SesRehberi.etiket(Metin.sec(
-            tr: "Telefon seçeneği hangisiyle okusun? Aynı cümleyi ikisiyle dinleyip karşılaştır.",
-            en: "Which one should the Phone option read with? Listen to the same sentence with both.",
-            de: "Womit soll die Option Telefon lesen? Hör dir denselben Satz mit beiden an."),
-            SesRehberi.yazi(.subheadline), renk: .secondaryLabel)
-        let cihaz = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
-        let cihazda = cihaz == "iPad" ? "iPad'de" : "iPhone'da"
-        let secim = UISegmentedControl(items: [
-            Metin.sec(tr: "Sayfanın sesi", en: "Web voice", de: "Web-Stimme"),
-            Metin.sec(tr: "\(cihaz) motoru", en: "\(cihaz) engine", de: "\(cihaz)-Engine"),
-        ])
-        secim.selectedSegmentIndex = motor.yerel ? 1 : 0
-        secim.accessibilityIdentifier = "sesMotoru"
-        let ses = SesRehberi.etiket(Metin.sec(tr: "\(cihaz) motorunun sesi aranıyor…", en: "Finding the \(cihaz) engine's voice…",
-                                              de: "Stimme der \(cihaz)-Engine wird gesucht …"),
-                                    SesRehberi.yazi(.footnote), renk: .secondaryLabel)
-        ses.accessibilityIdentifier = "sesMotoruSesi"
-        ses.isHidden = !motor.yerel
-        motor.sesAdi { [weak ses] ad in
-            guard let ses = ses else { return }
-            if let ad = ad {
-                ses.text = Metin.sec(tr: "\(cihaz) motoru bu sesle okur: ", en: "The \(cihaz) engine reads with: ",
-                                     de: "Die \(cihaz)-Engine liest mit: ") + ad
-            } else {
-                ses.text = Metin.sec(tr: "Bu dilde \(cihazda) ses bulunamadı.", en: "No voice for this language on this \(cihaz).",
-                                     de: "Keine Stimme für diese Sprache auf diesem \(cihaz).")
-            }
+    static func durumMetni(_ durum: SesDurumu) -> (baslik: String, aciklama: String) {
+        if durum.kalite == .basit {
+            return (Metin.sec(tr: "Şu an okuyan ses basit: \(durum.ad)", en: "The reading voice is basic: \(durum.ad)",
+                              de: "Die Vorlesestimme ist einfach: \(durum.ad)"),
+                    Metin.sec(tr: "Aşağıdaki adımlarla bu dilin Yüksek Kaliteli sesini seç; yoksa Geliştirilmiş olanı. Seçince burada yeşil ✓ görürsün.",
+                              en: "Use the steps below to pick this language's Premium voice, or else an Enhanced one. Then you'll see a green ✓ here.",
+                              de: "Wähle mit den Schritten unten die Premium-Stimme dieser Sprache, sonst eine erweiterte. Dann siehst du hier ein grünes ✓."))
         }
-        secim.addAction(UIAction { [weak secim, weak ses] _ in
-            let yerel = secim?.selectedSegmentIndex == 1
-            ses?.isHidden = !yerel
-            motor.degisti(yerel)
-        }, for: .valueChanged)
+        let ad = "\(durum.ad) · \(YerelSes.kaliteAdi(durum.kalite))"
+        return (Metin.sec(tr: "Okuyan ses: \(ad)", en: "Reading voice: \(ad)", de: "Vorlesestimme: \(ad)"),
+                Metin.sec(tr: "Güzel, bu dilde iyi bir ses okuyor.", en: "Nice, a good voice reads this language.",
+                          de: "Gut, eine gute Stimme liest diese Sprache."))
+    }
 
-        let yigin = UIStackView(arrangedSubviews: [baslik, aciklama, secim, ses])
-        yigin.axis = .vertical
-        yigin.spacing = 8
-        yigin.setCustomSpacing(12, after: aciklama)
-        yigin.isLayoutMarginsRelativeArrangement = true
-        yigin.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14)
-        yigin.backgroundColor = .secondarySystemGroupedBackground
-        yigin.layer.cornerRadius = 14
-        yigin.layer.cornerCurve = .continuous
-        yigin.layer.borderWidth = 2
-        yigin.layer.borderColor = UIColor.systemOrange.cgColor
-        return yigin
+    private func durumKartiniKur() {
+        durumSimge.preferredSymbolConfiguration = UIImage.SymbolConfiguration(textStyle: .title3)
+        durumSimge.setContentHuggingPriority(.required, for: .horizontal)
+        durumBaslik.font = SesRehberi.yazi(.headline)
+        durumBaslik.numberOfLines = 0
+        durumBaslik.adjustsFontForContentSizeCategory = true
+        durumAciklama.font = SesRehberi.yazi(.subheadline)
+        durumAciklama.textColor = .secondaryLabel
+        durumAciklama.numberOfLines = 0
+        durumAciklama.adjustsFontForContentSizeCategory = true
+        let yazilar = UIStackView(arrangedSubviews: [durumBaslik, durumAciklama])
+        yazilar.axis = .vertical
+        yazilar.spacing = 4
+        durumKarti.axis = .horizontal
+        durumKarti.alignment = .top
+        durumKarti.spacing = 10
+        durumKarti.addArrangedSubview(durumSimge)
+        durumKarti.addArrangedSubview(yazilar)
+        durumKarti.isLayoutMarginsRelativeArrangement = true
+        durumKarti.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 14, leading: 14, bottom: 14, trailing: 14)
+        durumKarti.layer.cornerRadius = 14
+        durumKarti.layer.cornerCurve = .continuous
+        durumKarti.layer.borderWidth = 2
+        durumKarti.accessibilityIdentifier = "sesDurumu"
+        durumKarti.isHidden = true
+        NotificationCenter.default.addObserver(self, selector: #selector(durumuSor), name: YerelSes.seslerDegisti, object: nil)
+        durumuSor()
+    }
+
+    @objc private func durumuSor() {
+        sesDurumu?({ [weak self] durum in self?.durumuYaz(durum) })
+    }
+
+    func durumuYaz(_ durum: SesDurumu?) {
+        guard let durum = durum else { durumKarti.isHidden = true; return }
+        let renk: UIColor = durum.kalite == .basit ? .systemOrange : .systemGreen
+        let m = SesRehberi.durumMetni(durum)
+        durumSimge.image = UIImage(systemName: durum.kalite == .basit ? "exclamationmark.triangle.fill" : "checkmark.circle.fill")
+        durumSimge.tintColor = renk
+        durumBaslik.text = m.baslik
+        durumAciklama.text = m.aciklama
+        durumKarti.backgroundColor = renk.withAlphaComponent(0.12)
+        durumKarti.layer.borderColor = renk.cgColor
+        durumKarti.isHidden = false
     }
 
     /// Ayarlar'daki gibi bir satır: sıra numarası, renkli kare simge, ad (ve açıklama), sağda ›.

@@ -564,7 +564,8 @@ final class TelefonSesiTestleri: XCTestCase {
         let r = TelefonSesi.rehber(dil: "tr-TR", anaSurum: 26, ipad: false, kitapDili: "en-US")
         XCTAssertEqual(r.adimlar.count, 7)
         XCTAssertEqual(Array(r.adimlar.map(\.baslik).prefix(5)), ["Ayarlar'ı aç", "Erişilebilirlik", "Oku ve Seslendir", "Sesler", "İngilizce"])
-        XCTAssertTrue(r.adimlar[5].aciklama.contains("Premium"))
+        XCTAssertTrue(r.adimlar[5].aciklama.contains("Yüksek Kaliteli"))
+        XCTAssertTrue(r.adimlar[5].aciklama.contains("Geliştirilmiş"))
         XCTAssertTrue(r.adimlar[5].aciklama.contains("Ava"))
         XCTAssertTrue(r.baslik.contains("iPhone'un"))
         XCTAssertTrue(r.not.contains("izin vermiyor"))
@@ -656,26 +657,52 @@ final class YerelSesTestleri: XCTestCase {
         XCTAssertTrue(acik.contains("var acik = true;"))
         XCTAssertTrue(kapali.contains("var acik = false;"))
         XCTAssertTrue(acik.contains("__readcrewYerelSesOlay"))
-        XCTAssertTrue(YerelSes.secimBetigi(acik: true).contains("__readcrewYerelSesAc(true)"))
-        XCTAssertTrue(YerelSes.secimBetigi(acik: false).contains("speechSynthesis.cancel()"))
     }
 
-    func testRehberdeMotorAnahtari() {
-        var secilen: Bool?
-        let motor = SesRehberi.Motor(yerel: false, sesAdi: { $0("Ava · Premium · en-US") }, degisti: { secilen = $0 })
-        let ekran = SesRehberi(rehber: TelefonSesi.rehber(dil: "tr", anaSurum: 26, ipad: false, kitapDili: "en"), motor: motor)
+    func testRehberdeSesDurumu() {
+        let ekran = SesRehberi(rehber: TelefonSesi.rehber(dil: "tr", anaSurum: 26, ipad: false, kitapDili: "en"),
+                               sesDurumu: { $0(SesRehberi.SesDurumu(ad: "Samantha", kalite: .basit)) })
         ekran.loadViewIfNeeded()
-        func bul(_ v: UIView) -> UISegmentedControl? {
-            if let s = v as? UISegmentedControl, s.accessibilityIdentifier == "sesMotoru" { return s }
+        func bul(_ v: UIView) -> UIView? {
+            if v.accessibilityIdentifier == "sesDurumu" { return v }
             for alt in v.subviews { if let s = bul(alt) { return s } }
             return nil
         }
-        let anahtar = try? XCTUnwrap(bul(ekran.view))
-        XCTAssertEqual(anahtar?.numberOfSegments, 2)
-        XCTAssertEqual(anahtar?.selectedSegmentIndex, 0)
-        anahtar?.selectedSegmentIndex = 1
-        anahtar?.sendActions(for: .valueChanged)
-        XCTAssertEqual(secilen, true)
+        let kart = bul(ekran.view)
+        XCTAssertNotNil(kart)
+        XCTAssertEqual(kart?.isHidden, false)
+        XCTAssertTrue(SesRehberi.durumMetni(.init(ad: "Samantha", kalite: .basit)).baslik.contains("Samantha"))
+        XCTAssertTrue(SesRehberi.durumMetni(.init(ad: "Ava", kalite: .yuksek)).baslik.contains("Ava"))
+        ekran.durumuYaz(nil)
+        XCTAssertEqual(kart?.isHidden, true)
+    }
+
+    func testKaliteVeKopru() {
+        XCTAssertEqual(YerelSes.kalite(.premium), .yuksek)
+        XCTAssertEqual(YerelSes.kalite(.enhanced), .gelistirilmis)
+        XCTAssertEqual(YerelSes.kalite(.default), .basit)
+        let betik = Kopru.betik(simgeler: [:], denemeModu: false, bildirim: false)
+        XCTAssertTrue(betik.contains("telefonSesi: function (dil)"))
+        XCTAssertTrue(betik.contains("sesOner: function (dil)"))
+        XCTAssertEqual(AnaGorunumDenetleyici.sesDurumu(["ad": "Ava", "kalite": "yuksek", "dil": "en-US"]),
+                       SesRehberi.SesDurumu(ad: "Ava", kalite: .yuksek))
+        XCTAssertNil(AnaGorunumDenetleyici.sesDurumu(nil))
+        XCTAssertNil(AnaGorunumDenetleyici.sesDurumu(["ad": "Ava", "kalite": "bilinmez"]))
+    }
+
+    func testOneriSayfasi() {
+        let sayfa = SesOneriSayfasi(ad: "Samantha", nasil: {})
+        sayfa.loadViewIfNeeded()
+        XCTAssertEqual(sayfa.view.accessibilityIdentifier, "sesOneri")
+        func bul(_ v: UIView, _ kimlik: String) -> UIView? {
+            if v.accessibilityIdentifier == kimlik { return v }
+            for alt in v.subviews { if let s = bul(alt, kimlik) { return s } }
+            return nil
+        }
+        XCTAssertNotNil(bul(sayfa.view, "sesOneriNasil"))
+        XCTAssertNotNil(bul(sayfa.view, "sesOneriSonra"))
+        XCTAssertNotNil(bul(sayfa.view, "sesOneriRozet"))
+        XCTAssertEqual(SesOneriSayfasi.basamaklar.map { $0.0 }, [.yuksek, .gelistirilmis, .basit])
     }
 
     /// Betik gerçek WebKit'te: sayfanın speak/cancel'ı kabuğa gider, kabuğun olayları aynı sözün onstart/onboundary/

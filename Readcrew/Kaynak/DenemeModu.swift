@@ -239,6 +239,11 @@ final class DenemeModu {
     if (tur === 'canli' && K && typeof K.sesAyarlari === 'function') {
       try { r.sesAyarlari = await zamanli(K.sesAyarlari()); } catch (e) { r.sesAyarlari = 'HATA: ' + e; }
     } else { r.sesAyarlari = K ? typeof K.sesAyarlari : 'yok'; }
+    // Okuyan ses köprüsü (30 Ara: rozet ve basit ses sayfası): {ad, kalite, dil} ya da null; sesOner denemede açmaz.
+    if (tur === 'canli' && K && typeof K.telefonSesi === 'function') {
+      try { r.telefonSesiBilgisi = await zamanli(K.telefonSesi('en-US'), 8000); } catch (e) { r.telefonSesiBilgisi = 'HATA: ' + e; }
+      try { r.sesOner = await zamanli(K.sesOner('en-US'), 8000); } catch (e) { r.sesOner = 'HATA: ' + e; }
+    } else { r.telefonSesiBilgisi = K ? typeof K.telefonSesi : 'yok'; }
     // Sayfanın sürümü (parça adlarında içeriğin özeti) ve hizmet çalışanının sakladığı kopya: canlıyla aynı mı.
     r.sayfaParcalari = Array.from(document.querySelectorAll('script[src], link[rel="stylesheet"][href]'))
       .map(e => e.src || e.href).filter(a => /\\/oku-[0-9a-f]{16}\\./.test(a)).map(a => a.split('/').pop());

@@ -100,6 +100,10 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
             },
             // Ses'te Telefon seçiliyken "Ses ayarlarını aç" (TelefonSesi.swift): iPhone'un ses ayarının yolu.
             sesAyarlari: function () { return gonder('sesAyarlari'); },
+            // Okuyan ses (YerelSes): {ad, kalite: basit | gelistirilmis | yuksek, dil} ya da null. Değişince
+            // window'da readcrew-telefon-sesi olayı. sesOner: ses basitse alttan sayfa (SesOneriSayfasi); açıldıysa true.
+            telefonSesi: function (dil) { return gonder('telefonSesi', { dil: String(dil == null ? '' : dil) }); },
+            sesOner: function (dil) { return gonder('sesOner', { dil: String(dil == null ? '' : dil) }); },
             // Edge sesi telefondan (EdgeSes.swift): cevap readcrew-edge olayıyla gelir, {no, ses, sinirlar} ya da {no, hata}.
             edgeSes: function (girdi) {
               var metin = typeof girdi === 'string' ? girdi : JSON.stringify(girdi == null ? {} : girdi);
@@ -158,6 +162,13 @@ final class Kopru: NSObject, WKScriptMessageHandlerWithReply {
         case "edgeSes":
             edgeSes(govde["json"] as? String)
             replyHandler(true, nil)
+        case "telefonSesi":
+            YerelSes.sesBilgisi(dil: govde["dil"] as? String ?? "") { bilgi in
+                if let bilgi = bilgi { replyHandler(bilgi, nil) } else { replyHandler(NSNull(), nil) }
+            }
+        case "sesOner":
+            guard let sahip = sahip else { return replyHandler(false, nil) }
+            sahip.sesOner(dil: govde["dil"] as? String ?? "") { acildi in replyHandler(acildi, nil) }
         case "_dene" where denemeModu:
             replyHandler(["tamam": true, "x": govde["x"] ?? NSNull(), "surum": Ayarlar.surum], nil)
         default:

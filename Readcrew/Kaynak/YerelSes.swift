@@ -3,8 +3,9 @@ import os
 import UIKit
 import WebKit
 
-/// Telefonun sesi iPhone'un kendi ses motoruyla (AVSpeechSynthesizer) — deneme (Ramis, 30 Ara 2026: "bi buton daha koy,
-/// ikisini direkt karşılaştırayım; istemediğimizi kaldırırız").
+/// Telefonun sesi iPhone'un kendi ses motoruyla (AVSpeechSynthesizer). 30 Ara 2026: Ramis ikisini karşılaştırdı (WebKit'in
+/// sesi ile bu motor aynı geldi) ve bunu seçti: okuyan sesi biz seçer ve gösteririz (TelefonSesi köprüsü: telefonSesi,
+/// sesOner). Deneme anahtarı kalktı; Telefon seçeneği hep bu motorla okur.
 /// Sayfa "Telefon" seçiliyken Web Speech'le okutur (speechSynthesis.speak). Açıkken kabuğun betiği bu çağrıları kabuğa
 /// yollar; kabuk AVSpeechSynthesizer'la okur, olayları (start, boundary, pause, resume, end, error) sayfadaki aynı
 /// SpeechSynthesisUtterance'a geri verir. Sayfada değişiklik gerekmez. Kapalıyken (varsayılan) her şey WebKit'in kendi
@@ -13,17 +14,31 @@ import WebKit
 /// Ayarlar'daki örnekten kötü ve "çift" geldi. Kabuk o dildeki en kaliteli sesi seçer (Premium > Gelişmiş > basit; eşitse
 /// istenen bölge, sonra iPhone'un o dil için seçili sesi).
 /// Hız WebKit'teki gibi çevrilir (Web Speech 1 = AVSpeechUtteranceDefaultSpeechRate); karşılaştırma yalnız motoru ayırsın.
-/// Seçim rehberdeki deneme anahtarından (SesRehberi), UserDefaults'ta kalır. Betik SesUyarisi'nin betiğinden önce kurulur:
-/// ses kancası (uyarı, bekleme, öneri) bu okumada da çalışır.
+/// Betik SesUyarisi'nin betiğinden önce kurulur: ses kancası (uyarı, bekleme, öneri) bu okumada da çalışır.
 /// Ses listesi (speechVoices, AVSpeechSynthesisVoice(language:)) yalnız sesKuyrugu'nda sorulur: ana iş parçacığını uzun
 /// süre bekletebiliyor (bulutta simülatörde "yerel" denemesi bu yüzden takıldı; WebKit 304944'teki gibi).
 final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDelegate {
     static let ad = "readcrewYerelSes"
-    private static let anahtar = "readcrewYerelSes"
+    /// Ayarlar'dan dönünce ya da sesler değişince (önbellek boşaldıktan sonra): rehber ve sayfa okuyan sesi yeniden sorar.
+    static let seslerDegisti = Notification.Name("readcrewSeslerDegisti")
 
-    static var acik: Bool {
-        get { UserDefaults.standard.bool(forKey: anahtar) }
-        set { UserDefaults.standard.set(newValue, forKey: anahtar) }
+    /// Okuyan sesin kalitesi (iOS: default, enhanced, premium; Türkçe Ayarlar'da basit, Geliştirilmiş, Yüksek Kaliteli).
+    enum Kalite: String { case basit, gelistirilmis, yuksek }
+
+    static func kalite(_ q: AVSpeechSynthesisVoiceQuality) -> Kalite {
+        switch q {
+        case .premium: return .yuksek
+        case .enhanced: return .gelistirilmis
+        default: return .basit
+        }
+    }
+
+    static func kaliteAdi(_ k: Kalite) -> String {
+        switch k {
+        case .yuksek: return Metin.sec(tr: "Yüksek Kaliteli", en: "Premium", de: "Premium")
+        case .gelistirilmis: return Metin.sec(tr: "Geliştirilmiş", en: "Enhanced", de: "Erweitert")
+        case .basit: return Metin.sec(tr: "Basit", en: "Basic", de: "Einfach")
+        }
     }
 
     /// Ses sorguları için sıralı arka kuyruk (cümleler sırasını korur). TelefonSesi.kaliteliSesVar da burada sorulur.
@@ -48,11 +63,18 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
             NotificationCenter.default.addObserver(self, selector: #selector(sesleriUnut),
                                                    name: AVSpeechSynthesizer.availableVoicesDidChangeNotification, object: nil)
         }
-        if YerelSes.acik { YerelSes.isit() }
     }
 
+    /// Önbellek boşalır; sonra rehbere (bildirim) ve sayfaya (readcrew-telefon-sesi olayı) "yeniden sor" denir.
     @objc private func sesleriUnut() {
-        YerelSes.sesKuyrugu.async { YerelSes.onbellek.removeAll() }
+        YerelSes.sesKuyrugu.async {
+            YerelSes.onbellek.removeAll()
+            DispatchQueue.main.async { [weak self] in
+                NotificationCenter.default.post(name: YerelSes.seslerDegisti, object: nil)
+                self?.webView?.evaluateJavaScript("window.dispatchEvent(new CustomEvent('readcrew-telefon-sesi'))",
+                                                  completionHandler: nil)
+            }
+        }
     }
 
     /// İlk cümle beklemesin: ses listesi önceden yüklenir.
@@ -62,7 +84,7 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
 
     // MARK: - Betik
 
-    static func betik(acik: Bool) -> String {
+    static func betik(acik: Bool = true) -> String {
         """
         (function () {
           var kanal = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.\(ad);
@@ -166,11 +188,6 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
           getir('pending', function () { return Object.keys(bekleyen).some(function (k) { return Number(k) !== konusan; }); });
         })();
         """
-    }
-
-    /// Seçim değişince sayfaya söylenir; o an okunan susturulur (iki motor üst üste okumasın; sayfa dinlemeyi duraklatır).
-    static func secimBetigi(acik: Bool) -> String {
-        "try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} window.__readcrewYerelSesAc && window.__readcrewYerelSesAc(\(acik ? "true" : "false"));"
     }
 
     // MARK: - Sayfadan gelen
@@ -354,21 +371,15 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
         return dil.isEmpty ? nil : AVSpeechSynthesisVoice(language: dil)
     }
 
-    /// Rehberdeki deneme anahtarının altında: iPhone motorunun bu dilde okuyacağı ses ("Ava · Premium · en-US").
-    /// Arka kuyrukta bulunur, sonuç ana iş parçacığında verilir.
-    static func sesTanimi(dil: String, bitti: @escaping (String?) -> Void) {
+    /// Okuyan ses (TelefonSesi köprüsü ve rehber): {ad, kalite: basit | gelistirilmis | yuksek, dil} ya da o dilde ses
+    /// yoksa nil. Arka kuyrukta bulunur, sonuç ana iş parçacığında verilir.
+    static func sesBilgisi(dil: String, bitti: @escaping ([String: String]?) -> Void) {
         sesKuyrugu.async {
-            var tanim: String?
+            var bilgi: [String: String]?
             if let ses = secilenSes(dil: dil) {
-                let kalite: String
-                switch ses.quality {
-                case .premium: kalite = "Premium"
-                case .enhanced: kalite = Metin.sec(tr: "Gelişmiş", en: "Enhanced", de: "Erweitert")
-                default: kalite = Metin.sec(tr: "basit", en: "basic", de: "einfach")
-                }
-                tanim = "\(ses.name) · \(kalite) · \(ses.language)"
+                bilgi = ["ad": ses.name, "kalite": kalite(ses.quality).rawValue, "dil": ses.language]
             }
-            DispatchQueue.main.async { bitti(tanim) }
+            DispatchQueue.main.async { bitti(bilgi) }
         }
     }
 }

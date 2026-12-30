@@ -43,7 +43,7 @@ pencere.addEventListener('readcrew-ses', o => sesOlaylari.push(o.detail.tur));
   // 1) Ses açıkken çalma: haber gider, beklenmez.
   const a = new HTMLMediaElement('https://readcrew.app/ses/1.mp3');
   await a.play(); await bekle(1);
-  assert.deepStrictEqual(mesajlar, ['caliyor']);
+  assert.deepStrictEqual(mesajlar, ['caliyor|ses']);   // <audio>: kabuk oturumu karışan yapar (SesOturumu)
   assert.strictEqual(a.playbackRate, 1);
 
   // 2) Çalarken ses 0: hız 0, 'tutuldu', olay 'kapandi'.
