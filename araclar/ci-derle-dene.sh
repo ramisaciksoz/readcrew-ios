@@ -123,6 +123,13 @@ dene() {
       medya) sleep $((BEKLE + 15)) ;;   # kart "çalıyor"ken üç <audio> (kesinti denemesi)
       *) sleep "$BEKLE" ;;
     esac
+    # Yavaş makinede (Intel) kayıt geç yazılabiliyor (30 Ara: iPhone'da "canli" iki kez kayıtsız kaldı): gelmediyse
+    # en çok 60 sn daha bekle.
+    local kap kayit ek_sure=0
+    kap="$(xcrun simctl get_app_container "$cihaz" "$PAKET" data 2>/dev/null)"
+    kayit="$kap/Documents/deneme-$tur.json"
+    while [ -n "$kap" ] && [ ! -f "$kayit" ] && [ "$ek_sure" -lt 60 ]; do sleep 2; ek_sure=$((ek_sure + 2)); done
+    [ "$ek_sure" -gt 0 ] && echo "$etiket $tur: kayıt için $ek_sure sn fazladan beklendi"
     resim "$cihaz" "$etiket-$tur"
   done
   sleep 3
