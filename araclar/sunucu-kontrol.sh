@@ -10,6 +10,9 @@ echo "== $ADRES =="
 echo "/oku: $(durum "$ADRES/oku")"
 echo "/gizlilik: $(durum "$ADRES/gizlilik")"
 echo "/kosullar: $(durum "$ADRES/kosullar")"
+# Canlı sayfanın sürümü (denemedeki saklananSayfa ve sayfaParcalari ile karşılaştırmak için).
+curl -s -o /dev/null -D - --max-time 20 -A "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 ReadcrewUygulama/1.1 (ios)" "$ADRES/oku" \
+  | grep -iE '^(etag|x-sayfa-parcalari|cache-control|last-modified):' | sed 's/^/canlı \/oku /'
 
 AASA="$(curl -s --max-time 20 "$ADRES/.well-known/apple-app-site-association")"
 printf '%s' "$AASA" | python3 -c '

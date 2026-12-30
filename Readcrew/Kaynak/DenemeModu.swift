@@ -224,6 +224,28 @@ final class DenemeModu {
     if (r.speechSynthesis) { try { r.sesSayisi = speechSynthesis.getVoices().length; } catch (e) { r.sesSayisi = 'HATA: ' + e; } }
     r.share = typeof navigator.share;
     r.dil = navigator.language;
+    // Ses'teki "Telefon" seçeneği (30 Ara: Ramis iPhone'da görmüyor, Android'de görüyor). Sayfanın kendi kararı:
+    // telefonSecenegi('') ["telefon"] ise seçenek görünür; telefonSesi() null ise (okuma sesi yok) görünmez.
+    try {
+      const t = typeof telefonSesi === 'function' ? telefonSesi() : 'tanımsız';
+      r.telefonSecenegi = {
+        uygulama: typeof UYGULAMA === 'undefined' ? 'tanımsız' : (UYGULAMA ? UYGULAMA.platform : null),
+        ad: typeof telefonAdi === 'function' ? telefonAdi() : 'tanımsız',
+        secenek: typeof telefonSecenegi === 'function' ? telefonSecenegi('') : 'tanımsız',
+        ses: t === null ? 'null' : t === false ? 'false' : typeof t === 'object' ? 'lang=' + t.lang + (t.ses ? ' ses=' + t.ses.name : '') : t,
+        utterance: typeof window.SpeechSynthesisUtterance
+      };
+    } catch (e) { r.telefonSecenegi = 'HATA: ' + e; }
+    // Sayfanın sürümü (parça adlarında içeriğin özeti) ve hizmet çalışanının sakladığı kopya: canlıyla aynı mı.
+    r.sayfaParcalari = Array.from(document.querySelectorAll('script[src], link[rel="stylesheet"][href]'))
+      .map(e => e.src || e.href).filter(a => /\\/oku-[0-9a-f]{16}\\./.test(a)).map(a => a.split('/').pop());
+    if (r.cacheApi) {
+      try {
+        const d = await zamanli(caches.open('rf-sayfa-2'));
+        const c = d && d.match ? await zamanli(d.match('/oku')) : null;
+        r.saklananSayfa = c && c.headers ? { etag: c.headers.get('ETag'), parcalar: c.headers.get('X-Sayfa-Parcalari') } : 'yok';
+      } catch (e) { r.saklananSayfa = 'HATA: ' + e; }
+    }
     if (tur === 'konusma') {
       // Telefonun sesi (WKWebView speechSynthesis; ana chat 7.3: getVoices, onboundary, cancel). Kabuğun ses
       // beklemesi pause/resume'a dayandığı için onlar da denenir.
