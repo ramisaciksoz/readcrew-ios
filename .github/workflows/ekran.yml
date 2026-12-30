@@ -20,9 +20,13 @@ on:
         required: false
         default: "iphone63 ipad13"
       makine:
-        description: "xcode-27 (varsayılan) | macos-26 (xcode-27 makinesi bulunamazsa; görüntü için yeter)"
+        description: "xcode-27 (varsayılan) | macos-26 (xcode-27 makinesi bulunamazsa; görüntü için yeter) | macos-15-intel"
         required: false
         default: "xcode-27"
+      xcode:
+        description: "Boş: makinenin varsayılanı. Ör. 26: /Applications/Xcode_26*.app'in en yenisi (Intel makinede gerekli: Firebase 13 Swift 6.2 ister)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -40,6 +44,18 @@ jobs:
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
     steps:
       - uses: actions/checkout@v4
+
+      - name: Xcode seç
+        if: ${{ inputs.xcode != '' }}
+        env:
+          XCODE: ${{ inputs.xcode }}
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          secilen="$(ls -d /Applications/Xcode_${XCODE}*.app 2>/dev/null | sort -V | tail -1)"
+          [ -n "$secilen" ] || { echo "Xcode $XCODE yok"; exit 1; }
+          sudo xcode-select -s "$secilen"
+          xcodebuild -version
+          xcrun simctl list runtimes | head -20
 
       - name: XcodeGen
         run: brew install xcodegen
