@@ -271,7 +271,8 @@ final class AnaGorunumDenetleyici: UIViewController {
         guard !(enUstteki() is SesRehberi) else { return }
         let dil = TelefonSesi.sonOkunanDil ?? TelefonSesi.sonKitapDili ?? "en"
         _ = ustteGoster(SesRehberi(rehber: rehber, sesDurumu: { bitti in
-            YerelSes.sesBilgisi(dil: dil) { bilgi in bitti(AnaGorunumDenetleyici.sesDurumu(bilgi)) }
+            // O dilde hiç ses yoksa kart bunu söyler (sayfadaki "⚠ Ses yok" uyarısı buraya getirir).
+            YerelSes.sesBilgisi(dil: dil) { bilgi in bitti(AnaGorunumDenetleyici.sesDurumu(bilgi) ?? .yok(dil: dil)) }
         }))
     }
 
@@ -282,26 +283,37 @@ final class AnaGorunumDenetleyici: UIViewController {
         return SesRehberi.SesDurumu(ad: ad, kalite: kalite, dil: bilgi["dil"] ?? "")
     }
 
-    /// Sayfa Telefon seçilince sorar (ReadcrewUygulama.sesOner): okuyan ses basitse alttan sayfa açılır (Ramis'in seçimi,
-    /// Soru 2 › B). Açıldıysa true.
+    /// Sayfa Telefon seçilince ve "⚠ Basit ses" / "⚠ Ses yok" uyarısına basılınca sorar (ReadcrewUygulama.sesOner):
+    /// okuyan ses basitse alttan sayfa açılır (Ramis'in seçimi, Soru 2 › B); o dilde hiç ses yoksa doğrudan indirme
+    /// adımları (rehber; kartı "ses yok" der). Ses iyiyse bir şey olmaz. Açıldıysa true.
     func sesOner(dil: String, bitti: @escaping (Bool) -> Void) {
         if !dil.isEmpty {
             TelefonSesi.sonOkunanDil = dil
             TelefonSesi.sonKitapDili = String(dil.split(separator: "-").first ?? Substring(dil)).lowercased()
         }
         YerelSes.sesBilgisi(dil: dil) { [weak self] bilgi in
-            guard let self = self, let durum = AnaGorunumDenetleyici.sesDurumu(bilgi), durum.kalite == .basit else {
-                return bitti(false)
-            }
+            guard let self = self else { return bitti(false) }
+            let durum = AnaGorunumDenetleyici.sesDurumu(bilgi)
+            guard AnaGorunumDenetleyici.oneriGerekir(durum, dil: dil) else { return bitti(false) }
             if let deneme = self.denemeModu {
-                deneme.kaydet(olay: "sesOner", deger: "\(dil) \(durum.ad)")
+                deneme.kaydet(olay: "sesOner", deger: "\(dil) \(durum?.ad ?? "-")")
                 return bitti(false)
             }
             let ust = self.enUstteki()
             guard !(ust is SesOneriSayfasi), !(ust is SesRehberi) else { return bitti(false) }
-            _ = self.ustteGoster(SesOneriSayfasi(ad: durum.ad, dil: durum.dil, nasil: { [weak self] in self?.telefonSesiRehberi() }))
+            if let durum = durum {
+                _ = self.ustteGoster(SesOneriSayfasi(ad: durum.ad, dil: durum.dil, nasil: { [weak self] in self?.telefonSesiRehberi() }))
+            } else {
+                self.telefonSesiRehberi()
+            }
             bitti(true)
         }
+    }
+
+    /// Öneri gerekir mi: okuyan ses basitse ya da (dil bilinirken) o dilde hiç ses yoksa.
+    static func oneriGerekir(_ durum: SesRehberi.SesDurumu?, dil: String) -> Bool {
+        guard let durum = durum else { return !dil.isEmpty }
+        return durum.kalite == .basit
     }
 
     func paylas(_ yol: URL, bitti: @escaping (Bool) -> Void) {

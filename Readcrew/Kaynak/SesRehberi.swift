@@ -10,6 +10,10 @@ final class SesRehberi: UIViewController {
         let ad: String
         let kalite: YerelSes.Kalite
         var dil: String = ""   // okuyan sesin dili (en-GB gibi); lehçesi olağan değilse metin o lehçeyi söyler
+
+        /// O dilde telefonda hiç ses yok (sayfadaki uyarı "⚠ Ses yok"): kart indirmeyi söyler.
+        static func yok(dil: String) -> SesDurumu { SesDurumu(ad: "", kalite: .basit, dil: dil) }
+        var sesYok: Bool { ad.isEmpty }
     }
 
     private let rehber: TelefonSesi.Rehber
@@ -157,6 +161,15 @@ final class SesRehberi: UIViewController {
     }
 
     static func durumMetni(_ durum: SesDurumu) -> (baslik: String, aciklama: String) {
+        if durum.sesYok {
+            let dil = TelefonSesi.dilAdi(durum.dil.isEmpty ? "en" : durum.dil, arayuz: Metin.arayuz)
+            let cihaz = UIDevice.current.userInterfaceIdiom == .pad ? "iPad" : "iPhone"
+            return (Metin.sec(tr: "\(dil) için \(cihaz == "iPad" ? "iPad'inde" : "telefonunda") ses yok",
+                              en: "No \(dil) voice on your \(cihaz)", de: "Keine Stimme für \(dil) auf deinem \(cihaz)"),
+                    Metin.sec(tr: "Aşağıdaki adımlarla bu dilin bir sesini indir; en doğalı Yüksek Kaliteli olanı. İnince burada görürsün.",
+                              en: "Use the steps below to download a voice for this language; Premium ones sound most natural. Then you'll see it here.",
+                              de: "Lade mit den Schritten unten eine Stimme für diese Sprache; Premium klingt am natürlichsten. Dann siehst du sie hier."))
+        }
         if durum.kalite == .basit {
             // Ad ve aksan, sayfadaki rozetle aynı ("Daniel · İngiliz").
             let kim = ([durum.ad] + [TelefonSesi.aksanAdi(durum.dil, arayuz: Metin.arayuz)].compactMap { $0 }).joined(separator: " · ")

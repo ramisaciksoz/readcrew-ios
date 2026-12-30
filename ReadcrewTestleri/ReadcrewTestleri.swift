@@ -707,6 +707,15 @@ final class YerelSesTestleri: XCTestCase {
         XCTAssertEqual(AnaGorunumDenetleyici.sesDurumu(["ad": "Ava", "kalite": "yuksek", "dil": "en-US"]),
                        SesRehberi.SesDurumu(ad: "Ava", kalite: .yuksek, dil: "en-US"))
         XCTAssertNil(AnaGorunumDenetleyici.sesDurumu(nil))
+        // Öneri: ses basitse ya da o dilde hiç ses yoksa (sayfadaki "⚠ Ses yok"); iyi seste ya da dil yokken değil.
+        XCTAssertTrue(AnaGorunumDenetleyici.oneriGerekir(.init(ad: "Daniel", kalite: .basit, dil: "en-GB"), dil: "en-GB"))
+        XCTAssertFalse(AnaGorunumDenetleyici.oneriGerekir(.init(ad: "Ava", kalite: .yuksek, dil: "en-US"), dil: "en-US"))
+        XCTAssertTrue(AnaGorunumDenetleyici.oneriGerekir(nil, dil: "sw-KE"))
+        XCTAssertFalse(AnaGorunumDenetleyici.oneriGerekir(nil, dil: ""))
+        let yok = SesRehberi.SesDurumu.yok(dil: "sw-KE")
+        XCTAssertTrue(yok.sesYok)
+        XCTAssertFalse(SesRehberi.SesDurumu(ad: "Ava", kalite: .yuksek).sesYok)
+        XCTAssertTrue(SesRehberi.durumMetni(yok).baslik.contains(TelefonSesi.dilAdi("sw", arayuz: Metin.arayuz)))
         XCTAssertNil(AnaGorunumDenetleyici.sesDurumu(["ad": "Ava", "kalite": "bilinmez"]))
     }
 
