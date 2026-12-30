@@ -471,28 +471,43 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
 
     // MARK: - Telefonun sesi önerisi
 
-    /// Her dil bu açılışta bir kez önerilir.
+    /// Her dil (bölgesiyle: en-us, en-gb) bu açılışta bir kez önerilir.
     private var onerilenDiller = Set<String>()
 
-    /// Sayfa telefonun sesiyle okutmaya başladı (dil: "en-US" gibi). O dilde iPhone'da kaliteli ses yoksa öneri bandı.
+    /// Sayfa telefonun sesiyle okutmaya başladı (dil: "en-US" gibi). Okuyacak ses basitse öneri bandı. Ses, rozet ve
+    /// okuma gibi YerelSes'in seçimiyle bulunur (o bölgenin sesi; yoksa dilin en kalitelisi): UK aksanıyla basit İngiliz
+    /// sesi okuyorsa, telefonda Amerikan Premium ses olsa da bant çıkar.
     private func konusmaBasladi(_ dil: String) {
         let kok = String(dil.split(separator: "-").first ?? Substring(dil)).lowercased()
         guard !kok.isEmpty, kok.allSatisfy({ $0.isLetter }) else { return }
         TelefonSesi.sonKitapDili = kok
         TelefonSesi.sonOkunanDil = dil
-        guard !onerilenDiller.contains(kok) else { return }
-        onerilenDiller.insert(kok)
-        // Ses listesi arka kuyrukta (ana iş parçacığını bekletebiliyor: YerelSes).
-        YerelSes.sesKuyrugu.async { [weak self] in
-            let iyi = TelefonSesi.kaliteliSesVar(dil: kok)
-            DispatchQueue.main.async {
-                guard let self = self else { return }
-                self.sahip?.denemeModu?.kaydet(olay: "telefonSesi", deger: "\(kok) \(iyi ? "kaliteli" : "basit")")
-                guard !iyi else { return }
+        let anahtar = dil.replacingOccurrences(of: "_", with: "-").lowercased()
+        guard !onerilenDiller.contains(anahtar) else { return }
+        onerilenDiller.insert(anahtar)
+        // Ses listesi arka kuyrukta (ana iş parçacığını bekletebiliyor); sonuç ana iş parçacığında.
+        YerelSes.sesBilgisi(dil: dil) { [weak self] bilgi in
+            guard let self = self else { return }
+            // O dilde hiç ses yoksa da öneri: indirmek gerekir.
+            let iyi = bilgi.map { $0["kalite"] != YerelSes.Kalite.basit.rawValue } ?? false
+            self.sahip?.denemeModu?.kaydet(olay: "telefonSesi", deger: "\(kok) \(iyi ? "kaliteli" : "basit")")
+            guard !iyi else { return }
+            // Sayfa kendi "Basit ses" uyarısını oynatıcının üstünde gösteriyorsa (Ramis'in seçimi, Soru 4 › C;
+            // window.__readcrewSesHapi) kabuğun bandı çıkmaz. Eski sayfada (bayrak yok) bant yine çıkar.
+            self.sayfaUyariyorMu { [weak self] sayfada in
+                guard !sayfada else { return }
                 // Okuma başlasın, oynatıcı yerine otursun; sonra bant (ses bandı çıktıysa öneri çıkmaz).
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.goster(.sesOnerisi) }
             }
         }
+    }
+
+    /// Sayfa "Basit ses" uyarısını kendisi gösteriyor mu (Soru 4 › C)?
+    static let sayfaHapBetigi = "!!window.__readcrewSesHapi"
+
+    private func sayfaUyariyorMu(_ son: @escaping (Bool) -> Void) {
+        guard let web = sahip?.webView, Ayarlar.bizimMi(web.url) else { return son(false) }
+        web.evaluateJavaScript(SesUyarisi.sayfaHapBetigi) { sonuc, _ in son((sonuc as? Bool) == true) }
     }
 
     // MARK: - Bant

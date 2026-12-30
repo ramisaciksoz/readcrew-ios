@@ -337,7 +337,8 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
     /// Ses seçimi. Sayfa bölge verdiyse (en-GB gibi) ve o bölgenin sesi varsa yalnız o bölgenin sesleri arasından seçilir:
     /// aksan korunur (WebKit de lang'ın bölgesine uyar; sayfa en iyi sesi isterse onun bölgesini verir). O bölgenin sesi
     /// yoksa ya da yalnız dil verildiyse ("en") dilin bütün sesleri. Aralarından: kişi Ayarlar'da kaliteli (Gelişmiş ya da
-    /// Premium) bir ses seçtiyse o; yoksa en kalitelisi, eşitse iPhone'un seçili sesi (varsayilan). Şaka sesleri hiç.
+    /// Premium) bir ses seçtiyse o; yoksa en kalitelisi, eşitse dilin olağan bölgesi (en → en-US; Karen gibi en-AU sesi
+    /// alfabede önde diye seçilmesin), sonra iPhone'un seçili sesi (varsayilan). Şaka sesleri hiç.
     static func sec(_ adaylar: [Aday], istenen: String, varsayilan: String?) -> String? {
         let istenenTam = duzgun(istenen), istenenKok = kok(istenen)
         guard !istenenKok.isEmpty else { return nil }
@@ -345,7 +346,9 @@ final class YerelSes: NSObject, WKScriptMessageHandler, AVSpeechSynthesizerDeleg
         let bolgede = dilde.filter { duzgun($0.dil) == istenenTam }
         let uygun = bolgede.isEmpty ? dilde : bolgede
         if let v = varsayilan, let secili = uygun.first(where: { $0.kimlik == v }), secili.kalite >= 2 { return v }
-        func puan(_ a: Aday) -> Int { a.kalite * 10 + (a.kimlik == varsayilan ? 1 : 0) }
+        let olagan = Locale.Language(identifier: istenenKok).maximalIdentifier.split(separator: "-").last
+            .map { "\(istenenKok)-\($0)".lowercased() }
+        func puan(_ a: Aday) -> Int { a.kalite * 10 + (duzgun(a.dil) == olagan ? 2 : 0) + (a.kimlik == varsayilan ? 1 : 0) }
         return uygun.max { puan($0) < puan($1) }?.kimlik
     }
 

@@ -662,6 +662,10 @@ final class YerelSesTestleri: XCTestCase {
         // O bölgenin sesi yoksa dilin en kalitelisi; yalnız dil verildiyse de.
         XCTAssertEqual(YerelSes.sec(ingilizler, istenen: "en-AU", varsayilan: nil), "zoe")
         XCTAssertEqual(YerelSes.sec(ingilizler, istenen: "en", varsayilan: "samantha"), "zoe")
+        // Hepsi basitse ve yalnız dil verildiyse olağan bölge (en → en-US): alfabede önde diye Avustralya sesi değil.
+        let karen = YerelSes.Aday(kimlik: "karen", dil: "en-AU", kalite: 1, ozel: false)
+        XCTAssertEqual(YerelSes.sec([karen, daniel, samantha], istenen: "en", varsayilan: nil), "samantha")
+        XCTAssertEqual(YerelSes.sec([karen, daniel, samantha], istenen: "en-GB", varsayilan: nil), "daniel")
         XCTAssertNil(YerelSes.sec(hepsi, istenen: "de-DE", varsayilan: nil))
         XCTAssertNil(YerelSes.sec([saka], istenen: "en-US", varsayilan: nil))
         XCTAssertNil(YerelSes.sec(hepsi, istenen: "", varsayilan: nil))
