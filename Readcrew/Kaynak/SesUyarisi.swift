@@ -17,7 +17,9 @@ import WebKit
 /// - Yeri (Android'in D'si): oynatıcının tam yerinde; kelime penceresi açıksa onun hemen üstünde; ikisi de yoksa altta.
 ///   "Sesi aç" düğmesi: iOS'ta uygulama sesi kendisi açamaz, düğmenin yerinde sistemin ses çubuğu (MPVolumeView) çıkar.
 final class SesUyarisi: NSObject, WKScriptMessageHandler {
-    enum Bant: Equatable { case bekliyor, uyari, cokKisik }
+    /// sesOnerisi: telefonun sesiyle okuma başladı, o dilde iPhone'da kaliteli ses yok (TelefonSesi): "Ses robot gibi mi?"
+    /// bandı, düğmesi "Nasıl?" (rehberi açar). Ses bandı varken çıkmaz; ses bandı gelirse onun yerini alır.
+    enum Bant: Equatable { case bekliyor, uyari, cokKisik, sesOnerisi }
 
     /// Bandın yeri: oynatici (varsayılan; oynatıcının yerinde, kelime penceresi açıksa onun üstünde, yoksa altta),
     /// ust (durum çubuğunun altı), ustAlti (sitenin üst çubuklarının altı), alt (oynatıcının üstü).
@@ -79,6 +81,16 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
   var yolla = function (h) { try { kanal.postMessage(h); } catch (e) {} };
   var sonCalma = 0;
   var caliyor = function () { var t = Date.now(); if (t - sonCalma < 1500) return; sonCalma = t; yolla('caliyor'); };
+  // Telefonun sesiyle okunan dil (her dil bir kez): kabuk o dilde kaliteli ses yoksa öneri bandını gösterir.
+  var soylenenDiller = {};
+  var konusmaDili = function (u) {
+    var d = '';
+    try { d = String((u && u.lang) || document.documentElement.lang || ''); } catch (e) {}
+    var k = d.split('-')[0].toLowerCase();
+    if (!k || soylenenDiller[k]) return;
+    soylenenDiller[k] = 1;
+    yolla('konusma|' + d);
+  };
   var sesKapali = false, izinli = true, konusmaTutuldu = false;
   var tutulanlar = [], calarlar = [];
   var sozBekleyen = new WeakSet(), bekcili = new WeakSet();
@@ -211,7 +223,7 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
     S.speak = function (u) {
       var s = false;
       try { s = !u || u.volume !== 0; } catch (e) {}
-      if (s) caliyor();
+      if (s) { caliyor(); konusmaDili(u); }
       var sonuc = konus.apply(this, arguments);
       if (s && sesKapali) {
         if (izinli) {
@@ -264,8 +276,14 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
         case .cokKisik:
             return (Metin.sec(tr: "Ses çok kısık", en: "Volume is very low", de: "Sehr leise"),
                     Metin.sec(tr: "Duymak için sesi aç", en: "Turn it up to hear", de: "Stell lauter, um es zu hören"))
+        case .sesOnerisi:
+            return (Metin.sec(tr: "Ses robot gibi mi?", en: "Sounds robotic?", de: "Klingt es roboterhaft?"),
+                    Metin.sec(tr: "iPhone'a doğal bir ses indir", en: "Get a natural voice for your iPhone",
+                              de: "Lade eine natürliche Stimme"))
         }
     }
+
+    static var oneriDugmesi: String { Metin.sec(tr: "Nasıl?", en: "How?", de: "Wie?") }
 
     // MARK: - Sayfadan gelen haberler
 
@@ -273,6 +291,10 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
         let koken = message.frameInfo.securityOrigin
         guard message.frameInfo.isMainFrame, koken.protocol.lowercased() == "https", Ayarlar.bizimAd(koken.host),
               let haber = message.body as? String else { return }
+        if haber.hasPrefix("konusma|") {
+            konusmaBasladi(String(haber.dropFirst("konusma|".count)))
+            return
+        }
         switch haber {
         case "caliyor":
             // Çalma başlıyor: ses oturumu etkin olsun ki düzey haberleri gelsin; sonra o anki durum sayfaya.
@@ -440,9 +462,36 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
         yoklama = nil
     }
 
+    // MARK: - Telefonun sesi önerisi
+
+    /// Her dil bu açılışta bir kez önerilir.
+    private var onerilenDiller = Set<String>()
+
+    /// Sayfa telefonun sesiyle okutmaya başladı (dil: "en-US" gibi). O dilde iPhone'da kaliteli ses yoksa öneri bandı.
+    private func konusmaBasladi(_ dil: String) {
+        let kok = String(dil.split(separator: "-").first ?? Substring(dil)).lowercased()
+        guard !kok.isEmpty, kok.allSatisfy({ $0.isLetter }) else { return }
+        TelefonSesi.sonKitapDili = kok
+        guard !onerilenDiller.contains(kok) else { return }
+        onerilenDiller.insert(kok)
+        let iyi = TelefonSesi.kaliteliSesVar(dil: kok)
+        sahip?.denemeModu?.kaydet(olay: "telefonSesi", deger: "\(kok) \(iyi ? "kaliteli" : "basit")")
+        guard !iyi else { return }
+        // Okuma başlasın, oynatıcı yerine otursun; sonra bant (ses bandı çıktıysa öneri çıkmaz).
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.goster(.sesOnerisi) }
+    }
+
     // MARK: - Bant
 
     private func goster(_ tur: Bant) {
+        if tur == .sesOnerisi, bant != nil || yerlesiyor { return }   // ses bandı varken öneri çıkmaz
+        if tur != .sesOnerisi, bantTuru == .sesOnerisi, let eski = bant {   // ses bandı önerinin yerine (düğmesi başka)
+            bantSayaci?.cancel()
+            bantSayaci = nil
+            eski.removeFromSuperview()
+            bant = nil
+            bantTuru = nil
+        }
         let yazi = SesUyarisi.metin(tur)
         if let deneme = sahip?.denemeModu {
             deneme.kaydet(olay: "sesBandi", deger: "\(tur)")
@@ -479,7 +528,18 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
     private func bandiKur(_ tur: Bant, kok: UIView, sayfaYeri: SayfaYeri?, sonraOlc: Bool = true) {
         let yazi = SesUyarisi.metin(tur)
         let hap = yer == .oynatici && sayfaYeri?.tur == .oynatici
+        let oneri = tur == .sesOnerisi
+        var eylem: (() -> Void)?
+        if oneri {
+            eylem = { [weak self] in
+                self?.gizle()
+                self?.sahip?.telefonSesiRehberi()
+            }
+        }
         let yeni = SesBandi(baslik: yazi.baslik, aciklama: yazi.aciklama, hap: hap,
+                            simge: oneri ? "waveform" : "speaker.slash.fill",
+                            dugmeYazisi: oneri ? SesUyarisi.oneriDugmesi : SesBandi.dugmeYazisi,
+                            dugmeEylemi: eylem,
                             kapat: { [weak self] in self?.gizle() },
                             cubukAcildi: { [weak self] in self?.cubukAcildi() })
         kok.addSubview(yeni)
@@ -575,6 +635,7 @@ final class SesBandi: UIView, UIGestureRecognizerDelegate {
 
     private let kapat: () -> Void
     private let cubukAcildi: () -> Void
+    private let dugmeEylemi: (() -> Void)?
     let hap: Bool  // oynatıcının yerinde (uçları tam yuvarlak, tek satır)
     private let zemin = UIView()
     private let ust = UILabel()
@@ -585,9 +646,14 @@ final class SesBandi: UIView, UIGestureRecognizerDelegate {
     static var denemeCubugu = false  // yalnız deneme kipinde (ekran görüntüsü): sistemin çubuğu yerine sıradan çubuk
     private(set) var cubukAcik = false
 
-    init(baslik: String, aciklama: String, hap: Bool, kapat: @escaping () -> Void, cubukAcildi: @escaping () -> Void) {
+    /// simge, dugmeYazisi, dugmeEylemi: ses öneri bandı için (dalga simgesi, "Nasıl?", rehberi açar); verilmezse ses bandı
+    /// ("Sesi aç": sistemin ses çubuğu).
+    init(baslik: String, aciklama: String, hap: Bool, simge simgeAdi: String = "speaker.slash.fill",
+         dugmeYazisi: String = SesBandi.dugmeYazisi, dugmeEylemi: (() -> Void)? = nil,
+         kapat: @escaping () -> Void, cubukAcildi: @escaping () -> Void) {
         self.kapat = kapat
         self.cubukAcildi = cubukAcildi
+        self.dugmeEylemi = dugmeEylemi
         self.hap = hap
         super.init(frame: .zero)
         accessibilityIdentifier = "sesBandi"
@@ -602,7 +668,7 @@ final class SesBandi: UIView, UIGestureRecognizerDelegate {
         zemin.translatesAutoresizingMaskIntoConstraints = false
         addSubview(zemin)
 
-        let simge = UIImageView(image: UIImage(systemName: "speaker.slash.fill"))
+        let simge = UIImageView(image: UIImage(systemName: simgeAdi))
         simge.tintColor = SesBandi.vurgu
         simge.preferredSymbolConfiguration = UIImage.SymbolConfiguration(pointSize: hap ? 20 : 22, weight: .semibold)
         simge.setContentHuggingPriority(.required, for: .horizontal)
@@ -624,7 +690,7 @@ final class SesBandi: UIView, UIGestureRecognizerDelegate {
 
         var ayar = UIButton.Configuration.filled()
         ayar.cornerStyle = .capsule
-        ayar.title = SesBandi.dugmeYazisi
+        ayar.title = dugmeYazisi
         ayar.baseBackgroundColor = SesBandi.vurgu
         ayar.baseForegroundColor = UIColor { $0.userInterfaceStyle == .dark ? UIColor(red: 0.05, green: 0.08, blue: 0.17, alpha: 1) : .white }
         ayar.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 15, bottom: 8, trailing: 15)
@@ -636,7 +702,7 @@ final class SesBandi: UIView, UIGestureRecognizerDelegate {
         dugme.configuration = ayar
         dugme.setContentHuggingPriority(.required, for: .horizontal)
         dugme.setContentCompressionResistancePriority(.required, for: .horizontal)
-        dugme.addTarget(self, action: #selector(sesAcBasildi), for: .touchUpInside)
+        dugme.addTarget(self, action: #selector(dugmeBasildi), for: .touchUpInside)
         dugme.accessibilityIdentifier = "sesBandiDugmesi"
 
         let yazilar = UIStackView(arrangedSubviews: [ust, alt])
@@ -694,6 +760,10 @@ final class SesBandi: UIView, UIGestureRecognizerDelegate {
 
     /// Denemeler için: bandın iki satırı.
     var metinler: [String] { [ust.text ?? "", alt.text ?? ""] }
+
+    @objc private func dugmeBasildi() {
+        if let eylem = dugmeEylemi { eylem() } else { sesAcBasildi() }
+    }
 
     /// "Sesi aç": uygulama sesi kendisi açamaz; düğmenin yerinde sistemin ses çubuğu açılır (yalnız gerçek cihazda görünür).
     @objc func sesAcBasildi() {

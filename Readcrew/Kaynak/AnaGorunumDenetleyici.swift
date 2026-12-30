@@ -139,8 +139,14 @@ final class AnaGorunumDenetleyici: UIViewController {
         // "<bant>Cubuk": "Sesi aç"a basılmış hâli (ör. bekliyorCubuk).
         let cubuk = ad.hasSuffix("Cubuk")
         let tur = cubuk ? String(ad.dropLast(5)) : ad
+        if tur == "rehber" {                                      // iPhone'un sesi rehberi (ekran görüntüsü için)
+            if TelefonSesi.sonKitapDili == nil { TelefonSesi.sonKitapDili = "en" }
+            telefonSesiRehberi(zorla: true)
+            return
+        }
         let bant: SesUyarisi.Bant
         switch tur {
+        case "oneri", "sesOnerisi": bant = .sesOnerisi
         case "uyari": bant = .uyari
         case "cokKisik", "cokkisik": bant = .cokKisik
         default: bant = .bekliyor
@@ -227,18 +233,21 @@ final class AnaGorunumDenetleyici: UIViewController {
         if !ustteGoster(uyari) { tamam?() }
     }
 
-    /// Sayfanın "Ses ayarlarını aç" düğmesi (köprü sesAyarlari): iPhone'un ses ayarının yolunu söyler (TelefonSesi).
-    func telefonSesiAyarlari() {
-        let m = TelefonSesi.metinler(dil: Locale.preferredLanguages.first ?? "tr",
-                                     anaSurum: ProcessInfo.processInfo.operatingSystemVersion.majorVersion,
-                                     ipad: UIDevice.current.userInterfaceIdiom == .pad)
-        if let deneme = denemeModu {
-            deneme.kaydet(olay: "sesAyarlari", deger: m.baslik + " | " + m.mesaj)
+    /// Sayfanın "Ses ayarlarını aç" düğmesi (köprü sesAyarlari): iPhone'un sesini güzelleştirme rehberi (TelefonSesi).
+    func telefonSesiAyarlari() { telefonSesiRehberi() }
+
+    /// Rehberi açar (öneri bandının "Nasıl?"ı da). Deneme kipinde yalnız kaydeder; zorla: ekran görüntüsü için açar.
+    func telefonSesiRehberi(zorla: Bool = false) {
+        let rehber = TelefonSesi.rehber(dil: Locale.preferredLanguages.first ?? "tr",
+                                        anaSurum: ProcessInfo.processInfo.operatingSystemVersion.majorVersion,
+                                        ipad: UIDevice.current.userInterfaceIdiom == .pad,
+                                        kitapDili: TelefonSesi.sonKitapDili)
+        if let deneme = denemeModu, !zorla {
+            deneme.kaydet(olay: "sesAyarlari", deger: rehber.baslik + " | " + rehber.adimlar.map(\.baslik).joined(separator: " › "))
             return
         }
-        let pencere = UIAlertController(title: m.baslik, message: m.mesaj, preferredStyle: .alert)
-        pencere.addAction(UIAlertAction(title: m.tamam, style: .default))   // (Ayarlar'ın ses sayfası açılamıyor: TelefonSesi)
-        _ = ustteGoster(pencere)
+        guard !(enUstteki() is SesRehberi) else { return }
+        _ = ustteGoster(SesRehberi(rehber: rehber))
     }
 
     func paylas(_ yol: URL, bitti: @escaping (Bool) -> Void) {

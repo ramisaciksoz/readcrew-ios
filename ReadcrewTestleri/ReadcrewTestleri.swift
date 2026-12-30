@@ -548,37 +548,67 @@ final class EdgeSesTestleri: XCTestCase {
 }
 
 final class TelefonSesiTestleri: XCTestCase {
+    /// Yollar Apple'ın kılavuzundan (30 Ara 2026): iOS 26'dan beri Oku ve Seslendir; öncesinde Seslendirilen İçerik.
     func testYollarApplenKilavuzuylaAyni() {
-        XCTAssertTrue(TelefonSesi.metinler(dil: "tr-TR", anaSurum: 26, ipad: false).mesaj
-            .contains("Ayarlar › Erişilebilirlik › Oku ve Seslendir › Sesler"))
-        XCTAssertTrue(TelefonSesi.metinler(dil: "tr", anaSurum: 18, ipad: false).mesaj
-            .contains("Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler"))
-        XCTAssertTrue(TelefonSesi.metinler(dil: "en-US", anaSurum: 27, ipad: false).mesaj
-            .contains("Settings › Accessibility › Read & Speak › Voices"))
-        XCTAssertTrue(TelefonSesi.metinler(dil: "en-GB", anaSurum: 17, ipad: false).mesaj
-            .contains("Settings › Accessibility › Spoken Content › Voices"))
-        XCTAssertTrue(TelefonSesi.metinler(dil: "de-DE", anaSurum: 26, ipad: false).mesaj
-            .contains("Einstellungen › Bedienungshilfen › Lesen & Sprechen › Stimmen"))
-        XCTAssertTrue(TelefonSesi.metinler(dil: "de", anaSurum: 18, ipad: false).mesaj.contains("Gesprochene Inhalte"))
+        XCTAssertEqual(TelefonSesi.yol(dil: "tr-TR", anaSurum: 26), ["Ayarlar", "Erişilebilirlik", "Oku ve Seslendir", "Sesler"])
+        XCTAssertEqual(TelefonSesi.yol(dil: "tr", anaSurum: 18), ["Ayarlar", "Erişilebilirlik", "Seslendirilen İçerik", "Sesler"])
+        XCTAssertEqual(TelefonSesi.yol(dil: "en-US", anaSurum: 27), ["Settings", "Accessibility", "Read & Speak", "Voices"])
+        XCTAssertEqual(TelefonSesi.yol(dil: "en-GB", anaSurum: 17)[2], "Spoken Content")
+        XCTAssertEqual(TelefonSesi.yol(dil: "de-DE", anaSurum: 26), ["Einstellungen", "Bedienungshilfen", "Lesen & Sprechen", "Stimmen"])
+        XCTAssertEqual(TelefonSesi.yol(dil: "de", anaSurum: 18)[2], "Gesprochene Inhalte")
+        XCTAssertEqual(TelefonSesi.yol(dil: "fr-FR", anaSurum: 26)[0], "Settings")
     }
 
-    func testCihazVeDil() {
-        let ipad = TelefonSesi.metinler(dil: "tr", anaSurum: 26, ipad: true)
-        XCTAssertTrue(ipad.mesaj.contains("iPad'in kendi sesiyle"))
-        XCTAssertTrue(ipad.mesaj.contains("(iPad bu sayfayı"))
-        XCTAssertEqual(ipad.tamam, "Tamam")
-        XCTAssertTrue(TelefonSesi.metinler(dil: "fr-FR", anaSurum: 26, ipad: false).mesaj.contains("Read & Speak"))
-        XCTAssertEqual(TelefonSesi.metinler(dil: "de", anaSurum: 26, ipad: false).tamam, "OK")
-        // Ayarlar'ı açan düğme kaldırıldı (yalnız Readcrew'un kendi sayfasını açıyordu): metin de onu anlatmasın.
-        for dil in ["tr", "en", "de"] {
-            let m = TelefonSesi.metinler(dil: dil, anaSurum: 26, ipad: false).mesaj
-            XCTAssertFalse(m.contains("Readcrew'un sayfasında") || m.contains("Readcrew's page") || m.contains("Seite von Readcrew"), dil)
-        }
+    func testRehber() {
+        let r = TelefonSesi.rehber(dil: "tr-TR", anaSurum: 26, ipad: false, kitapDili: "en-US")
+        XCTAssertEqual(r.adimlar.count, 7)
+        XCTAssertEqual(Array(r.adimlar.map(\.baslik).prefix(5)), ["Ayarlar'ı aç", "Erişilebilirlik", "Oku ve Seslendir", "Sesler", "İngilizce"])
+        XCTAssertTrue(r.adimlar[5].aciklama.contains("Premium"))
+        XCTAssertTrue(r.adimlar[5].aciklama.contains("Ava"))
+        XCTAssertTrue(r.baslik.contains("iPhone'un"))
+        XCTAssertTrue(r.not.contains("izin vermiyor"))
+        XCTAssertEqual(r.kapat, "Anladım")
+        XCTAssertEqual(r.adimlar.filter(\.ok).count, 5)
+
+        let ipad = TelefonSesi.rehber(dil: "de", anaSurum: 26, ipad: true, kitapDili: "de")
+        XCTAssertEqual(ipad.adimlar[4].baslik, "Deutsch")
+        XCTAssertFalse(ipad.adimlar[5].aciklama.contains("Ava"))   // örnek sesler yalnız İngilizce için
+        XCTAssertTrue(ipad.baslik.contains("iPad"))
+
+        let bilinmiyor = TelefonSesi.rehber(dil: "en", anaSurum: 18, ipad: false, kitapDili: nil)
+        XCTAssertEqual(bilinmiyor.adimlar[4].baslik, "Your book's language")
+        XCTAssertEqual(bilinmiyor.adimlar[2].baslik, "Spoken Content")
+        for adim in bilinmiyor.adimlar { XCTAssertNotNil(UIImage(systemName: adim.simge), adim.simge) }
+    }
+
+    func testKaliteliSes() {
+        // (dil, kalite: 1 basit, 2 Gelişmiş, 3 Premium)
+        let sesler = [("en-US", 1), ("en-GB", 1), ("de-DE", 3), ("tr-TR", 2)]
+        XCTAssertFalse(TelefonSesi.kaliteliSesVar(dil: "en-US", sesler: sesler))
+        XCTAssertFalse(TelefonSesi.kaliteliSesVar(dil: "en", sesler: sesler))
+        XCTAssertTrue(TelefonSesi.kaliteliSesVar(dil: "de", sesler: sesler))
+        XCTAssertTrue(TelefonSesi.kaliteliSesVar(dil: "tr-TR", sesler: sesler))
+        XCTAssertFalse(TelefonSesi.kaliteliSesVar(dil: "ar", sesler: sesler))
+        XCTAssertFalse(TelefonSesi.kaliteliSesVar(dil: "e", sesler: sesler))   // yalnız dilin tamamı eşleşir
+    }
+
+    func testOneriBandi() {
+        let m = SesUyarisi.metin(.sesOnerisi)
+        XCTAssertFalse(m.baslik.isEmpty)
+        XCTAssertFalse(m.aciklama.isEmpty)
+        XCTAssertFalse(SesUyarisi.oneriDugmesi.isEmpty)
+        XCTAssertTrue(SesUyarisi.betik.contains("konusma|"))
     }
 
     func testBetikteSesAyarlari() {
         let betik = Kopru.betik(simgeler: [:], denemeModu: false, bildirim: false)
         XCTAssertTrue(betik.contains("sesAyarlari: function"))
         XCTAssertTrue(betik.contains("gonder('sesAyarlari')"))
+    }
+
+    func testRehberEkrani() {
+        let ekran = SesRehberi(rehber: TelefonSesi.rehber(dil: "tr", anaSurum: 26, ipad: false, kitapDili: "en"))
+        ekran.loadViewIfNeeded()
+        XCTAssertEqual(ekran.view.accessibilityIdentifier, "sesRehberi")
     }
 }
