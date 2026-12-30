@@ -726,6 +726,19 @@ final class YerelSesTestleri: XCTestCase {
         XCTAssertEqual(SesRehberi.durumMetni(.init(ad: "Samantha", kalite: .basit, dil: "en-US")).aciklama,
                        SesRehberi.durumMetni(.init(ad: "Samantha", kalite: .basit)).aciklama)
         XCTAssertTrue(SesOneriSayfasi.metinler(lehce: lehce).aciklama.contains(lehce))
+        // Aksan adı sayfadaki rozetle aynı: yalnız İngilizcede Amerikan / İngiliz.
+        XCTAssertEqual(TelefonSesi.aksanAdi("en-GB", arayuz: "tr"), "İngiliz")
+        XCTAssertEqual(TelefonSesi.aksanAdi("en_US", arayuz: "tr"), "Amerikan")
+        XCTAssertEqual(TelefonSesi.aksanAdi("en-GB", arayuz: "de"), "Britisch")
+        XCTAssertEqual(TelefonSesi.aksanAdi("en-US", arayuz: "en"), "American")
+        XCTAssertNil(TelefonSesi.aksanAdi("en-AU", arayuz: "tr"))
+        XCTAssertNil(TelefonSesi.aksanAdi("tr-TR", arayuz: "tr"))
+        XCTAssertNil(TelefonSesi.aksanAdi("", arayuz: "tr"))
+        let ingiliz = TelefonSesi.aksanAdi("en-GB", arayuz: Metin.arayuz) ?? "?"
+        XCTAssertEqual(TelefonSesi.rozetYazisi(ad: "Daniel", dil: "en-GB", kalite: .basit),
+                       "Daniel · \(ingiliz) · \(YerelSes.kaliteAdi(.basit))")
+        XCTAssertEqual(TelefonSesi.rozetYazisi(ad: "Yelda", dil: "tr-TR", kalite: .basit), "Yelda · \(YerelSes.kaliteAdi(.basit))")
+        XCTAssertTrue(SesRehberi.durumMetni(.init(ad: "Daniel", kalite: .basit, dil: "en-GB")).baslik.contains("Daniel · \(ingiliz)"))
         XCTAssertFalse(SesOneriSayfasi.metinler().aciklama.contains(lehce))
     }
 

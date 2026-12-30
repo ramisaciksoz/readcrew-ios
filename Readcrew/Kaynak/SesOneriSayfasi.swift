@@ -122,7 +122,8 @@ final class SesOneriSayfasi: UIViewController {
         let ucgen = UIImageView(image: UIImage(systemName: "exclamationmark.triangle.fill"))
         ucgen.tintColor = .systemOrange
         ucgen.preferredSymbolConfiguration = UIImage.SymbolConfiguration(textStyle: .subheadline)
-        let rozetYazi = SesOneriSayfasi.etiket("\(ad) · \(YerelSes.kaliteAdi(.basit))", SesOneriSayfasi.yazi(.subheadline, kalin: true),
+        let rozetYazi = SesOneriSayfasi.etiket(TelefonSesi.rozetYazisi(ad: ad, dil: dil, kalite: .basit),
+                                               SesOneriSayfasi.yazi(.subheadline, kalin: true),
                                                renk: .systemOrange)
         rozetYazi.numberOfLines = 1
         rozet.addArrangedSubview(ucgen)

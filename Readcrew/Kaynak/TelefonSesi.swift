@@ -77,6 +77,22 @@ enum TelefonSesi {
         return ad.prefix(1).uppercased(with: yerel) + ad.dropFirst()
     }
 
+    /// Sayfadaki "Okuyan ses" rozetiyle aynı aksan adı (sayfanın Aa'daki okunuş aksanları): yalnız İngilizcede,
+    /// en-US → Amerikan, en-GB → İngiliz. Başka dil ya da bölgede nil (rozet de aksan yazmaz).
+    static func aksanAdi(_ kod: String, arayuz: String) -> String? {
+        let tr = arayuz.lowercased().hasPrefix("tr"), de = arayuz.lowercased().hasPrefix("de")
+        switch kod.replacingOccurrences(of: "_", with: "-").lowercased() {
+        case "en-us": return tr ? "Amerikan" : (de ? "Amerikanisch" : "American")
+        case "en-gb": return tr ? "İngiliz" : (de ? "Britisch" : "British")
+        default: return nil
+        }
+    }
+
+    /// Rozet yazısı, sayfadakiyle aynı: "Daniel · İngiliz · Basit" (aksan yalnız İngilizcede).
+    static func rozetYazisi(ad: String, dil: String, kalite: YerelSes.Kalite) -> String {
+        ([ad] + [aksanAdi(dil, arayuz: Metin.arayuz)].compactMap { $0 } + [YerelSes.kaliteAdi(kalite)]).joined(separator: " · ")
+    }
+
     /// okunanDil: Telefon'un son okuduğu lang (en-GB gibi); lehçesi olağan değilse 6. adım o lehçenin seslerini söyler.
     static func rehber(dil kod: String, anaSurum: Int, ipad: Bool, kitapDili: String?, okunanDil: String? = nil) -> Rehber {
         let y = yol(dil: kod, anaSurum: anaSurum)

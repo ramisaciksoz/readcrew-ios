@@ -158,8 +158,10 @@ final class SesRehberi: UIViewController {
 
     static func durumMetni(_ durum: SesDurumu) -> (baslik: String, aciklama: String) {
         if durum.kalite == .basit {
-            let baslik = Metin.sec(tr: "Şu an okuyan ses basit: \(durum.ad)", en: "The reading voice is basic: \(durum.ad)",
-                                   de: "Die Vorlesestimme ist einfach: \(durum.ad)")
+            // Ad ve aksan, sayfadaki rozetle aynı ("Daniel · İngiliz").
+            let kim = ([durum.ad] + [TelefonSesi.aksanAdi(durum.dil, arayuz: Metin.arayuz)].compactMap { $0 }).joined(separator: " · ")
+            let baslik = Metin.sec(tr: "Şu an okuyan ses basit: \(kim)", en: "The reading voice is basic: \(kim)",
+                                   de: "Die Vorlesestimme ist einfach: \(kim)")
             if let lehce = TelefonSesi.lehceAdi(durum.dil, arayuz: Metin.arayuz) {
                 return (baslik, Metin.sec(
                     tr: "Aşağıdaki adımlarla \(lehce) sesleri arasından Yüksek Kaliteli bir ses seç; yoksa Geliştirilmiş olanı. Seçince burada yeşil ✓ görürsün.",
@@ -171,7 +173,7 @@ final class SesRehberi: UIViewController {
                               en: "Use the steps below to pick this language's Premium voice, or else an Enhanced one. Then you'll see a green ✓ here.",
                               de: "Wähle mit den Schritten unten die Premium-Stimme dieser Sprache, sonst eine erweiterte. Dann siehst du hier ein grünes ✓."))
         }
-        let ad = "\(durum.ad) · \(YerelSes.kaliteAdi(durum.kalite))"
+        let ad = TelefonSesi.rozetYazisi(ad: durum.ad, dil: durum.dil, kalite: durum.kalite)
         return (Metin.sec(tr: "Okuyan ses: \(ad)", en: "Reading voice: \(ad)", de: "Vorlesestimme: \(ad)"),
                 Metin.sec(tr: "Güzel, bu dilde iyi bir ses okuyor.", en: "Nice, a good voice reads this language.",
                           de: "Gut, eine gute Stimme liest diese Sprache."))
