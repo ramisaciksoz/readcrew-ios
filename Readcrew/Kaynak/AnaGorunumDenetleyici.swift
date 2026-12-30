@@ -237,10 +237,7 @@ final class AnaGorunumDenetleyici: UIViewController {
             return
         }
         let pencere = UIAlertController(title: m.baslik, message: m.mesaj, preferredStyle: .alert)
-        pencere.addAction(UIAlertAction(title: m.tamam, style: .cancel))
-        pencere.addAction(UIAlertAction(title: m.ac, style: .default) { _ in
-            if let adres = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(adres) }
-        })
+        pencere.addAction(UIAlertAction(title: m.tamam, style: .default))   // (Ayarlar'ın ses sayfası açılamıyor: TelefonSesi)
         _ = ustteGoster(pencere)
     }
 

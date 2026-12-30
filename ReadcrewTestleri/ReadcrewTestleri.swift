@@ -565,9 +565,15 @@ final class TelefonSesiTestleri: XCTestCase {
     func testCihazVeDil() {
         let ipad = TelefonSesi.metinler(dil: "tr", anaSurum: 26, ipad: true)
         XCTAssertTrue(ipad.mesaj.contains("iPad'in kendi sesiyle"))
-        XCTAssertEqual(ipad.ac, "Ayarlar'ı aç")
-        XCTAssertEqual(TelefonSesi.metinler(dil: "fr-FR", anaSurum: 26, ipad: false).ac, "Open Settings")
+        XCTAssertTrue(ipad.mesaj.contains("(iPad bu sayfayı"))
+        XCTAssertEqual(ipad.tamam, "Tamam")
+        XCTAssertTrue(TelefonSesi.metinler(dil: "fr-FR", anaSurum: 26, ipad: false).mesaj.contains("Read & Speak"))
         XCTAssertEqual(TelefonSesi.metinler(dil: "de", anaSurum: 26, ipad: false).tamam, "OK")
+        // Ayarlar'ı açan düğme kaldırıldı (yalnız Readcrew'un kendi sayfasını açıyordu): metin de onu anlatmasın.
+        for dil in ["tr", "en", "de"] {
+            let m = TelefonSesi.metinler(dil: dil, anaSurum: 26, ipad: false).mesaj
+            XCTAssertFalse(m.contains("Readcrew'un sayfasında") || m.contains("Readcrew's page") || m.contains("Seite von Readcrew"), dil)
+        }
     }
 
     func testBetikteSesAyarlari() {
