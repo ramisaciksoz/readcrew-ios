@@ -301,6 +301,7 @@ final class AnaGorunumDenetleyici: UIViewController {
             guard !(ust is SesOneriSayfasi), !(ust is SesRehberi) else { return bitti(false) }
             _ = self.ustteGoster(SesOneriSayfasi(ad: durum.ad, nasil: { [weak self] in self?.telefonSesiRehberi() }))
             bitti(true)
+        }
     }
 
     func paylas(_ yol: URL, bitti: @escaping (Bool) -> Void) {
