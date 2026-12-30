@@ -277,8 +277,10 @@ final class SesUyarisi: NSObject, WKScriptMessageHandler {
             return (Metin.sec(tr: "Ses çok kısık", en: "Volume is very low", de: "Sehr leise"),
                     Metin.sec(tr: "Duymak için sesi aç", en: "Turn it up to hear", de: "Stell lauter, um es zu hören"))
         case .sesOnerisi:
+            let ipad = UIDevice.current.userInterfaceIdiom == .pad
             return (Metin.sec(tr: "Ses robot gibi mi?", en: "Sounds robotic?", de: "Klingt es roboterhaft?"),
-                    Metin.sec(tr: "iPhone'a doğal bir ses indir", en: "Get a natural voice for your iPhone",
+                    Metin.sec(tr: ipad ? "iPad'e doğal bir ses indir" : "iPhone'a doğal bir ses indir",
+                              en: ipad ? "Get a natural voice for your iPad" : "Get a natural voice for your iPhone",
                               de: "Lade eine natürliche Stimme"))
         }
     }
