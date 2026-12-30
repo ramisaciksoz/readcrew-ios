@@ -1,0 +1,12 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-30 16:59:14.774 I  Readcrew[59084:27cce] [app.readcrew.ios:deneme] bildirimAyarlari: acildi
+2026-12-30 16:59:14.800 I  Readcrew[59084:27cce] [app.readcrew.ios:deneme] medya: caliyor Walden / Economy kapak=yok
+2026-12-30 16:59:22.468 I  Readcrew[59084:27cce] [app.readcrew.ios:deneme] medyaKarti: Walden / Economy hiz=1.0 resim=var
+2026-12-30 16:59:22.474 I  Readcrew[59084:27cce] [app.readcrew.ios:deneme] medya: kapandi  /  kapak=yok
+2026-12-30 16:59:22.476 I  Readcrew[59084:27cce] [app.readcrew.ios:deneme] medyaKarti: kalkti
+2026-12-30 16:59:22.480 I  Readcrew[59084:27cce] [app.readcrew.ios:gorunum] dışarıda açılıyor: https://example.com/kopru
+2026-12-30 16:59:22.480 I  Readcrew[59084:27cce] [app.readcrew.ios:deneme] disarida: https://example.com/kopru
+2026-12-30 16:59:22.495 I  Readcrew[59084:27cce] [app.readcrew.ios:deneme] sesAyarlari: iPad'in sesini güzelleştir | Ayarlar'ı aç › Erişilebilirlik › Oku ve Seslendir › Sesler › Kitabın dili › Doğal bir ses indir › Readcrew'a dön
+2026-12-30 16:59:22.658 I  Readcrew[59084:27cce] [app.readcrew.ios:deneme] sesOner: en-US Samantha
+2026-12-30 16:59:22.676 I  Readcrew[59084:27cce] [app.readcrew.ios:deneme] deneme sonucu yazıldı: /Users/runner/Library/Developer/CoreSimulator/Devices/AE3AA8C5-DCCD-450D-B397-40E4530A8CE0/data/Containers/Data/Application/66DD0690-1C84-476D-B70D-A3C9324CF42C/Documents/deneme-canli.json

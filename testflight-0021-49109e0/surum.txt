@@ -1,0 +1,7 @@
+app.readcrew.ios
+1.1
+21.1
+989602221721-73qdq3hrcf312tva7jivtc4t36jg4poc.apps.googleusercontent.com
+true
+false
+Firebase ayar dosyası: var

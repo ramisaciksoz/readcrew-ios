@@ -1,0 +1,213 @@
+{
+  "uygulama": {
+    "id": "6852259565",
+    "accessibilityUrl": null,
+    "name": "Readcrew",
+    "bundleId": "app.readcrew.ios",
+    "sku": "readcrew-ios",
+    "primaryLocale": "tr",
+    "isOrEverWasMadeForKids": false,
+    "subscriptionStatusUrl": null,
+    "subscriptionStatusUrlVersion": null,
+    "subscriptionStatusUrlForSandbox": null,
+    "subscriptionStatusUrlVersionForSandbox": null,
+    "contentRightsDeclaration": "USES_THIRD_PARTY_CONTENT",
+    "streamlinedPurchasingEnabled": true,
+    "groupPurchaseInvitationMode": "APPLE_HOSTED"
+  },
+  "uygulamaBilgisi": {
+    "id": "8404c3ad-d7a6-442e-80c5-9f70715669c4",
+    "appStoreState": "READY_FOR_SALE",
+    "state": "READY_FOR_DISTRIBUTION",
+    "appStoreAgeRating": "FOUR_PLUS",
+    "australiaAgeRating": null,
+    "brazilAgeRating": "L",
+    "brazilAgeRatingV2": "SELF_RATED_L",
+    "franceAgeRating": null,
+    "koreaAgeRating": null
+  },
+  "uygulamaBilgisiDilleri": [
+    {
+      "id": "614fd989-921c-4c2b-9cd2-1255bb9711af",
+      "locale": "en-US",
+      "name": "Readcrew",
+      "subtitle": "Read and understand, together",
+      "privacyPolicyUrl": "https://readcrew.app/privacy",
+      "privacyChoicesUrl": null,
+      "privacyPolicyText": null
+    },
+    {
+      "id": "1714ecf6-d01e-4b0b-b3ea-5ad9c697c794",
+      "locale": "tr",
+      "name": "Readcrew",
+      "subtitle": "Oku, anla, dinle; birlikte oku",
+      "privacyPolicyUrl": "https://readcrew.app/gizlilik",
+      "privacyChoicesUrl": null,
+      "privacyPolicyText": null
+    }
+  ],
+  "yasDerecesi": {
+    "advertising": false,
+    "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+    "contests": "NONE",
+    "datingAndRelationships": false,
+    "gambling": false,
+    "gamblingSimulated": "NONE",
+    "gunsOrOtherWeapons": "NONE",
+    "healthOrWellnessTopics": false,
+    "kidsAgeBand": null,
+    "lootBox": false,
+    "medicalOrTreatmentInformation": "NONE",
+    "messagingAndChat": true,
+    "parentalControls": false,
+    "profanityOrCrudeHumor": "NONE",
+    "ageAssurance": false,
+    "sexualContentGraphicAndNudity": "NONE",
+    "sexualContentOrNudity": "NONE",
+    "sharedLocation": false,
+    "socialMedia": false,
+    "socialMediaAgeRestricted": null,
+    "horrorOrFearThemes": "NONE",
+    "matureOrSuggestiveThemes": "NONE",
+    "unrestrictedWebAccess": false,
+    "userGeneratedContent": true,
+    "violenceCartoonOrFantasy": "NONE",
+    "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+    "violenceRealistic": "NONE",
+    "ageRatingOverride": "NONE",
+    "ageRatingOverrideV2": "NONE",
+    "koreaAgeRatingOverride": "NONE",
+    "gracRatingClassificationNumber": null,
+    "developerAgeRatingInfoUrl": null
+  },
+  "yasDerecesiId": "8404c3ad-d7a6-442e-80c5-9f70715669c4",
+  "primaryCategory": "BOOKS",
+  "secondaryCategory": "EDUCATION",
+  "surum": {
+    "id": "86f4117f-df68-4195-a6c4-cea8dc8f9d1f",
+    "platform": "IOS",
+    "versionString": "1.0",
+    "appStoreState": "READY_FOR_SALE",
+    "appVersionState": "READY_FOR_DISTRIBUTION",
+    "copyright": "2026 Ramis Açıksöz",
+    "reviewType": "APP_STORE",
+    "releaseType": "AFTER_APPROVAL",
+    "earliestReleaseDate": null,
+    "usesIdfa": null,
+    "downloadable": true,
+    "createdDate": "2026-12-25T15:41:31-08:00"
+  },
+  "surumDilleri": [
+    {
+      "id": "9a6017e5-e61b-40e1-af14-41a2130e5895",
+      "description": "Readcrew, yabancı dilde kitap okumayı kolaylaştırır ve okumayı arkadaşlarınla paylaşmanı sağlar.\n\nKitabını getir\n• EPUB ve PDF yükle; taranmış PDF'leri ve sayfa fotoğraflarını da kitaba çevirir.\n• Türkçe, İngilizce, Almanca ve Arapça kitaplar.\n\nOkurken anla\n• Bir kelimeye dokun: anlamı ve çevirisi gelir.\n• Bir cümleye dokun: çevirisi; istersen açıklaması ya da sadeleştirilmiş hâli.\n• Okuduğun yer hakkında soru sor.\n\nDinle\n• Kitabını sesli dinle; okunan cümle ekranda izlenir.\n• Ekran kilitliyken de dinlemeye devam et.\n\nÖğrendiğini tut\n• Notlar, altı çizili yerler ve kelime listeleri.\n• Pratik: okuduğun kitaptan alıştırmalar; yanlışların takip edilir.\n\nBirlikte oku\n• Arkadaş ekle, sohbet et, aynı kitabı birlikte oku.\n• Okuma serini arkadaşlarınla sürdür.\n\nHer cihazda aynı\n• Kitapların, okuduğun yer ve notların telefonda, tablette ve bilgisayarda aynı.\n\nReadcrew'da reklam yok. Gizlilik politikası: readcrew.app/gizlilik",
+      "locale": "tr",
+      "keywords": "kitap,okuma,ingilizce,çeviri,sözlük,epub,pdf,dil,kelime,sesli kitap,almanca",
+      "marketingUrl": "https://readcrew.app",
+      "promotionalText": "Kitabını yükle, dokunduğun kelimenin anlamını gör, cümleyi dinle. Arkadaşlarınla aynı kitabı oku, seriyi birlikte sürdür.",
+      "supportUrl": "https://readcrew.app/gizlilik",
+      "whatsNew": null,
+      "ekranlar": {
+        "APP_IPAD_PRO_3GEN_129": 7,
+        "APP_IPHONE_61": 7
+      }
+    },
+    {
+      "id": "b2efcbd3-6e52-4461-9da7-47c725dba630",
+      "description": "Readcrew makes reading books in another language easier and lets you share your reading with friends.\n\nBring your book\n• Upload EPUB and PDF; scanned PDFs and photos of pages become books too.\n• Books in Turkish, English, German and Arabic.\n\nUnderstand as you read\n• Tap a word: its meaning and translation appear.\n• Tap a sentence: its translation, and if you like an explanation or a simpler version.\n• Ask questions about the passage you are reading.\n\nListen\n• Listen to your book read aloud; the sentence being read is followed on screen.\n• Keep listening with the screen locked.\n\nKeep what you learn\n• Notes, highlights and word lists.\n• Practice: exercises from the book you are reading; your mistakes are tracked.\n\nRead together\n• Add friends, chat and read the same book together.\n• Keep your reading streak going with friends.\n\nThe same on every device\n• Your books, your place and your notes are the same on phone, tablet and computer.\n\nReadcrew has no ads. Privacy policy: readcrew.app/privacy",
+      "locale": "en-US",
+      "keywords": "reading,ebook,epub,pdf,translate,dictionary,language,vocabulary,audiobook,english,german",
+      "marketingUrl": "https://readcrew.app",
+      "promotionalText": "Upload your book, tap a word to see its meaning, listen to a sentence. Read the same book with friends and keep your streak together.",
+      "supportUrl": "https://readcrew.app/privacy",
+      "whatsNew": null,
+      "ekranlar": {
+        "APP_IPAD_PRO_3GEN_129": 7,
+        "APP_IPHONE_61": 7
+      }
+    }
+  ],
+  "inceleme": {
+    "contactFirstName": "<dolu>",
+    "contactLastName": "<dolu>",
+    "contactPhone": "<dolu>",
+    "contactEmail": "<dolu>",
+    "demoAccountName": "<dolu>",
+    "demoAccountPassword": "<dolu>",
+    "demoAccountRequired": true,
+    "notes": "Readcrew is a reading app for books in another language, with friends and chat. The iOS app shows our web service (readcrew.app) in a full-screen WKWebView and adds native features: Sign in with Apple and Google Sign-In with the native sheets, background audio for listening (reading aloud continues with the screen locked), the iOS share sheet for downloaded books (EPUB) and chat photos, Universal Links for invite links, and offline reading of books saved on the device. The interface follows the device language (English or Turkish).\n\nHow to review:\n1. Sign in with the demo account (Sign-In Information): \"Sign in\" on the first screen, email and password. Sign in with Apple also works.\n2. Library: open the sample book \"Die Verwandlung (Franz Kafka)\" (German; meanings and translations appear in English).\n3. Tap any word for its meanings; tap \"Sentence\" in the panel for the sentence translation; \"Listen\" reads aloud. Lock the screen: listening continues.\n4. Chat: the demo account has a friend (\"İnspect ios\") and a few messages. In the chat, the ⋮ menu has Report and Block (also on the user's profile).\n5. Account deletion: Account tab > Delete my account (type DELETE to confirm). Accounts created with Sign in with Apple also have their Apple authorization revoked.\n\nThe AI reading help (word meanings, translations, explanations) is enabled on the demo account. New accounts created in the iOS app can use it free during a trial period (currently 16 days).\n\nThe iOS app sells nothing: no in-app purchases, no subscriptions or prices, no links to buy elsewhere. There are no ads and no tracking."
+  },
+  "surumDerlemesi": "6.1",
+  "derlemeler": [
+    {
+      "id": "372abfdf-5faf-47a6-8b75-0967f2f41d46",
+      "version": "22.1",
+      "uploadedDate": "2026-12-30T03:38:05-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    },
+    {
+      "id": "fb61d40a-7c96-4aac-8639-13c8e072415a",
+      "version": "21.1",
+      "uploadedDate": "2026-12-30T01:06:45-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    },
+    {
+      "id": "00f96b07-915d-4e56-88df-8ecb5d7df580",
+      "version": "19.1",
+      "uploadedDate": "2026-12-29T23:12:51-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    },
+    {
+      "id": "11047f09-69d6-4d4e-be2f-a91ae3ce8afb",
+      "version": "18.1",
+      "uploadedDate": "2026-12-29T22:30:13-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    },
+    {
+      "id": "ca7e3377-499b-4896-ac95-1139c425f9e0",
+      "version": "16.1",
+      "uploadedDate": "2026-12-29T21:48:58-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    },
+    {
+      "id": "88ddef30-cb87-4fbf-a31b-4dafba3483c2",
+      "version": "15.1",
+      "uploadedDate": "2026-12-29T21:14:06-08:00",
+      "processingState": "VALID",
+      "expired": false,
+      "usesNonExemptEncryption": false,
+      "minOsVersion": "16.4"
+    }
+  ],
+  "fiyat": {
+    "takvim": true,
+    "elleFiyat": 1
+  },
+  "ulkeler": {
+    "yeniUlkeler": true,
+    "sayi": 175
+  },
+  "incelemeGonderimleri": [
+    {
+      "id": "833509f2-93f5-4a2e-9f9b-b4a08690f7cb",
+      "platform": "IOS",
+      "submittedDate": "2026-12-27T02:35:17.064Z",
+      "state": "COMPLETE"
+    }
+  ]
+}

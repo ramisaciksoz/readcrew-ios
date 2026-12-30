@@ -1,0 +1,28 @@
+2026-12-30 08:54:56 +0000  PublicAppsService: will send request: Apps.apps-get_collection: GET /v1/apps?sort=name&fields[apps]=name,bundleId,appStoreVersions&include=appStoreVersions&fields[appStoreVersions]=platform,versionString&limit=100&limit[appStoreVersions]=10&filter[bundleId]=app.readcrew.ios
+2026-12-30 08:54:58 +0000  APIClient (name: API Key <identifier: 3PPZUPZCW7; issuer: 75e055ef-4848-46c3-967c-7b10b8070405>) got status code 200 to a GET request to URL: https://api.appstoreconnect.apple.com/v1/apps?fields%5BappStoreVersions%5D=platform,versionString&fields%5Bapps%5D=name,bundleId,appStoreVersions&filter%5BbundleId%5D=app.readcrew.ios&include=appStoreVersions&limit=100&limit%5BappStoreVersions%5D=10&sort=name
+2026-12-30 08:54:58 +0000  PublicAppsService: received response: 200 success
+---
+Headers:
+'x-apple-jingle-correlation-key': 'JLFHZ4ZSB27LKILGYT6RXETAAM'
+'x-request-id': 'JLFHZ4ZSB27LKILGYT6RXETAAM'
+'b3': '4aca7cf3320ebeb52166c4fd1b926003-6bb6570203120664'
+'x-b3-parentspanid': 'd10670d91866838a'
+'x-daiquiri-instance': 'daiquiri:38493001:pv50p00it-hyhk12043901:7987:26HOTFIX54:daiquiri-amp-all-shared-ext-001-pv'
+'Date': 'Wed, 30 Dec 2026 08:54:58 GMT'
+'x-unicorn-originated': 'true'
+'Content-Type': 'application/json'
+'x-rate-limit': 'user-hour-lim:3600;user-hour-rem:3599;'
+'x-responding-instance': 'ac-gateway-api:ac-gateway-api-main-6f488546ff-wv6db:ac-gateway-api-main-6f488546ff-wv6db:-1::::prod'
+'x-b3-traceid': '2cfb1920a15c2ef9'
+'Server': 'daiquiri/5'
+'x-daiquiri-debug-worker-pid': '64699, 59136'
+'Strict-Transport-Security': 'max-age=31536000; includeSubDomains'
+'apple-timing-app': '58 ms'
+'x-b3-spanid': '6bb6570203120664'
+'Content-Encoding': 'gzip'
+'Vary': 'accept-encoding'
+---
+Data:
+AppStoreConnectPublicAppsResponse(data: [XCServices.AppStoreConnectPublicApp(id: "6852259565", type: XCServices.AppStoreConnectPublicApp.AppStoreConnectPublicType.apps, attributes: Optional(XCServices.AppStoreConnectPublicApp.Attributes(bundleId: Optional("app.readcrew.ios"), contentRightsDeclaration: nil, isOrEverWasMadeForKids: nil, name: Optional("Readcrew"), primaryLocale: nil, sku: nil, subscriptionStatusUrl: nil, subscriptionStatusUrlForSandbox: nil, subscriptionStatusUrlVersion: nil, subscriptionStatusUrlVersionForSandbox: nil)), links: Optional(XCServices.AppStoreConnectPublicResourceLinks(_self: Optional("https://api.appstoreconnect.apple.com/v1/apps/6852259565"))), relationships: Optional(XCServices.AppStoreConnectPublicApp.Relationships(appClips: nil, appCustomProductPages: nil, appEncryptionDeclarations: nil, appEvents: nil, appInfos: nil, appStoreVersionExperimentsV2: nil, appStoreVersions: Optional(XCServices.AppStoreConnectPublicApp.Relationships.AppStoreVersions(data: Optional([XCServices.AppStoreConnectPublicApp.Relationships.AppStoreVersions.DataType(id: "86f4117f-df68-4195-a6c4-cea8dc8f9d1f", type: XCServices.AppStoreConnectPublicApp.Relationships.AppStoreVersions.DataType.AppStoreConnectPublicType.appStoreVersions)]), links: Optional(XCServices.AppStoreConnectPublicApp.Relationships.AppStoreVersions.Links(related: Optional("https://api.appstoreconnect.apple.com/v1/apps/6852259565/appStoreVersions"), _self: Optional("https://api.appstoreconnect.apple.com/v1/apps/6852259565/relationships/appStoreVersions"))), meta: Optional(XCServices.AppStoreConnectPublicPagingInformation(paging: XCServices.AppStoreConnectPublicPagingInformation.Paging(limit: 10, total: Optional(1)))))), betaAppLocalizations: nil, betaAppReviewDetail: nil, betaGroups: nil, betaLicenseAgreement: nil, builds: nil, ciProduct: nil, endUserLicenseAgreement: nil, gameCenterDetail: nil, gameCenterEnabledVersions: nil, inAppPurchases: nil, inAppPurchasesV2: nil, preOrder: nil, preReleaseVersions: nil, promotedPurchases: nil, reviewSubmissions: nil, subscriptionGracePeriod: nil, subscriptionGroups: nil)))], links: XCServices.AppStoreConnectPublicPagedDocumentLinks(_self: "https://api.appstoreconnect.apple.com/v1/apps?fields%5BappStoreVersions%5D=versionString%2Cplatform&fields%5Bapps%5D=appStoreVersions%2Cname%2CbundleId&filter%5BbundleId%5D=app.readcrew.ios&include=appStoreVersions&limit%5BappStoreVersions%5D=10&sort=name&limit=100", first: nil, next: nil), included: Optional([XCServices.AppStoreConnectPublicAppsResponse.Included.appStoreVersion(XCServices.AppStoreConnectPublicAppStoreVersion(id: "86f4117f-df68-4195-a6c4-cea8dc8f9d1f", type: XCServices.AppStoreConnectPublicAppStoreVersion.AppStoreConnectPublicType.appStoreVersions, attributes: Optional(XCServices.AppStoreConnectPublicAppStoreVersion.Attributes(appStoreState: nil, appVersionState: nil, copyright: nil, createdDate: nil, downloadable: nil, earliestReleaseDate: nil, platform: Optional(XCServices.AppStoreConnectPublicPlatform.ios), releaseType: nil, reviewType: nil, versionString: Optional("1.0"))), links: Optional(XCServices.AppStoreConnectPublicResourceLinks(_self: Optional("https://api.appstoreconnect.apple.com/v1/appStoreVersions/86f4117f-df68-4195-a6c4-cea8dc8f9d1f"))), relationships: nil))]), meta: Optional(XCServices.AppStoreConnectPublicPagingInformation(paging: XCServices.AppStoreConnectPublicPagingInformation.Paging(limit: 100, total: Optional(1)))))
+---
+2026-12-30 08:54:58 +0000  PublicAppsService: fetched 1 items, total 1 items, has next page URL: false

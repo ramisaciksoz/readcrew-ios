@@ -1,0 +1,22 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-30 16:48:47.109 I  Readcrew[46546:1f368] [app.readcrew.ios:deneme] bildirimAyarlari: acildi
+2026-12-30 16:48:47.111 I  Readcrew[46546:1f368] [app.readcrew.ios:gorunum] dışarıda açılıyor: https://example.com/kopru
+2026-12-30 16:48:47.111 I  Readcrew[46546:1f368] [app.readcrew.ios:deneme] disarida: https://example.com/kopru
+2026-12-30 16:48:47.177 I  Readcrew[46546:1f368] [app.readcrew.ios:gorunum] dışarıda açılıyor: https://example.com/yeni-pencere
+2026-12-30 16:48:47.177 I  Readcrew[46546:1f368] [app.readcrew.ios:deneme] disarida: https://example.com/yeni-pencere
+2026-12-30 16:48:47.989 I  Readcrew[46546:1f368] [app.readcrew.ios:gorunum] dışarıda açılıyor: https://example.com/ayni-pencere
+2026-12-30 16:48:47.990 I  Readcrew[46546:1f368] [app.readcrew.ios:deneme] disarida: https://example.com/ayni-pencere
+2026-12-30 16:48:48.793 I  Readcrew[46546:1f368] [app.readcrew.ios:deneme] deneme sonucu yazıldı: /Users/runner/Library/Developer/CoreSimulator/Devices/4F60AE27-106E-4044-91EA-CF82B8ACCBAB/data/Containers/Data/Application/5F384E30-54EA-4F2A-BE05-BB51FFDE5CDF/Documents/deneme-dis.json
+2026-12-30 16:49:24.262 I  Readcrew[47841:20160] [app.readcrew.ios:deneme] bildirimAyarlari: acildi
+2026-12-30 16:49:24.264 I  Readcrew[47841:20160] [app.readcrew.ios:gorunum] dışarıda açılıyor: https://example.com/kopru
+2026-12-30 16:49:24.264 I  Readcrew[47841:20160] [app.readcrew.ios:deneme] disarida: https://example.com/kopru
+2026-12-30 16:49:24.882 I  Readcrew[47841:20160] [app.readcrew.ios:deneme] deneme sonucu yazıldı: /Users/runner/Library/Developer/CoreSimulator/Devices/4F60AE27-106E-4044-91EA-CF82B8ACCBAB/data/Containers/Data/Application/5F384E30-54EA-4F2A-BE05-BB51FFDE5CDF/Documents/deneme-gizlilik.json
+2026-12-30 16:49:52.086 I  Readcrew[48741:20938] [app.readcrew.ios:deneme] bildirimAyarlari: acildi
+2026-12-30 16:49:52.088 I  Readcrew[48741:20938] [app.readcrew.ios:gorunum] dışarıda açılıyor: https://example.com/kopru
+2026-12-30 16:49:52.088 I  Readcrew[48741:20938] [app.readcrew.ios:deneme] disarida: https://example.com/kopru
+2026-12-30 16:49:52.112 I  Readcrew[48741:20938] [app.readcrew.ios:deneme] deneme sonucu yazıldı: /Users/runner/Library/Developer/CoreSimulator/Devices/4F60AE27-106E-4044-91EA-CF82B8ACCBAB/data/Containers/Data/Application/5F384E30-54EA-4F2A-BE05-BB51FFDE5CDF/Documents/deneme-davet.json
+2026-12-30 16:50:19.503 I  Readcrew[49773:21476] [app.readcrew.ios:deneme] bildirimAyarlari: acildi
+2026-12-30 16:50:19.505 I  Readcrew[49773:21476] [app.readcrew.ios:gorunum] dışarıda açılıyor: https://example.com/kopru
+2026-12-30 16:50:19.505 I  Readcrew[49773:21476] [app.readcrew.ios:deneme] disarida: https://example.com/kopru
+2026-12-30 16:50:19.551 I  Readcrew[49773:21476] [app.readcrew.ios:deneme] deneme sonucu yazıldı: /Users/runner/Library/Developer/CoreSimulator/Devices/4F60AE27-106E-4044-91EA-CF82B8ACCBAB/data/Containers/Data/Application/5F384E30-54EA-4F2A-BE05-BB51FFDE5CDF/Documents/deneme-eskiad.json

@@ -1,0 +1,220 @@
+{
+  "cikisSesi" : 0.60000002384185791,
+  "olaylar" : [
+    {
+      "deger" : "acildi",
+      "olay" : "bildirimAyarlari"
+    },
+    {
+      "deger" : "caliyor Walden \/ Economy kapak=yok",
+      "olay" : "medya"
+    },
+    {
+      "deger" : "Walden \/ Economy hiz=1.0 resim=var",
+      "olay" : "medyaKarti"
+    },
+    {
+      "deger" : "sonraki",
+      "olay" : "medyaKomutu"
+    },
+    {
+      "deger" : "kapandi  \/  kapak=yok",
+      "olay" : "medya"
+    },
+    {
+      "deger" : "kalkti",
+      "olay" : "medyaKarti"
+    },
+    {
+      "deger" : "https:\/\/example.com\/kopru",
+      "olay" : "disarida"
+    },
+    {
+      "deger" : "iPad'in sesini güzelleştir | Ayarlar'ı aç › Erişilebilirlik › Oku ve Seslendir › Sesler › Kitabın dili › Doğal bir ses indir › Readcrew'a dön",
+      "olay" : "sesAyarlari"
+    },
+    {
+      "deger" : "en-US Samantha",
+      "olay" : "sesOner"
+    }
+  ],
+  "sayfa" : {
+    "adres" : "https:\/\/readcrew.app\/oku",
+    "baslik" : "Readcrew",
+    "bildirim" : {
+      "ayarlar" : true,
+      "donmus" : true,
+      "durum" : {
+        "acik" : false,
+        "izin" : "sorulmadi"
+      },
+      "yontemler" : [
+        "durum",
+        "iste",
+        "kapat",
+        "ayarlar"
+      ]
+    },
+    "bildirimJetonu" : {
+      "ayrinti" : "bildirim-henuz-yok",
+      "hata" : "yok"
+    },
+    "cacheAdlari" : [
+      "rf-sayfa-2"
+    ],
+    "cacheApi" : true,
+    "dil" : "tr-TR",
+    "disAc" : {
+      "tamam" : "1"
+    },
+    "disAcGecersiz" : {
+      "ayrinti" : "gecersiz-adres",
+      "hata" : "basarisiz"
+    },
+    "ekran" : {
+      "dpr" : 2,
+      "gen" : 1032,
+      "yuk" : 1324
+    },
+    "getUserMedia" : true,
+    "girisDugmeleri" : {
+      "apple" : {
+        "gorunur" : true,
+        "simge" : "data:image\/png;base64,",
+        "yazi" : "Apple ile devam et"
+      },
+      "appleBetigi" : false,
+      "gisBetigi" : false,
+      "google" : {
+        "gorunur" : true,
+        "simge" : "data:image\/png;base64,",
+        "yazi" : "Google ile devam et"
+      }
+    },
+    "googleBosIstemci" : {
+      "ayrinti" : "istemci-gecersiz",
+      "hata" : "basarisiz"
+    },
+    "guvenliAlan" : {
+      "alt" : "20px",
+      "sag" : "0px",
+      "sol" : "0px",
+      "ust" : "32px"
+    },
+    "indexedDB" : "object",
+    "kopru" : {
+      "donmus" : true,
+      "platform" : "ios",
+      "simgeler" : {
+        "apple" : {
+          "gecerli" : true,
+          "uzunluk" : 1710
+        },
+        "google" : {
+          "gecerli" : true,
+          "uzunluk" : 7554
+        }
+      },
+      "surum" : "1.1.1",
+      "yontemler" : [
+        "platform",
+        "surum",
+        "simgeler",
+        "googleGiris",
+        "appleGiris",
+        "disAc",
+        "medya",
+        "sesAyarlari",
+        "telefonSesi",
+        "sesOner",
+        "edgeSes",
+        "bildirimJetonu",
+        "bildirim",
+        "_dene"
+      ]
+    },
+    "kopruDene" : {
+      "surum" : "1.1.1",
+      "tamam" : true,
+      "x" : "merhaba"
+    },
+    "localStorage" : true,
+    "mediaRecorder" : "function",
+    "medya" : {
+      "caliyor" : true,
+      "gecersiz" : false,
+      "gelenKomutlar" : [
+        "sonraki"
+      ],
+      "ikiKez" : [
+        true,
+        false
+      ],
+      "kapandi" : true,
+      "mediaMetadata" : "function",
+      "mediaSession" : true,
+      "webkitBilgi" : {
+        "baslik" : "Walden",
+        "durum" : "playing"
+      },
+      "webkitSonra" : {
+        "baslik" : null,
+        "durum" : "none"
+      }
+    },
+    "saklananSayfa" : {
+      "etag" : "\"18f615d07fdc3b53-43807f-b1-gz\"",
+      "parcalar" : "\/oku-3d917884dd967a29.css \/oku-de84c188283f2286.js"
+    },
+    "sayfaParcalari" : [
+      "oku-3d917884dd967a29.css",
+      "oku-de84c188283f2286.js"
+    ],
+    "sesAyarlari" : true,
+    "sesKancasi" : {
+      "durum" : true,
+      "konus" : true,
+      "kurulu" : true,
+      "oynat" : true
+    },
+    "sesOner" : false,
+    "sesSayisi" : 68,
+    "share" : "function",
+    "speechSynthesis" : true,
+    "swApi" : true,
+    "swDenetleyici" : false,
+    "swKayit" : {
+      "aktif" : true,
+      "bekleyen" : false,
+      "kapsam" : "https:\/\/readcrew.app\/",
+      "kuruluyor" : false
+    },
+    "telefonSecenegi" : {
+      "ad" : "Telefon",
+      "secenek" : [
+        "telefon"
+      ],
+      "ses" : "lang=en-US",
+      "utterance" : "function",
+      "uygulama" : "ios"
+    },
+    "telefonSesiBilgisi" : {
+      "ad" : "Samantha",
+      "dil" : "en-US",
+      "kalite" : "basit"
+    },
+    "ua" : "Mozilla\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\/605.1.15 (KHTML, like Gecko) Mobile\/15E148 ReadcrewUygulama\/1.1.1 (ios)",
+    "uaEki" : true,
+    "viewport" : "width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+  },
+  "surum" : "1.1.1",
+  "tur" : "canli",
+  "yakinlastirma" : {
+    "buyutme_esnemesi" : false,
+    "en_az" : 1,
+    "en_cok" : 1,
+    "kistirma" : "yok",
+    "yatay_esneme" : false
+  },
+  "zaman" : "2026-12-30T18:20:17Z"
+}

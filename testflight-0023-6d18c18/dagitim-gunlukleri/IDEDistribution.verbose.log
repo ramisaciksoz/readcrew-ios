@@ -1,0 +1,374 @@
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreDistributionVisionOS: 0xc4e75a5f0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreDistribution: 0xc4e75a6b0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAppStoreDistribution: 0xc4e75a6f0>
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreDistribution: 0xc4e75a750> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSAdHoc: 0xc4e75a5e0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAdHoc: 0xc4e75a630> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAdHoc: 0xc4e75a650> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAdHoc: 0xc4e75a690>
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAdHocVisionOS: 0xc4e75a6d0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSEnterprise: 0xc4e75a610>
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSEnterprise: 0xc4e75a700> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSEnterprise: 0xc4e75a730> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodEnterpriseVisionOS: 0xc4e75a740> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSDevelopmentSigned: 0xc4e75a600> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Accepted distribution method <IDEDistributionMethodDevelopmentSigned: 0xc4e75a6c0>
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedVisionOS: 0xc4e75a710> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSDevelopmentSigned: 0xc4e75a760> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperID: 0xc4e75a620> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperIDNotarizedApp: 0xc4e75a6e0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodSaveBuiltProducts: 0xc4e75a770> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedMac: 0xc4e75a640> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacApplication: 0xc4e75a670> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreValidation: 0xc4e75a660> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAppStoreValidation: 0xc4e75a680> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreValidation: 0xc4e75a6a0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreValidationVisionOS: 0xc4e75a720> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodExportArchive: 0xc4e75a5d0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreDistributionVisionOS: 0xc4e75a5f0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreDistribution: 0xc4e75a6b0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAppStoreDistribution: 0xc4e75a6f0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreDistribution: 0xc4e75a750> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSAdHoc: 0xc4e75a5e0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAdHoc: 0xc4e75a630> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAdHoc: 0xc4e75a650> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAdHoc: 0xc4e75a690> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAdHocVisionOS: 0xc4e75a6d0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSEnterprise: 0xc4e75a610> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSEnterprise: 0xc4e75a700> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSEnterprise: 0xc4e75a730> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodEnterpriseVisionOS: 0xc4e75a740> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSDevelopmentSigned: 0xc4e75a600> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSigned: 0xc4e75a6c0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedVisionOS: 0xc4e75a710> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSDevelopmentSigned: 0xc4e75a760> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperID: 0xc4e75a620> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperIDNotarizedApp: 0xc4e75a6e0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodSaveBuiltProducts: 0xc4e75a770> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedMac: 0xc4e75a640> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacApplication: 0xc4e75a670> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreValidation: 0xc4e75a660> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAppStoreValidation: 0xc4e75a680>
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreValidation: 0xc4e75a6a0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreValidationVisionOS: 0xc4e75a720> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodExportArchive: 0xc4e75a5d0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Available distribution methods: {(
+    <IDEDistributionMethodiOSAppStoreDistribution: 0xc4e75a6f0>,
+    <IDEDistributionMethodiOSAdHoc: 0xc4e75a690>,
+    <IDEDistributionMethodiOSEnterprise: 0xc4e75a610>,
+    <IDEDistributionMethodDevelopmentSigned: 0xc4e75a6c0>,
+    <IDEDistributionMethodiOSAppStoreValidation: 0xc4e75a680>
+)}
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreDistributionVisionOS: 0xc4e75a5f0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreDistribution: 0xc4e75a6b0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAppStoreDistribution: 0xc4e75a6f0>
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreDistribution: 0xc4e75a750> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSAdHoc: 0xc4e75a5e0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAdHoc: 0xc4e75a630> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAdHoc: 0xc4e75a650> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAdHoc: 0xc4e75a690>
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAdHocVisionOS: 0xc4e75a6d0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSEnterprise: 0xc4e75a610>
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSEnterprise: 0xc4e75a700> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSEnterprise: 0xc4e75a730> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodEnterpriseVisionOS: 0xc4e75a740> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSDevelopmentSigned: 0xc4e75a600> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Accepted distribution method <IDEDistributionMethodDevelopmentSigned: 0xc4e75a6c0>
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedVisionOS: 0xc4e75a710> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSDevelopmentSigned: 0xc4e75a760> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperID: 0xc4e75a620> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperIDNotarizedApp: 0xc4e75a6e0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodSaveBuiltProducts: 0xc4e75a770> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedMac: 0xc4e75a640> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacApplication: 0xc4e75a670> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreValidation: 0xc4e75a660> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAppStoreValidation: 0xc4e75a680> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreValidation: 0xc4e75a6a0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreValidationVisionOS: 0xc4e75a720> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodExportArchive: 0xc4e75a5d0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreDistributionVisionOS: 0xc4e75a5f0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreDistribution: 0xc4e75a6b0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAppStoreDistribution: 0xc4e75a6f0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreDistribution: 0xc4e75a750> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSAdHoc: 0xc4e75a5e0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAdHoc: 0xc4e75a630> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAdHoc: 0xc4e75a650> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSAdHoc: 0xc4e75a690> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAdHocVisionOS: 0xc4e75a6d0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodiOSEnterprise: 0xc4e75a610> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSEnterprise: 0xc4e75a700> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSEnterprise: 0xc4e75a730> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodEnterpriseVisionOS: 0xc4e75a740> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSDevelopmentSigned: 0xc4e75a600> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSigned: 0xc4e75a6c0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedVisionOS: 0xc4e75a710> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodWatchOSDevelopmentSigned: 0xc4e75a760> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperID: 0xc4e75a620> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDeveloperIDNotarizedApp: 0xc4e75a6e0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodSaveBuiltProducts: 0xc4e75a770> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodDevelopmentSignedMac: 0xc4e75a640> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacApplication: 0xc4e75a670> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodMacAppStoreValidation: 0xc4e75a660> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Accepted distribution method <IDEDistributionMethodiOSAppStoreValidation: 0xc4e75a680>
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodTVOSAppStoreValidation: 0xc4e75a6a0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodAppStoreValidationVisionOS: 0xc4e75a720> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Rejected distribution method <IDEDistributionMethodExportArchive: 0xc4e75a5d0> because it doesn't support distributing archive
+2026-12-30 17:11:20 +0000 [MT] Available distribution methods: {(
+    <IDEDistributionMethodiOSAppStoreDistribution: 0xc4e75a6f0>,
+    <IDEDistributionMethodiOSAdHoc: 0xc4e75a690>,
+    <IDEDistributionMethodiOSEnterprise: 0xc4e75a610>,
+    <IDEDistributionMethodDevelopmentSigned: 0xc4e75a6c0>,
+    <IDEDistributionMethodiOSAppStoreValidation: 0xc4e75a680>
+)}
+2026-12-30 17:11:20 +0000 [MT] IDEDistributionItem init <DVTFilePath:0xc4fe817a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>
+2026-12-30 17:11:20 +0000 [MT] Set distributionItems on context: (
+    "<IDEDistributionItem: 0xc4ffb9da0; bundleID='app.readcrew.ios', path='<DVTFilePath:0xc4fe817a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xc4ffb9d40; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{\n    \"aps-environment\" = production;\n    \"com.apple.developer.applesignin\" =     (\n        Default\n    );\n    \"com.apple.developer.associated-domains\" =     (\n        \"applinks:readcrew.app\",\n        \"webcredentials:readcrew.app\"\n    );\n}', teamID='(null)', identifier='app.readcrew.ios', executablePath='<DVTFilePath:0xc4ffb8840:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app/Readcrew'>', hardenedRuntime='0'>'>"
+)
+2026-12-30 17:11:20 +0000 [MT] Archs to thin for item /Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app are []
+2026-12-30 17:11:20 +0000 [MT] Distributable's provisioning style is Automatic
+2026-12-30 17:11:21 +0000  App Store Connect request for store configuration response: <DVTITunesConnectConfigurationResponse: 0xc500310c0; isSuccessful='1', configuration='{
+    ZBZG88P8SR =     {
+        "com.apple.platform.appletvos" =         {
+            architectures =             {
+                defaultArch =                 {
+                    defaultProductType =                     {
+                        format =                         {
+                            bitCode =                             {
+                                supportLevel = unsupported;
+                            };
+                            compiledCode =                             {
+                                supportLevel = required;
+                            };
+                        };
+                    };
+                };
+            };
+            iconSource =             {
+                largeAppIcon = carInBinary;
+                primaryIcons = carInBinary;
+            };
+        };
+        "com.apple.platform.iphoneos" =         {
+            architectures =             {
+                defaultArch =                 {
+                    defaultProductType =                     {
+                        format =                         {
+                            bitCode =                             {
+                                supportLevel = unsupported;
+                            };
+                            compiledCode =                             {
+                                supportLevel = required;
+                            };
+                        };
+                    };
+                };
+            };
+            iconSource =             {
+                largeAppIcon = unsupported;
+                primaryIcons = pngInBinary;
+            };
+        };
+        "com.apple.platform.macosx" =         {
+            architectures =             {
+                defaultArch =                 {
+                    defaultProductType =                     {
+                        format =                         {
+                            bitCode =                             {
+                                supportLevel = unsupported;
+                            };
+                            compiledCode =                             {
+                                supportLevel = required;
+                            };
+                        };
+                    };
+                };
+            };
+            iconSource =             {
+                largeAppIcon = pngInBinary;
+                primaryIcons = pngInBinary;
+            };
+        };
+        "com.apple.platform.watchos" =         {
+            architectures =             {
+                defaultArch =                 {
+                    defaultProductType =                     {
+                        format =                         {
+                            bitCode =                             {
+                                supportLevel = unsupported;
+                            };
+                            compiledCode =                             {
+                                supportLevel = required;
+                            };
+                        };
+                    };
+                };
+            };
+            iconSource =             {
+                largeAppIcon = unsupported;
+                primaryIcons = pngInBinary;
+            };
+        };
+        "com.apple.platform.xros" =         {
+            architectures =             {
+                defaultArch =                 {
+                    defaultProductType =                     {
+                        format =                         {
+                            bitCode =                             {
+                                supportLevel = unsupported;
+                            };
+                            compiledCode =                             {
+                                supportLevel = required;
+                            };
+                        };
+                    };
+                };
+            };
+            iconSource =             {
+                largeAppIcon = carInBinary;
+                primaryIcons = carInBinary;
+            };
+        };
+        configModelVersion = "2.0";
+    };
+    preflight =     (
+        ZBZG88P8SR
+    );
+}', alertMessage='(null)', errors='(null)', warnings='(null)', infoMessages='(null)'>
+2026-12-30 17:11:21 +0000  App Store Connect team IDs for account API Key <identifier: 3PPZUPZCW7; issuer: 75e055ef-4848-46c3-967c-7b10b8070405> are (
+    ZBZG88P8SR
+)
+2026-12-30 17:11:22 +0000 [MT] Skipping push notification registration because context lacks a device token or push notifications are disabled.
+2026-12-30 17:11:23 +0000 [MT] Starting evaluation for distribution items:
+(
+    "<IDEDistributionItem: 0xc4ffb9da0; bundleID='app.readcrew.ios', path='<DVTFilePath:0xc4fe817a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xc4ffb9d40; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{\n    \"aps-environment\" = production;\n    \"com.apple.developer.applesignin\" =     (\n        Default\n    );\n    \"com.apple.developer.associated-domains\" =     (\n        \"applinks:readcrew.app\",\n        \"webcredentials:readcrew.app\"\n    );\n}', teamID='(null)', identifier='app.readcrew.ios', executablePath='<DVTFilePath:0xc4ffb8840:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app/Readcrew'>', hardenedRuntime='0'>'>"
+)
+2026-12-30 17:11:23 +0000 [MT] Evaluating <IDEDistributionItemProvisionable: 0xc4e08ee80; distributionItem='<IDEDistributionItem: 0xc4ffb9da0; bundleID='app.readcrew.ios', path='<DVTFilePath:0xc4fe817a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xc4ffb9d40; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "aps-environment" = production;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" =     (
+        "applinks:readcrew.app",
+        "webcredentials:readcrew.app"
+    );
+}', teamID='(null)', identifier='app.readcrew.ios', executablePath='<DVTFilePath:0xc4ffb8840:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app/Readcrew'>', hardenedRuntime='0'>'>', team='<IDEProvisioningBasicTeam: 0xc4e7f8e20; teamID='ZBZG88P8SR', teamName='(null)'>', method='<IDEDistributionMethodiOSAppStoreDistribution: 0xc4e75a6f0>', provisioningStyle='0', entitlementsProcessors='(
+    "<IDEiCloudEntitlementsProcessor: 0xc50038210>",
+    "<IDEAppAttestEnvironmentEntitlementsProcessor: 0xc50038240>",
+    "<IDEClassKitEntitlementsProcessor: 0xc500381e0>",
+    "<IDEAppIdentifierPrefixedEntitlementsProcessor: 0xc50038270>"
+)'> with overrides <IDEProvisionableOverrides 0xc4e6aca80: configuration: Default, profileSupport: <IDEProvisioningProfileSupport: 0xc4e7d8680>, provisioningStyle: (null), certificateSigningStyle: (null), provisioningPurpose: app-store, team: (null), platform: <DVTPlatform:0xc4ecca900:'com.apple.platform.iphoneos':<DVTFilePath:0xc4ecac8c0:'/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform'>>, sdk: (null), sdkVariant: (null), profileSpecifier: (null), certificateIdentifier: (null), bundleIdentifier: (null), entitlements: (null), entitlementsFile: (null), baseEntitlements: (null), entitlementsExpansion: (null), entitlementsDestination: (null), allowSigningWithoutTeamSelection: (null), signingRequiresTeam: (null), appIDFeatures: (null)>
+2026-12-30 17:11:23 +0000 [MT] Applying entitlements delta for <IDEDistributionItem: 0xc4ffb9da0; bundleID='app.readcrew.ios', path='<DVTFilePath:0xc4fe817a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xc4ffb9d40; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "aps-environment" = production;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" =     (
+        "applinks:readcrew.app",
+        "webcredentials:readcrew.app"
+    );
+}', teamID='(null)', identifier='app.readcrew.ios', executablePath='<DVTFilePath:0xc4ffb8840:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app/Readcrew'>', hardenedRuntime='0'>'> from <IDEiCloudEntitlementsProcessor: 0xc50038210>: {
+}
+2026-12-30 17:11:23 +0000 [MT] Applying entitlements delta for <IDEDistributionItem: 0xc4ffb9da0; bundleID='app.readcrew.ios', path='<DVTFilePath:0xc4fe817a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xc4ffb9d40; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "aps-environment" = production;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" =     (
+        "applinks:readcrew.app",
+        "webcredentials:readcrew.app"
+    );
+}', teamID='(null)', identifier='app.readcrew.ios', executablePath='<DVTFilePath:0xc4ffb8840:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app/Readcrew'>', hardenedRuntime='0'>'> from <IDEAppAttestEnvironmentEntitlementsProcessor: 0xc50038240>: {
+}
+2026-12-30 17:11:23 +0000 [MT] Applying entitlements delta for <IDEDistributionItem: 0xc4ffb9da0; bundleID='app.readcrew.ios', path='<DVTFilePath:0xc4fe817a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xc4ffb9d40; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "aps-environment" = production;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" =     (
+        "applinks:readcrew.app",
+        "webcredentials:readcrew.app"
+    );
+}', teamID='(null)', identifier='app.readcrew.ios', executablePath='<DVTFilePath:0xc4ffb8840:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app/Readcrew'>', hardenedRuntime='0'>'> from <IDEClassKitEntitlementsProcessor: 0xc500381e0>: {
+}
+2026-12-30 17:11:23 +0000 [MT] Applying entitlements delta for <IDEDistributionItem: 0xc4ffb9da0; bundleID='app.readcrew.ios', path='<DVTFilePath:0xc4fe817a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xc4ffb9d40; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "aps-environment" = production;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" =     (
+        "applinks:readcrew.app",
+        "webcredentials:readcrew.app"
+    );
+}', teamID='(null)', identifier='app.readcrew.ios', executablePath='<DVTFilePath:0xc4ffb8840:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app/Readcrew'>', hardenedRuntime='0'>'> from <IDEAppIdentifierPrefixedEntitlementsProcessor: 0xc50038270>: {
+}
+2026-12-30 17:11:36 +0000 [MT] Evaluation for Readcrew.app is <IDEProvisionableStatusEvaluation 0xc4e2c5d50: inputs: <IDEProvisionableStatusEvalutorInputs 0xc501e8000: provisionableSnapshot: <IDEProvisionableSnapshot 0xc500387e0: name: Readcrew.app, configurations: {
+    Default = "<_IDEProvisionableConfigurationSnapshot 0xc4f09aee0: name: Default, provisioningStyle: 0, certificateSigningStyle: 2, team: <IDEProvisioningBasicTeam: 0xc4e7f8e20; teamID='ZBZG88P8SR', teamName='(null)'>, profileSupport: <IDEProvisioningProfileSupport: 0xc4e7d9f20>, platform: <DVTPlatform:0xc4ecca900:'com.apple.platform.iphoneos':<DVTFilePath:0xc4ecac8c0:'/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform'>>, sdk: (null), sdkVariant: (null), bundleIdentifier: app.readcrew.ios, profileSpecifier: (null), certificateIdentifier: iPhone Distribution, entitlementsFilePath: (null), baseEntitlements: <IDEProvisionableEntitlements: 0xc4e7fa4e0; signedEntitlements='{\n    \"aps-environment\" = production;\n    \"com.apple.developer.applesignin\" =     (\n        Default\n    );\n    \"com.apple.developer.associated-domains\" =     (\n        \"applinks:readcrew.app\",\n        \"webcredentials:readcrew.app\"\n    );\n}', simulatedEntitlements='(null)'>, entitlementsExpansion: <IDEDistributionProvisioningEntitlementsExpansion: 0xc4e7d9d30>, entitlementsDestination: 1, allowSigningWithoutTeamSelection: 0, signingRequiresTeam: 0, appIDFeatures: <DVTPortalAppIDFeatures 0xc4e1fc3e0: Features: {\n    \"<DVTPortalProfileFeature: 0xc4e0bcb60; id='PUSH_NOTIFICATIONS', userDescription='Push Notifications', platforms='.macosx, .watchos, .appletvos, .xros, .iphoneos'>\" = 1;\n    \"<DVTPortalProfileFeature: 0xc4e0be840; id='APPLE_ID_AUTH', userDescription='Sign In with Apple', platforms='.iphoneos, .appletvos, .macosx, .xros, .watchos'>\" = 1;\n    \"<DVTPortalProfileFeature: 0xc4e0bccb0; id='ASSOCIATED_DOMAINS', userDescription='Associated Domains', platforms='.appletvos, .watchos, .iphoneos, .xros, .macosx'>\" = 1;\n}, Containers: {\n}>, provisioningPurpose: app-store, supportsIOSMac: 0, areFeaturesUpToDate: 0>";
+}, overrides: <IDEProvisionableOverrides 0xc4e6aca80: configuration: Default, profileSupport: <IDEProvisioningProfileSupport: 0xc4e7d8680>, provisioningStyle: (null), certificateSigningStyle: (null), provisioningPurpose: app-store, team: (null), platform: <DVTPlatform:0xc4ecca900:'com.apple.platform.iphoneos':<DVTFilePath:0xc4ecac8c0:'/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform'>>, sdk: (null), sdkVariant: (null), profileSpecifier: (null), certificateIdentifier: (null), bundleIdentifier: (null), entitlements: (null), entitlementsFile: (null), baseEntitlements: (null), entitlementsExpansion: (null), entitlementsDestination: (null), allowSigningWithoutTeamSelection: (null), signingRequiresTeam: (null), appIDFeatures: (null)>>>, configuration: Default, codesignParameterSnapshot: <IDECodesignParameterSnapshot: 0xc500bf4b0>:
+Profile:  <DVTEmbeddedProvisioningProfile 0xc4e6ac9c0: name: iOS Team Store Provisioning Profile: app.readcrew.ios, UUID: 15eaf3e5-7bed-4ec5-9aa5-17b258900833, teamName: RAMIS ACIKSOZ, teamIdentifierPrefixes: (
+    ZBZG88P8SR
+), entitlements: {
+    "application-identifier" = "ZBZG88P8SR.app.readcrew.ios";
+    "aps-environment" = production;
+    "beta-reports-active" = 1;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" = "*";
+    "com.apple.developer.team-identifier" = ZBZG88P8SR;
+    "get-task-allow" = 0;
+    "keychain-access-groups" =     (
+        "ZBZG88P8SR.*",
+        "com.apple.token"
+    );
+}, appIdentifierName: Readcrew iOS, applicationIdentifierPrefixes: (
+    ZBZG88P8SR
+), dateCreated: 2026-12-30 17:11:36 +0000, dateExpired: 2027-12-23 13:45:42 +0000, certificateKinds: {(
+    "1.2.840.113635.100.6.1.4",
+    "1.2.840.113635.100.6.1.7"
+)}, certificateSHA1Hashes: {(
+    49F367965E70E26A8105DBECDC2B4E213FF9500F
+)}, supportedUDIDs: {(
+)}, isUniversal: 0, isXcodeManaged: 1, platforms: {(
+    <DVTPlatform:0xc4eccaa00:'com.apple.platform.xros':<DVTFilePath:0xc4f039b00:'/Applications/Xcode_26.6.app/Contents/Developer/Platforms/XROS.platform'>>,
+    <DVTPlatform:0xc4ecca980:'com.apple.platform.watchos':<DVTFilePath:0xc4ecac9a0:'/Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchOS.platform'>>,
+    <DVTPlatform:0xc4ecca900:'com.apple.platform.iphoneos':<DVTFilePath:0xc4ecac8c0:'/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform'>>
+)}, filePath: <DVTFilePath:0xc4f098460:'/Users/runner/Library/Developer/Xcode/UserData/Provisioning Profiles/15eaf3e5-7bed-4ec5-9aa5-17b258900833.mobileprovision'>>
+Identity: 49F367965E70E26A8105DBECDC2B4E213FF9500F
+Certificate <DVTSigningCertificate: 0xc4e6ae7c0; name='Apple Distribution: RAMIS ACIKSOZ (ZBZG88P8SR)', hash='49F367965E70E26A8105DBECDC2B4E213FF9500F', serialNumber='4E563EA2212155064084670B7EC43E83', certificateKinds='(
+    "1.2.840.113635.100.6.1.7",
+    "1.2.840.113635.100.6.1.4"
+), issueDate='2026-12-23 13:45:43 +0000''>>, errors: (null)>
+2026-12-30 17:11:39 +0000 [MT] Skipping push notification registration because context lacks a device token.
+2026-12-30 17:11:39 +0000 [MT] Uploading Readcrew with device token (null)
+2026-12-30 17:11:39 +0000 [MT] Starting upload
+2026-12-30 17:11:39 +0000  Updated message: Making copy of ‘Readcrew.ipa’…, progress: 0.000000
+2026-12-30 17:11:39 +0000  Updated progress: 0.000000 (raw value: 0.000000)
+2026-12-30 17:11:39 +0000  Updated message: Preparing to upload ‘Readcrew.ipa’…, progress: 0.000000
+2026-12-30 17:12:14 +0000  Updated message: Analyzing package…, progress: 0.000000
+2026-12-30 17:12:15 +0000  Updated message: Sending analysis to App Store Connect…, progress: 0.000000
+2026-12-30 17:12:16 +0000  Updated message: Waiting for App Store Connect analysis response…, progress: 0.000000
+2026-12-30 17:12:18 +0000  Updated message: Waiting for App Store Connect analysis response…, progress: 0.000000
+2026-12-30 17:12:40 +0000  Updated message: Sending SPI analysis to App Store Connect…, progress: 0.000000
+2026-12-30 17:12:41 +0000  Updated message: Waiting for App Store Connect SPI analysis response…, progress: 0.000000
+2026-12-30 17:12:42 +0000  Updated message: Waiting for App Store Connect SPI analysis response…, progress: 0.000000
+2026-12-30 17:13:03 +0000  Updated message: Requesting upload instructions from App Store Connect…, progress: 0.000000
+2026-12-30 17:13:04 +0000  Updated message: Preparing file for upload to App Store Connect…, progress: 0.000000
+2026-12-30 17:13:04 +0000  Updated message: Preparing file for upload to App Store Connect…, progress: 0.000000
+2026-12-30 17:13:04 +0000  Updated message: Uploading to App Store Connect…, progress: 0.000000
+2026-12-30 17:13:04 +0000  Updated progress: 1.000000 (raw value: 1.000000)
+2026-12-30 17:13:04 +0000  Updated message: Uploading to App Store Connect…, progress: 1.000000
+2026-12-30 17:13:04 +0000  Updated message: Completing upload…, progress: 1.000000
+2026-12-30 17:13:06 +0000  Updated message: Waiting for package to begin processing…, progress: 1.000000
+2026-12-30 17:13:06 +0000  Updated message: Uploaded package is processing., progress: 1.000000
+2026-12-30 17:13:06 +0000  Updated message: Upload succeeded., progress: 1.000000
+2026-12-30 17:13:06 +0000 [MT] Distribution record info for archive: <IDEArchiveDistributionRecord: 0xc4e6ac0c0; task='2', distributionDestination='2', uploadDestination='1', teamID='ZBZG88P8SR', signingCertificateSHA1='49F367965E70E26A8105DBECDC2B4E213FF9500F', uniqueIdentifier='43e826f3-ba9f-4d42-9550-a32fca132151', packagePath='(null)', preparationEvent='<IDEArchiveDistributionEvent: 0xc500c44b0; title='Prepared archive for uploading', shortTitle='Prepared', date='2026-12-30 17:11:20 +0000', errors='(
+)', warnings='(
+)', infoMessages='(
+)', state='2'>', uploadEvent='<IDEArchiveDistributionEvent: 0xc500c7430; title='Uploaded with warnings', shortTitle='Uploaded with warnings', date='2026-12-30 17:13:06 +0000', errors='(
+)', warnings='(
+    "Error Domain=ContentDelivery Code=90725 \"App Store Connect Warning\" UserInfo={IDEDistributionIssueSeverity=2, NSLocalizedDescription=App Store Connect Warning, NSLocalizedRecoverySuggestion=SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.}"
+)', infoMessages='(
+)', state='4'>', validationEvent='(null)', processingCompletedEvent='(null)'>
+2026-12-30 17:13:06 +0000 [MT] Step failed: <IDEDistributionResultStep: 0xc4e180000>: Error Domain=IDEDistributionResultStepErrorDomain Code=-1 "Upload completed with warnings" UserInfo={NSLocalizedDescription=Upload completed with warnings, IDEDistributionUnderlyingErrors=(
+    "Error Domain=ContentDelivery Code=90725 \"warning: App Store Connect Warning. SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.\" UserInfo={NSLocalizedDescription=warning: App Store Connect Warning. SDK version issue. This app was built with the iOS 26.5 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.}"
+)}

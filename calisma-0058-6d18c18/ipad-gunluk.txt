@@ -1,0 +1,14 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-30 17:43:06.186 I  Readcrew[54008:24af2] [app.readcrew.ios:deneme] bildirimAyarlari: acildi
+2026-12-30 17:43:06.216 I  Readcrew[54008:24af2] [app.readcrew.ios:deneme] medya: caliyor Walden / Economy kapak=yok
+2026-12-30 17:43:07.363 I  Readcrew[54008:24af2] [app.readcrew.ios:deneme] medyaKarti: Walden / Economy hiz=1.0 resim=var
+2026-12-30 17:43:07.764 I  Readcrew[54008:24af2] [app.readcrew.ios:medya] medya komutu: sonraki
+2026-12-30 17:43:07.765 I  Readcrew[54008:24af2] [app.readcrew.ios:deneme] medyaKomutu: sonraki
+2026-12-30 17:43:08.567 I  Readcrew[54008:24af2] [app.readcrew.ios:deneme] medya: kapandi  /  kapak=yok
+2026-12-30 17:43:08.578 I  Readcrew[54008:24af2] [app.readcrew.ios:deneme] medyaKarti: kalkti
+2026-12-30 17:43:08.582 I  Readcrew[54008:24af2] [app.readcrew.ios:gorunum] dışarıda açılıyor: https://example.com/kopru
+2026-12-30 17:43:08.584 I  Readcrew[54008:24af2] [app.readcrew.ios:deneme] disarida: https://example.com/kopru
+2026-12-30 17:43:08.596 I  Readcrew[54008:24af2] [app.readcrew.ios:deneme] sesAyarlari: iPad'in sesini güzelleştir | Ayarlar'ı aç › Erişilebilirlik › Oku ve Seslendir › Sesler › Kitabın dili › Doğal bir ses indir › Readcrew'a dön
+2026-12-30 17:43:08.722 I  Readcrew[54008:24af2] [app.readcrew.ios:deneme] sesOner: en-US Samantha
+2026-12-30 17:43:08.735 I  Readcrew[54008:24af2] [app.readcrew.ios:deneme] deneme sonucu yazıldı: /Users/runner/Library/Developer/CoreSimulator/Devices/AE3AA8C5-DCCD-450D-B397-40E4530A8CE0/data/Containers/Data/Application/F4B51CDB-7C5E-46FF-8F2D-6FCBD8C1EB68/Documents/deneme-canli.json

@@ -1,0 +1,1822 @@
+2026-12-30 11:35:22 +0000 [MT] Initial pipeline context: <IDEDistributionProcessingPipelineContext: 0xcac111b00; archive(resolved)="<IDEArchive: 0xcadbe41c0>", distributionTask(resolved)="2", distributionDestination(resolved)="2", distributionMethod(resolved)="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team(resolved)="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	Chain (15, self inclusive):
+	<IDEDistributionProcessingPipelineContext: 0xcac111b00; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionProcessingPipelineContext: 0xcac112400; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac256a80; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac255e00; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac255b80; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac255900; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac255680; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac255400; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac254c80; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac254a00; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac254780; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac254500; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="<IDEProvisioningBasicTeam: 0xcac3d0e00; teamID='ZBZG88P8SR', teamName='(null)'>">
+	<IDEDistributionContext: 0xcac254280; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="(null)">
+	<IDEDistributionContext: 0xcac254000; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="<IDEDistributionMethodiOSAppStoreDistribution: 0xcadc8a6b0>", team="(null)">
+	<IDEDistributionContext: 0x1057d6890; archive = "<IDEArchive: 0xcadbe41c0>", distributionMethod="(null)", team="(null)">
+</IDEDistributionProcessingPipelineContext: 0xcac111b00>
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionCreateDestRootStep
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionCopyItemStep
+2026-12-30 11:35:22 +0000 [MT] Running /usr/bin/ditto '-V' '/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app' '/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root/Payload/Readcrew.app'
+2026-12-30 11:35:22 +0000  >>> Copying /Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app 
+2026-12-30 11:35:22 +0000  copying file ./_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  56475 bytes for ./_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseCore.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./Firebase_FirebaseCore.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseCore.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  216 bytes for ./Firebase_FirebaseCore.bundle/_CodeSignature/CodeDirectory
+copying file ./Firebase_FirebaseCore.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./Firebase_FirebaseCore.bundle/_CodeSignature/CodeSignature
+copying file ./Firebase_FirebaseCore.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./Firebase_FirebaseCore.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseCore.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  855 bytes for ./Firebase_FirebaseCore.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseCore.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  725 bytes for ./Firebase_FirebaseCore.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./en.lproj/InfoPlist.strings ... 
+2026-12-30 11:35:22 +0000  388 bytes for ./en.lproj/InfoPlist.strings
+2026-12-30 11:35:22 +0000  copying file ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  228 bytes for ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeSignature
+copying file ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  598 bytes for ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/PrivacyInfo.xcprivacy
+copying file ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  755 bytes for ./GTMSessionFetcher_GTMSessionFetcherCore.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/de.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1703 bytes for ./GoogleSignIn_GoogleSignIn.bundle/de.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  16262 bytes for ./GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  216 bytes for ./GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/he.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1780 bytes for ./GoogleSignIn_GoogleSignIn.bundle/he.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/ar.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1759 bytes for ./GoogleSignIn_GoogleSignIn.bundle/ar.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/el.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  2103 bytes for ./GoogleSignIn_GoogleSignIn.bundle/el.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/ja.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1711 bytes for ./GoogleSignIn_GoogleSignIn.bundle/ja.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/en.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1547 bytes for ./GoogleSignIn_GoogleSignIn.bundle/en.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/uk.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1864 bytes for ./GoogleSignIn_GoogleSignIn.bundle/uk.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/es_MX.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1607 bytes for ./GoogleSignIn_GoogleSignIn.bundle/es_MX.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/zh_CN.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1489 bytes for ./GoogleSignIn_GoogleSignIn.bundle/zh_CN.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/nb.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1593 bytes for ./GoogleSignIn_GoogleSignIn.bundle/nb.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/es.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1678 bytes for ./GoogleSignIn_GoogleSignIn.bundle/es.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/pt_BR.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1608 bytes for ./GoogleSignIn_GoogleSignIn.bundle/pt_BR.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/da.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1611 bytes for ./GoogleSignIn_GoogleSignIn.bundle/da.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/it.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1570 bytes for ./GoogleSignIn_GoogleSignIn.bundle/it.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/sk.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1665 bytes for ./GoogleSignIn_GoogleSignIn.bundle/sk.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/pt_PT.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1646 bytes for ./GoogleSignIn_GoogleSignIn.bundle/pt_PT.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/google@3x.png ... 
+2026-12-30 11:35:22 +0000  4928 bytes for ./GoogleSignIn_GoogleSignIn.bundle/google@3x.png
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/ms.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1565 bytes for ./GoogleSignIn_GoogleSignIn.bundle/ms.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/sv.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1579 bytes for ./GoogleSignIn_GoogleSignIn.bundle/sv.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/cs.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1615 bytes for ./GoogleSignIn_GoogleSignIn.bundle/cs.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/google@2x.png ... 
+2026-12-30 11:35:22 +0000  1680 bytes for ./GoogleSignIn_GoogleSignIn.bundle/google@2x.png
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/ko.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1634 bytes for ./GoogleSignIn_GoogleSignIn.bundle/ko.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/hu.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1663 bytes for ./GoogleSignIn_GoogleSignIn.bundle/hu.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/tr.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1596 bytes for ./GoogleSignIn_GoogleSignIn.bundle/tr.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/pl.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1578 bytes for ./GoogleSignIn_GoogleSignIn.bundle/pl.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/zh_TW.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1525 bytes for ./GoogleSignIn_GoogleSignIn.bundle/zh_TW.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/en_GB.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1547 bytes for ./GoogleSignIn_GoogleSignIn.bundle/en_GB.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/vi.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1717 bytes for ./GoogleSignIn_GoogleSignIn.bundle/vi.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  3756 bytes for ./GoogleSignIn_GoogleSignIn.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/ru.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1954 bytes for ./GoogleSignIn_GoogleSignIn.bundle/ru.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/fr_CA.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1657 bytes for ./GoogleSignIn_GoogleSignIn.bundle/fr_CA.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/fr.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1676 bytes for ./GoogleSignIn_GoogleSignIn.bundle/fr.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/fi.lproj/GoogleSignIn.strings ... 
+1640 bytes for ./GoogleSignIn_GoogleSignIn.bundle/fi.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/id.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1553 bytes for ./GoogleSignIn_GoogleSignIn.bundle/id.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/nl.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1606 bytes for ./GoogleSignIn_GoogleSignIn.bundle/nl.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/th.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  2133 bytes for ./GoogleSignIn_GoogleSignIn.bundle/th.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/pt.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1608 bytes for ./GoogleSignIn_GoogleSignIn.bundle/pt.lproj/GoogleSignIn.strings
+copying file ./GoogleSignIn_GoogleSignIn.bundle/google.png ... 
+2026-12-30 11:35:22 +0000  711 bytes for ./GoogleSignIn_GoogleSignIn.bundle/google.png
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/Roboto-Bold.ttf ... 
+2026-12-30 11:35:22 +0000  127744 bytes for ./GoogleSignIn_GoogleSignIn.bundle/Roboto-Bold.ttf
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/ro.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1598 bytes for ./GoogleSignIn_GoogleSignIn.bundle/ro.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/Info.plist ... 
+729 bytes for ./GoogleSignIn_GoogleSignIn.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/hr.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1621 bytes for ./GoogleSignIn_GoogleSignIn.bundle/hr.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/hi.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  2286 bytes for ./GoogleSignIn_GoogleSignIn.bundle/hi.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./GoogleSignIn_GoogleSignIn.bundle/ca.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:22 +0000  1669 bytes for ./GoogleSignIn_GoogleSignIn.bundle/ca.lproj/GoogleSignIn.strings
+2026-12-30 11:35:22 +0000  copying file ./nanopb_nanopb.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./nanopb_nanopb.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./nanopb_nanopb.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  200 bytes for ./nanopb_nanopb.bundle/_CodeSignature/CodeDirectory
+copying file ./nanopb_nanopb.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./nanopb_nanopb.bundle/_CodeSignature/CodeSignature
+copying file ./nanopb_nanopb.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./nanopb_nanopb.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./nanopb_nanopb.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  374 bytes for ./nanopb_nanopb.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./nanopb_nanopb.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  699 bytes for ./nanopb_nanopb.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./AppIcon60x60@2x.png ... 
+2026-12-30 11:35:22 +0000  3615 bytes for ./AppIcon60x60@2x.png
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeResources
+copying file ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  238 bytes for ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  478 bytes for ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  777 bytes for ./GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  225 bytes for ./GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeDirectory
+copying file ./GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeSignature
+copying file ./GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-NSData.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  478 bytes for ./GoogleUtilities_GoogleUtilities-NSData.bundle/PrivacyInfo.xcprivacy
+copying file ./GoogleUtilities_GoogleUtilities-NSData.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  751 bytes for ./GoogleUtilities_GoogleUtilities-NSData.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  225 bytes for ./Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseInstallations.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  1105 bytes for ./Firebase_FirebaseInstallations.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseInstallations.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  743 bytes for ./Firebase_FirebaseInstallations.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  224 bytes for ./Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeDirectory
+copying file ./Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeSignature
+copying file ./Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeRequirements
+copying file ./Firebase_FirebaseCoreInternal.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  855 bytes for ./Firebase_FirebaseCoreInternal.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseCoreInternal.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  741 bytes for ./Firebase_FirebaseCoreInternal.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./AppAuth_AppAuth.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./AppAuth_AppAuth.bundle/_CodeSignature/CodeResources
+copying file ./AppAuth_AppAuth.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  206 bytes for ./AppAuth_AppAuth.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./AppAuth_AppAuth.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./AppAuth_AppAuth.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:22 +0000  copying file ./AppAuth_AppAuth.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./AppAuth_AppAuth.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./AppAuth_AppAuth.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  391 bytes for ./AppAuth_AppAuth.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./AppAuth_AppAuth.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  709 bytes for ./AppAuth_AppAuth.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  225 bytes for ./GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Logger.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  478 bytes for ./GoogleUtilities_GoogleUtilities-Logger.bundle/PrivacyInfo.xcprivacy
+copying file ./GoogleUtilities_GoogleUtilities-Logger.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  751 bytes for ./GoogleUtilities_GoogleUtilities-Logger.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeResources
+copying file ./GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  231 bytes for ./GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeDirectory
+copying file ./GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeSignature
+copying file ./GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Reachability.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  478 bytes for ./GoogleUtilities_GoogleUtilities-Reachability.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Reachability.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  763 bytes for ./GoogleUtilities_GoogleUtilities-Reachability.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  221 bytes for ./Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseMessaging.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  2357 bytes for ./Firebase_FirebaseMessaging.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./Firebase_FirebaseMessaging.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  735 bytes for ./Firebase_FirebaseMessaging.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./GoogleService-Info.plist ... 
+2026-12-30 11:35:22 +0000  462 bytes for ./GoogleService-Info.plist
+2026-12-30 11:35:22 +0000  copying file ./AppAuth_AppAuthCore.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./AppAuth_AppAuthCore.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./AppAuth_AppAuthCore.bundle/_CodeSignature/CodeDirectory ... 
+210 bytes for ./AppAuth_AppAuthCore.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./AppAuth_AppAuthCore.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./AppAuth_AppAuthCore.bundle/_CodeSignature/CodeSignature
+copying file ./AppAuth_AppAuthCore.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./AppAuth_AppAuthCore.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./AppAuth_AppAuthCore.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  391 bytes for ./AppAuth_AppAuthCore.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./AppAuth_AppAuthCore.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  717 bytes for ./AppAuth_AppAuthCore.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeResources
+copying file ./GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  226 bytes for ./GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeSignature
+copying file ./GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./GoogleDataTransport_GoogleDataTransport.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  1105 bytes for ./GoogleDataTransport_GoogleDataTransport.bundle/PrivacyInfo.xcprivacy
+copying file ./GoogleDataTransport_GoogleDataTransport.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  753 bytes for ./GoogleDataTransport_GoogleDataTransport.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./Promises_FBLPromises.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./Promises_FBLPromises.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./Promises_FBLPromises.bundle/_CodeSignature/CodeDirectory ... 
+207 bytes for ./Promises_FBLPromises.bundle/_CodeSignature/CodeDirectory
+copying file ./Promises_FBLPromises.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Promises_FBLPromises.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:22 +0000  copying file ./Promises_FBLPromises.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./Promises_FBLPromises.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./Promises_FBLPromises.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  373 bytes for ./Promises_FBLPromises.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./Promises_FBLPromises.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  715 bytes for ./Promises_FBLPromises.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  226 bytes for ./GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeRequirements
+copying file ./GoogleUtilities_GoogleUtilities-Network.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  856 bytes for ./GoogleUtilities_GoogleUtilities-Network.bundle/PrivacyInfo.xcprivacy
+copying file ./GoogleUtilities_GoogleUtilities-Network.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  753 bytes for ./GoogleUtilities_GoogleUtilities-Network.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./Assets.car ... 
+2026-12-30 11:35:22 +0000  74056 bytes for ./Assets.car
+2026-12-30 11:35:22 +0000  copying file ./tr.lproj/InfoPlist.strings ... 
+2026-12-30 11:35:22 +0000  648 bytes for ./tr.lproj/InfoPlist.strings
+2026-12-30 11:35:22 +0000  copying file ./AppIcon76x76@2x~ipad.png ... 
+2026-12-30 11:35:22 +0000  4300 bytes for ./AppIcon76x76@2x~ipad.png
+copying file ./Readcrew ... 
+2026-12-30 11:35:22 +0000  2295808 bytes for ./Readcrew
+2026-12-30 11:35:22 +0000  copying file ./PrivacyInfo.xcprivacy ... 
+598 bytes for ./PrivacyInfo.xcprivacy
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeResources ... 
+1960 bytes for ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeResources
+copying file ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  231 bytes for ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeSignature
+copying file ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  911 bytes for ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/PrivacyInfo.xcprivacy
+copying file ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  763 bytes for ./GoogleUtilities_GoogleUtilities-UserDefaults.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeDirectory ... 
+230 bytes for ./GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:22 +0000  copying file ./GoogleUtilities_GoogleUtilities-Environment.bundle/PrivacyInfo.xcprivacy ... 
+855 bytes for ./GoogleUtilities_GoogleUtilities-Environment.bundle/PrivacyInfo.xcprivacy
+copying file ./GoogleUtilities_GoogleUtilities-Environment.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  761 bytes for ./GoogleUtilities_GoogleUtilities-Environment.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./Info.plist ... 
+2026-12-30 11:35:22 +0000  3805 bytes for ./Info.plist
+2026-12-30 11:35:22 +0000  copying file ./GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:22 +0000  1960 bytes for ./GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeResources
+copying file ./GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:22 +0000  208 bytes for ./GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:22 +0000  copying file ./GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:22 +0000  0 bytes for ./GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeSignature
+copying file ./GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:22 +0000  12 bytes for ./GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeRequirements
+copying file ./GTMAppAuth_GTMAppAuth.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:22 +0000  373 bytes for ./GTMAppAuth_GTMAppAuth.bundle/PrivacyInfo.xcprivacy
+copying file ./GTMAppAuth_GTMAppAuth.bundle/Info.plist ... 
+2026-12-30 11:35:22 +0000  717 bytes for ./GTMAppAuth_GTMAppAuth.bundle/Info.plist
+2026-12-30 11:35:22 +0000  copying file ./PkgInfo ... 
+2026-12-30 11:35:22 +0000  8 bytes for ./PkgInfo
+2026-12-30 11:35:22 +0000 [MT] /usr/bin/ditto exited with 0
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionEmbedProfileStep
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionInfoPlistStep
+2026-12-30 11:35:22 +0000 [MT] Skipping setting DTXcodeBuildDistribution because toolsBuildVersionName was nil.
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionItemRemovalStep
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionAppThinningPlistStep
+2026-12-30 11:35:22 +0000 [MT] Skipping step: IDEDistributionAppThinningPlistStep because it said so
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionSymbolsStep
+2026-12-30 11:35:22 +0000 [MT] Writing /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Symbols/9741FDE1-F89C-3229-B0BE-7165F033A8FD.symbols
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionCopyAppleProvidedContentStep
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionAppThinningStep
+2026-12-30 11:35:22 +0000 [MT] Skipping step: IDEDistributionAppThinningStep because it said so
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionArchThinningStep
+2026-12-30 11:35:22 +0000 [MT] Archs to thin for item /Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app are []
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionODRStep
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionStripXattrsStep
+2026-12-30 11:35:22 +0000 [MT] Skipping stripping extended attributes because the codesign step will strip them.
+2026-12-30 11:35:22 +0000 [MT] Processing step: IDEDistributionCodesignStep
+2026-12-30 11:35:22 +0000 [MT] Entitlements for <IDEDistributionItem: 0xcac329c20; bundleID='app.readcrew.ios', path='<DVTFilePath:0xcac1b97a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xcac329bc0; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "aps-environment" = production;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" =     (
+        "applinks:readcrew.app",
+        "webcredentials:readcrew.app"
+    );
+}', teamID='(null)', identifier='app.readcrew.ios', executablePath='<DVTFilePath:0xcac3286c0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app/Readcrew'>', hardenedRuntime='0'>'>: {
+    "application-identifier" = "ZBZG88P8SR.app.readcrew.ios";
+    "aps-environment" = production;
+    "beta-reports-active" = 1;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" =     (
+        "applinks:readcrew.app",
+        "webcredentials:readcrew.app"
+    );
+    "com.apple.developer.team-identifier" = ZBZG88P8SR;
+    "get-task-allow" = 0;
+}
+2026-12-30 11:35:22 +0000 [MT] Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-12-30 11:35:22 +0000 [MT] Entitlements for <IDEDistributionItem: 0xcac329c20; bundleID='app.readcrew.ios', path='<DVTFilePath:0xcac1b97a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xcac329bc0; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "aps-environment" = production;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" =     (
+        "applinks:readcrew.app",
+        "webcredentials:readcrew.app"
+    );
+}', teamID='(null)', identifier='app.readcrew.ios', executablePath='<DVTFilePath:0xcac3286c0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app/Readcrew'>', hardenedRuntime='0'>'> are: {
+    "application-identifier" = "ZBZG88P8SR.app.readcrew.ios";
+    "aps-environment" = production;
+    "beta-reports-active" = 1;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" =     (
+        "applinks:readcrew.app",
+        "webcredentials:readcrew.app"
+    );
+    "com.apple.developer.team-identifier" = ZBZG88P8SR;
+    "get-task-allow" = 0;
+}
+2026-12-30 11:35:22 +0000 [MT] Writing entitlements for <IDEDistributionItem: 0xcac329c20; bundleID='app.readcrew.ios', path='<DVTFilePath:0xcac1b97a0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xcac329bc0; isSigned='1', isAdHocSigned='1', signingCertificate='(null)', entitlements='{
+    "aps-environment" = production;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" =     (
+        "applinks:readcrew.app",
+        "webcredentials:readcrew.app"
+    );
+}', teamID='(null)', identifier='app.readcrew.ios', executablePath='<DVTFilePath:0xcac3286c0:'/Users/runner/work/_temp/Readcrew.xcarchive/Products/Applications/Readcrew.app/Readcrew'>', hardenedRuntime='0'>'> to: /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/entitlements~~~DRko1s
+2026-12-30 11:35:22 +0000 [MT] invoking codesign: <NSConcreteTask: 0xcabd47390; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    "-",
+    "--signature-size",
+    16000,
+    "--entitlements",
+    "/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/entitlements~~~DRko1s",
+    "--requirements",
+    "=designated => anchor apple generic and identifier \"app.readcrew.ios\" and certificate leaf[subject.CN] = \"Apple Distribution: RAMIS ACIKSOZ (ZBZG88P8SR)\" and certificate 1[field.1.2.840.113635.100.6.2.1] /* exists */",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--omit-adhoc-flag",
+    "--team-identifier",
+    ZBZG88P8SR,
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root/Payload/Readcrew.app"
+)'>
+2026-12-30 11:35:22 +0000 [MT] codesign output: /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root/Payload/Readcrew.app: replacing existing signature
+/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root/Payload/Readcrew.app: signed app bundle with Mach-O thin (arm64) [app.readcrew.ios]
+2026-12-30 11:35:22 +0000 [MT] Remote code signing '/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root/Payload/Readcrew.app' with signature slices '[<DVTCodeSignatureSlice: 0xcac3bf2d0; architecture='arm64', cmsDigest='<DVTCodeSignatureHash: 0xcabd4a120; digestAlgorithmDescription='sha256', cdHashHexEncoded='87ad1be2540858538d5f88aae684a12b19ca8353eeb506de0b31dc87c3cc90ee'>', codeSignatureHashes='{(
+    <DVTCodeSignatureHash: 0xcabd4a0e0; digestAlgorithmDescription='sha256', cdHashHexEncoded='87ad1be2540858538d5f88aae684a12b19ca8353eeb506de0b31dc87c3cc90ee'>
+)}', cmsHexEncoded=''>]' and configuration 'RemoteSigningToolConfiguration(path: <DVTFilePath:0xcabcf63a0:'/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root/Payload/Readcrew.app'>, signingCertificate: <DVTSigningCertificate: 0xcadbe8900; name='Apple Distribution: RAMIS ACIKSOZ (ZBZG88P8SR)', hash='49F367965E70E26A8105DBECDC2B4E213FF9500F', serialNumber='4E563EA2212155064084670B7EC43E83', certificateKinds='(
+    "1.2.840.113635.100.6.1.7",
+    "1.2.840.113635.100.6.1.4"
+), issueDate='2026-12-23 13:45:43 +0000''>, session: DVTServicesTeamBasedSession <issuer: 75e055ef-4848-46c3-967c-7b10b8070405; key identifier: 3PPZUPZCW7>, team: <DVTPortalTeam: 0xcab804b00; name='RAMIS ACIKSOZ', teamID='ZBZG88P8SR', type='Individual', memberships='(
+    "<DVTPortalMembership: 0xcac3bf780; programs='{(\n    <DVTPortalProgram: 0xcabc79c70; <DVTPortalProgram: 0xcabc79c70; identifier='Xcode.Portal.Program.iOS'>>\n)}'>",
+    "<DVTPortalMembership: 0xcac3bf690; programs='{(\n    <DVTPortalProgram: 0xcabc79a40; <DVTPortalProgram: 0xcabc79a40; identifier='Xcode.Portal.Program.Mac'>>\n)}'>"
+)'>, codeResourcesDictionary: [AnyHashable("files2"): {
+    "AppAuth_AppAuth.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x6fdaf144 a05b5173 e6768ff8 c1483358 ... 93207c87 20449543 };
+    };
+    "AppAuth_AppAuth.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x5ade962f aaea1edd bbdd06c4 cf8a872c ... 0136004d 378e1ced };
+    };
+    "AppAuth_AppAuth.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x57c29f4b 787bf801 317def72 bcae217f ... 058d1828 1d2e8e4f };
+    };
+    "AppAuth_AppAuth.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "AppAuth_AppAuth.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0x5ace8e14 3daa502c d1e2a755 c7198415 ... 4a0db8c3 11a065d5 };
+    };
+    "AppAuth_AppAuth.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "AppAuth_AppAuthCore.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x21137e03 9f1e768c c91bb871 958cef13 ... 23bbf50f c255e53e };
+    };
+    "AppAuth_AppAuthCore.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x5ade962f aaea1edd bbdd06c4 cf8a872c ... 0136004d 378e1ced };
+    };
+    "AppAuth_AppAuthCore.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0xb7eec32a 0f3ef71b 5155b52f f3abb589 ... b2354766 d4a0f374 };
+    };
+    "AppAuth_AppAuthCore.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "AppAuth_AppAuthCore.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0x5ace8e14 3daa502c d1e2a755 c7198415 ... 4a0db8c3 11a065d5 };
+    };
+    "AppAuth_AppAuthCore.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "AppIcon60x60@2x.png" =     {
+        hash2 = {length = 32, bytes = 0x5d3dfd62 d93bf9f4 1458151d 9aa61961 ... 252852ae cdecbc18 };
+    };
+    "AppIcon76x76@2x~ipad.png" =     {
+        hash2 = {length = 32, bytes = 0x6d074fa9 4cb0c15f 4d685627 943a4c8c ... 07670e97 986bd500 };
+    };
+    "Assets.car" =     {
+        hash2 = {length = 32, bytes = 0x6949251b 7607e12b 81be0eb6 624ecc28 ... 2b0361a2 6c59bb42 };
+    };
+    "Firebase_FirebaseCore.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0xa02558f3 0dee4146 77b7bc7b 4cc7c8fb ... e3b31cfb f0863858 };
+    };
+    "Firebase_FirebaseCore.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x11e31f5f 6b60e80e bd590154 9fce5043 ... 945000b4 05306c3f };
+    };
+    "Firebase_FirebaseCore.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x377bfba6 182d582f 6a7a9ffc 5ed4963d ... ab722bef a9541205 };
+    };
+    "Firebase_FirebaseCore.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "Firebase_FirebaseCore.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xb7129cb7 2779ffac bb59bada d9863734 ... c1d3e1b0 3adfd248 };
+    };
+    "Firebase_FirebaseCore.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "Firebase_FirebaseCoreInternal.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x9bc4a15d 85717254 5cfa04e4 a227bdfd ... f50ef8ba c0e5087a };
+    };
+    "Firebase_FirebaseCoreInternal.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x5b7fe979 423dede3 e08afc29 a42f00f6 ... 97742358 63eed3ef };
+    };
+    "Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0xb3af6425 70f8f96c af1d87b1 4157329f ... ef52aae1 d831900d };
+    };
+    "Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xed756301 81f51959 8b0fa268 03cd4f76 ... a52a2964 9f01f7fa };
+    };
+    "Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "Firebase_FirebaseInstallations.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0xcb0888e2 46cdff95 9932493e b0a5da56 ... f7e1e4c0 18c4f362 };
+    };
+    "Firebase_FirebaseInstallations.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0xcfbb3c4f 76a66d53 698bae91 f7110c00 ... 32592909 bc010e51 };
+    };
+    "Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0xcde16115 2e5ee3a1 40748a68 23a94f4d ... c7938398 c623e1c4 };
+    };
+    "Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xcbcd2cf1 2aa96c30 21d2dd16 6a8e95fc ... 4d9ff64a 4fc4e190 };
+    };
+    "Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "Firebase_FirebaseMessaging.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0xdbfb063b 8c3c37ea 3bd1a7a2 c8fccefe ... e6cdeb46 b2fd1095 };
+    };
+    "Firebase_FirebaseMessaging.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x98762096 372ac27f 5e888c73 72d512f0 ... 070f4cde 1a72a071 };
+    };
+    "Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0xc0ba2577 7606c7b0 7cca912e 5e0540b1 ... 509f7a1d ea1b1726 };
+    };
+    "Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0x4773781a 501f3219 45a2873c 045ea940 ... a9360bc1 664d421d };
+    };
+    "Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GTMAppAuth_GTMAppAuth.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0xe154e1c7 9b54cae1 c5b8e19e 9a6d50e9 ... 249ac305 d054aea2 };
+    };
+    "GTMAppAuth_GTMAppAuth.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x5a9b8fc0 cddb1020 1bb47cc2 804b3f00 ... fc4eb54e d46e1084 };
+    };
+    "GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x46817b7a 14c9c7f4 0f19c3d1 ab5bbbe3 ... 3cff106e c52706a9 };
+    };
+    "GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0x31bee572 354fcfaa e00a1895 192f267d ... c9f06eba 8dc35e61 };
+    };
+    "GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x67ea679c 259c2df5 9560264a 551c8d62 ... 7cd90edd ce9f5e3a };
+    };
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x3e4a93cb e86acef7 dd7e063a 28c84999 ... 37c1e8b0 e1b54686 };
+    };
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x8a6750a6 8cb9a41c 29f8c626 587004b4 ... 98e15369 f4c33c33 };
+    };
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xe4f447d1 0e2a1ab5 8354ba58 af349230 ... 4195f9d7 08bd9462 };
+    };
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GoogleDataTransport_GoogleDataTransport.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x2b7e20db d1f95c6b e4cdbc6c db98601a ... 7fed9a25 ff16f474 };
+    };
+    "GoogleDataTransport_GoogleDataTransport.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0xcfbb3c4f 76a66d53 698bae91 f7110c00 ... 32592909 bc010e51 };
+    };
+    "GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x4a314486 be2a7cbf 280da6a4 56eaf5a0 ... b6406275 e34aa593 };
+    };
+    "GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xcbcd2cf1 2aa96c30 21d2dd16 6a8e95fc ... 4d9ff64a 4fc4e190 };
+    };
+    "GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GoogleService-Info.plist" =     {
+        hash2 = {length = 32, bytes = 0xa0c7116d c6bd61f0 f0e16c78 fb7a79ea ... 8bd657a9 4b55fb40 };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x14c3ed9c b682e128 c9c73069 d84714e9 ... 12eba5a1 d1f2c114 };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x93009728 53096f7d 570d6c4a 4bf7152a ... d3b4c6b5 dfaddfd0 };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/Roboto-Bold.ttf" =     {
+        hash2 = {length = 32, bytes = 0x594d74a4 9e307be7 cc9e1ee5 f1023684 ... ee590391 e1ad5a5a };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x3b0c887c 7f73ce70 1fdfe880 40025f5c ... c8358630 6a90ceab };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xa0f6fe44 50c3b89c 29c5248c 520ddaec ... 7a5dd870 02c937dd };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ar.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xb2cf9e8d 9fc8ad0f 9610b3e5 4ef0b8b4 ... 6094b220 5abe8c72 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ca.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x33e88ff5 00dc3db2 462e2ac9 33c11c28 ... d62ac446 10ad61aa };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/cs.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x51da0862 4c2a79de 47c81683 b29e8a13 ... e1a77a67 f6be3544 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/da.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xe8261b96 46d8ea89 f7bf7a61 a73aedce ... bdfe8cc7 e04db7da };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/de.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x16cd413d f1ab77e5 09df76f8 73a5a687 ... d934c5ab 3377c228 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/el.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x9cc0c134 9cf665fc 773330d3 1a2628f6 ... 034a5667 f8f0fabc };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/en.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xc726a39c 382e3f1a 7c1f58ec f470f812 ... f7c0c3aa 0ec648c2 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/en_GB.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xa2bd782a 051b1a0b 3c437ec6 a31e9bf7 ... a0eb4a63 99ad1ac2 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/es.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x501e44c4 f3bb9c05 b13297c6 0240fd0e ... 198208dc b9421ca6 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/es_MX.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x84d327c7 197b7e54 9a1e9e8d 8bb3e1cb ... 3dde0a47 395af634 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/fi.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x0e99f31a 89ead8cc 0fc72ad6 abdcc84a ... 1a889b37 39da773b };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/fr.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xb5513877 acf2d79c 8f0eaff7 fcde4aa1 ... 112602fd 443777ba };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/fr_CA.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xf71092cf 3fdba7e3 e03d0d99 748378b1 ... ddd24c39 922b086e };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/google.png" =     {
+        hash2 = {length = 32, bytes = 0x219ee3a5 0646a71b 395fb607 60ecddf3 ... d84cb19a c0dd3ba0 };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/google@2x.png" =     {
+        hash2 = {length = 32, bytes = 0xed44c6a2 db6e4910 31473a36 b7840eb7 ... f3709e1f 117b48b2 };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/google@3x.png" =     {
+        hash2 = {length = 32, bytes = 0xa5856351 a06cac00 0831e40c c6426d72 ... c5de29c4 c4ad4bfc };
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/he.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x2ad07516 65fa6100 761107c4 0a08df04 ... 42e3eec4 567a60b0 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/hi.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xdd41d727 36ab5f4a 97d09ddb 14c4800e ... 0c5ffab9 6a62461e };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/hr.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x240fb299 8ce9e3a7 96a97906 fc6f960a ... cae914fa ed0a5bfe };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/hu.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x1a8445f9 9c68fbb0 5f3714f8 0f70ed08 ... 12b4516f 07d89e4f };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/id.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x3f246fe3 732f813c 93a04952 365102a9 ... 19531398 588b2bf9 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/it.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x4edc697c fa93600e 8b6904d8 72284035 ... a97cecb6 42f633c8 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ja.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x864dce62 3eb1a99b eea7e72a 1db90086 ... 1f780b20 89381114 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ko.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x021a8299 45c7e477 b6e89a7c d9da683f ... 839baf50 ef7ac013 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ms.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xcb6c1148 0bf45c4b 99ac1c2d cfdb67a5 ... 4fb3e961 357b5c93 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/nb.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x02a0ce46 13ef0c23 ec3f161d 59d5c493 ... 3180a11a 42caeab0 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/nl.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x49051865 c00640ed ed4c359b 1e820e11 ... 91f9397d 37ab5e0d };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/pl.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xcc1ef445 2fcc98ac beed2295 0bd7f0a2 ... 8fdbb600 ed38e55d };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/pt.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x8789b92e 1a14c1fd 45f26619 273c573d ... 80a5870b aaebccee };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/pt_BR.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x8789b92e 1a14c1fd 45f26619 273c573d ... 80a5870b aaebccee };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/pt_PT.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x56004feb b8c697df c2844b49 3b2d1fda ... 57dd50b4 34600e99 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ro.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xaf87451f 0d584649 dc36d5bd 174adbf3 ... 2f7dd86e 2262e3dd };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ru.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x1d379702 a951ecf9 8843d957 092a8c4a ... 643e3b77 755dc5dc };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/sk.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x3ff72286 5a3c2e61 0d9b84cb 055d9363 ... eb819368 d41d5dac };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/sv.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x101e93a9 c6ce8a01 e7a86337 aa212f68 ... 179fef26 1861431e };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/th.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xf3b0083f 38b72610 9db921a7 904a98de ... 8480c544 7a3c4fc7 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/tr.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x0d49eb54 2849a6b7 c689a725 62f7204c ... 0743520d 9bab80d2 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/uk.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x261c6ee8 1d9ffeb3 2feefaa9 e2bf490c ... 95b4a333 e2c7aeef };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/vi.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x5dd81023 a8de776c 88096b79 2e073636 ... 219bbbdd 88398fe0 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/zh_CN.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0x52744341 27f77096 3d92af87 00a2b838 ... 4ff2a517 fb81d677 };
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/zh_TW.lproj/GoogleSignIn.strings" =     {
+        hash2 = {length = 32, bytes = 0xf0af4ba5 c0339e86 0cb1b938 679f8f4c ... cfbb239a b13bb7e5 };
+        optional = 1;
+    };
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x65b71310 d4cc0050 bb2ee85e b6ef6552 ... aac2ce7c 1934679d };
+    };
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x1377ecce dff8f832 0f78040e 9c9d3e17 ... f0ef17be 44197c7a };
+    };
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0xfefb4e69 57236746 6db481d7 3a402ff1 ... 196a365c ade0bb6e };
+    };
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xc7e41b12 fba1b5ef 0f8355d6 7c49134d ... 378d8e9d 73b99b1c };
+    };
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x77174ee8 dc0f86e8 23f3b65b 3ee02553 ... 807f5169 084331ba };
+    };
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0xb08273d6 87379394 792f71c9 4c108361 ... 058980f4 44cfb3d4 };
+    };
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x20bdb05d 55442c4b aa78ef2e bf63f6f8 ... 2f8d8f01 f7e54f32 };
+    };
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0x7b2183f8 eaadac6f 0bfdedc9 86528356 ... 87b23eec a4e84d24 };
+    };
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x9208d644 788b3e5e d56daa17 c62325d3 ... 0ac7c15d c554b09f };
+    };
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x1377ecce dff8f832 0f78040e 9c9d3e17 ... f0ef17be 44197c7a };
+    };
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x67a689a7 e5173994 17f1a2f5 aa529fce ... d020f2de 21a2000c };
+    };
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xc7e41b12 fba1b5ef 0f8355d6 7c49134d ... 378d8e9d 73b99b1c };
+    };
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x538941d9 7ad807d9 b3b1e51a bec94201 ... 5e1aa32a 775f324f };
+    };
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x1377ecce dff8f832 0f78040e 9c9d3e17 ... f0ef17be 44197c7a };
+    };
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x399e5ab3 5203d192 fd4536f3 259bea7d ... dc0fd35a 95442cec };
+    };
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xc7e41b12 fba1b5ef 0f8355d6 7c49134d ... 378d8e9d 73b99b1c };
+    };
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GoogleUtilities_GoogleUtilities-Network.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0xdd52df0d 78cf2f8d a0c378f1 376aeb03 ... 600e97c6 3f6cfba0 };
+    };
+    "GoogleUtilities_GoogleUtilities-Network.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x0ac00a0b 7eff0079 dce252e2 9ab41d71 ... a110cef5 c62970e1 };
+    };
+    "GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0xc7284f0c 5ebe7dfe 29bf1d2e 5510f1a3 ... 3a798a89 a8641f8f };
+    };
+    "GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0x52bfd7a9 ef489970 7c024843 ad99f3f5 ... 9138ee90 7857e60d };
+    };
+    "GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x2bd2879f ec63b90d 306fdaa6 74f28f8d ... 709bdb2d 362f7e77 };
+    };
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x1377ecce dff8f832 0f78040e 9c9d3e17 ... f0ef17be 44197c7a };
+    };
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0xa4a9be2c 09e866b1 466a8767 623b7bf4 ... 38f9f696 f4f43992 };
+    };
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xc7e41b12 fba1b5ef 0f8355d6 7c49134d ... 378d8e9d 73b99b1c };
+    };
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x015fe713 da87f483 cf5c222c cb2b8f8e ... cdb652b0 d721a66b };
+    };
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0xfac507c5 10aba788 4e805fb5 feff1a8a ... 927a2bdf aa7130b4 };
+    };
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x9315b028 95f87b15 2cd8008d e67a76f8 ... 4ac96c8a 90a5bd8d };
+    };
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0x706f4d3e 424f7fd0 60d340aa 26e2a0d2 ... 72f49622 1cea1524 };
+    };
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0xa331d518 64743ebe 4e00dd22 360b4a53 ... 4094e60a 36959a12 };
+    };
+    "Promises_FBLPromises.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0xb1704aa6 88774a6a ed3d4bc1 1ee65725 ... 55d5bed3 97bbeac2 };
+    };
+    "Promises_FBLPromises.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x74b0cd72 fc23c1ef 302f22ee 2753f618 ... d0632b52 4fb8acea };
+    };
+    "Promises_FBLPromises.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x3d7f644c ddab8594 f68b1ec9 8adc713c ... e830e19c fbb6a9de };
+    };
+    "Promises_FBLPromises.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "Promises_FBLPromises.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0x6a244cf0 dd79f5f4 17a5e262 f2e44970 ... 09f3052b 8568a103 };
+    };
+    "Promises_FBLPromises.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "en.lproj/InfoPlist.strings" =     {
+        hash2 = {length = 32, bytes = 0x28b56742 6c6cfbda 16a6bbda 66cc4efb ... 19e985ae 0e8be0c0 };
+        optional = 1;
+    };
+    "nanopb_nanopb.bundle/Info.plist" =     {
+        hash2 = {length = 32, bytes = 0x0e2c1ff2 f55064d9 ec83a7ac cd81e8cb ... bd2c22b3 774e3ae1 };
+    };
+    "nanopb_nanopb.bundle/PrivacyInfo.xcprivacy" =     {
+        hash2 = {length = 32, bytes = 0x729ba3cb d0f458c7 8cd61edf 17350eda ... 64c8cb22 ccd21b54 };
+    };
+    "nanopb_nanopb.bundle/_CodeSignature/CodeDirectory" =     {
+        hash2 = {length = 32, bytes = 0x49415950 203fb677 1373edc8 3a5432d2 ... 3e0d93c9 b2abdace };
+    };
+    "nanopb_nanopb.bundle/_CodeSignature/CodeRequirements" =     {
+        hash2 = {length = 32, bytes = 0x98792090 4eab650e 75788c05 4aa0b052 ... f8d237a6 1743f986 };
+    };
+    "nanopb_nanopb.bundle/_CodeSignature/CodeResources" =     {
+        hash2 = {length = 32, bytes = 0xd0b2e941 bbe53ea9 ee75ab95 3f413e3c ... e7ac6518 4d5dfa0b };
+    };
+    "nanopb_nanopb.bundle/_CodeSignature/CodeSignature" =     {
+        hash2 = {length = 32, bytes = 0xe3b0c442 98fc1c14 9afbf4c8 996fb924 ... a495991b 7852b855 };
+    };
+    "tr.lproj/InfoPlist.strings" =     {
+        hash2 = {length = 32, bytes = 0x8af0a5f8 bfd05c96 061217d1 72353d08 ... efc897f0 f599f4b2 };
+        optional = 1;
+    };
+}, AnyHashable("rules"): {
+    "^.*" = 1;
+    "^.*\\.lproj/" =     {
+        optional = 1;
+        weight = 1000;
+    };
+    "^.*\\.lproj/locversion.plist$" =     {
+        omit = 1;
+        weight = 1100;
+    };
+    "^Base\\.lproj/" =     {
+        weight = 1010;
+    };
+    "^version.plist$" = 1;
+}, AnyHashable("rules2"): {
+    ".*\\.dSYM($|/)" =     {
+        weight = 11;
+    };
+    "^(.*/)?\\.DS_Store$" =     {
+        omit = 1;
+        weight = 2000;
+    };
+    "^.*" = 1;
+    "^.*\\.lproj/" =     {
+        optional = 1;
+        weight = 1000;
+    };
+    "^.*\\.lproj/locversion.plist$" =     {
+        omit = 1;
+        weight = 1100;
+    };
+    "^Base\\.lproj/" =     {
+        weight = 1010;
+    };
+    "^Info\\.plist$" =     {
+        omit = 1;
+        weight = 20;
+    };
+    "^PkgInfo$" =     {
+        omit = 1;
+        weight = 20;
+    };
+    "^embedded\\.provisionprofile$" =     {
+        weight = 20;
+    };
+    "^version\\.plist$" =     {
+        weight = 20;
+    };
+}, AnyHashable("files"): {
+    "AppAuth_AppAuth.bundle/Info.plist" = {length = 20, bytes = 0xf1940bf3bae5f193e91d1044a164b673f4672cf3};
+    "AppAuth_AppAuth.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x3020d1a6d8b161f03ea802c15fd6f8bb1ab7af0a};
+    "AppAuth_AppAuth.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x5f0577fbe415426f1ca6bb24a924c22395a94848};
+    "AppAuth_AppAuth.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "AppAuth_AppAuth.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0xd4f9a4058c20141cfd134fa0b52a4f9dcacbbb7e};
+    "AppAuth_AppAuth.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "AppAuth_AppAuthCore.bundle/Info.plist" = {length = 20, bytes = 0x89f29b70df0b7d1cade74c3c4692d9529e108cb5};
+    "AppAuth_AppAuthCore.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x3020d1a6d8b161f03ea802c15fd6f8bb1ab7af0a};
+    "AppAuth_AppAuthCore.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0xaf0e009ae0b865394f2226fd4d6a3d05baa7fa83};
+    "AppAuth_AppAuthCore.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "AppAuth_AppAuthCore.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0xd4f9a4058c20141cfd134fa0b52a4f9dcacbbb7e};
+    "AppAuth_AppAuthCore.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "AppIcon60x60@2x.png" = {length = 20, bytes = 0x7aa1814e760f626667c68130265dc5da94a4e545};
+    "AppIcon76x76@2x~ipad.png" = {length = 20, bytes = 0x520c44e69c0f6943178deb6897f6fc4dc170455b};
+    "Assets.car" = {length = 20, bytes = 0xf5411c30f391d98a4d86223721e838eebb2ed069};
+    "Firebase_FirebaseCore.bundle/Info.plist" = {length = 20, bytes = 0x75b79ad34f8f035e201c26847160bf30fddf03aa};
+    "Firebase_FirebaseCore.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0xb1ad8e84596a742232cfda15edf51d0ca5b314bd};
+    "Firebase_FirebaseCore.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0xcf7dcb1f59f8b65261b2e8abddd85097e5d60790};
+    "Firebase_FirebaseCore.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "Firebase_FirebaseCore.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0x1e6686f898cedb4af6d876bf55b2ade30d61481e};
+    "Firebase_FirebaseCore.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "Firebase_FirebaseCoreInternal.bundle/Info.plist" = {length = 20, bytes = 0x9fba1c58756d39465547da8b3bc6c06d61371524};
+    "Firebase_FirebaseCoreInternal.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x89fa1386ba9b6eaa0b1b8ca302bb8c41169fd03c};
+    "Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x11f475548dcd3f0e2ef841683ddae638fd1325d2};
+    "Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0xce127568743886d1df568ca8ac21856a0cf423c6};
+    "Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "Firebase_FirebaseInstallations.bundle/Info.plist" = {length = 20, bytes = 0xfccdac8b2e8416314dd3f6b15acc97a922ec8c40};
+    "Firebase_FirebaseInstallations.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x59741426bef978c4608959cb1b27fc1abdee2d45};
+    "Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x11ca66f25f317ccab9e648aa2de5fc0da89ef609};
+    "Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0xca35b3ad86eba48565f109bd4e3bb9520bf7c483};
+    "Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "Firebase_FirebaseMessaging.bundle/Info.plist" = {length = 20, bytes = 0x43c58d202b2a55d9294c8e57b0d900dcb313be85};
+    "Firebase_FirebaseMessaging.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x830bf636c3bfeacee293a3f1e9e4d34ef69c58de};
+    "Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x74bb017113f5d5543f7bd3da39e3324952a35d2f};
+    "Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0xa7ebba65f7f330bcf2438c1403d75e6b80ef23ab};
+    "Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GTMAppAuth_GTMAppAuth.bundle/Info.plist" = {length = 20, bytes = 0x866bfd987aadf877acf0e960de0174dac93064f7};
+    "GTMAppAuth_GTMAppAuth.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x00bd5d87972d39b5c18e806269b489f3a3371d0b};
+    "GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0xd758c28cfe9d65fcd65970853fcfad86b98b14a0};
+    "GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0x94a20ec3579b98dad756573980b6d3d3d510889a};
+    "GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/Info.plist" = {length = 20, bytes = 0xa95b05e3fc8f99745ff188150f228b212ddab366};
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x1aa780324c1b70d41e1b42b8a90850876bc7847a};
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0xe934d3b79f15706deef5e4906cae728192d0df41};
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0x1241e9739a069763ef83450e27a2766ea5061499};
+    "GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GoogleDataTransport_GoogleDataTransport.bundle/Info.plist" = {length = 20, bytes = 0x92b92709cdbbcd1112d49751075cdc0ae365e792};
+    "GoogleDataTransport_GoogleDataTransport.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x59741426bef978c4608959cb1b27fc1abdee2d45};
+    "GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x4c322b04fb21b8e4cd959ddcd58523920aa327a2};
+    "GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0xca35b3ad86eba48565f109bd4e3bb9520bf7c483};
+    "GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GoogleService-Info.plist" = {length = 20, bytes = 0x051a014e177e9a297ee4b25af2c7d44c9785d9c4};
+    "GoogleSignIn_GoogleSignIn.bundle/Info.plist" = {length = 20, bytes = 0xb886fdf659a3f873aec8a6df9714eefd02dce1a3};
+    "GoogleSignIn_GoogleSignIn.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x0699f87224b541f74319573b4b6eeafa8d085043};
+    "GoogleSignIn_GoogleSignIn.bundle/Roboto-Bold.ttf" = {length = 20, bytes = 0x47327df0f35e7cd7c8645874897a7449697544ae};
+    "GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x67b4ec53ff5e8966f5d8867d73227afa457b3b7d};
+    "GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0x59c9b6430e581efe1168a1f550d8e287a634f0d5};
+    "GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GoogleSignIn_GoogleSignIn.bundle/ar.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xd54e11335e2f4a49c1e6e3d11f06c17f63f72fd9};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ca.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x196152b5b0734aca3347c9dd9e59c2196ad58081};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/cs.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xae429dd9ad566e1b29175dae8fb8db35ac5d72cc};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/da.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x087f2ee238b4a61ea0d255a6c059a3b967878dc4};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/de.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x87d286061cfa181c0ddd4f2f6be6610d505b12c9};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/el.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x49ad43cc5be67beade8ea16344687447c5af8b65};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/en.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x69b862dc1539fd959a50c2a59ed5a51d6a86a5f9};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/en_GB.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x88c3bda39e4cb0f91967331fab1690468844204b};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/es.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x33afaf0abb4e443c4349845f0acd0441afcd17b1};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/es_MX.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xaceb1b40635164a90e056e0785f4014d6c044322};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/fi.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x8167f2342aa1777d18dbee36a08b8bfc75a67338};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/fr.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xb9ace29569624eb5ba32e00beae99f0bff09036c};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/fr_CA.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x12ccf79a5c27b9a109446abd2aec78af7ed206e4};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/google.png" = {length = 20, bytes = 0x5a23eab7a5cf1836de6437f3110b011f1655c7e7};
+    "GoogleSignIn_GoogleSignIn.bundle/google@2x.png" = {length = 20, bytes = 0x1ff41a38ffe5246089d09950197fa40c4c8faa58};
+    "GoogleSignIn_GoogleSignIn.bundle/google@3x.png" = {length = 20, bytes = 0xc8ca8fac6eb168d4ab31c8f5491b37446c18c7fb};
+    "GoogleSignIn_GoogleSignIn.bundle/he.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xba2da8693ebb93447c85ebf139a6113ef9019dc6};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/hi.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x919bebed725eae11cc33af4f9176e7bc1169d37a};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/hr.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x7f500285dcaaba0ca03072c393c813dc3722f892};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/hu.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x052a0d4c121fe245b1c092619378f82ea4f2b534};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/id.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x16b773ec4023a137c418baede3940ec5ece3cd76};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/it.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x8a9db64ce9470293dd2f44783a9fa9c7d9673ede};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ja.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xb17d1fb5d490cfd5aa757952098667d2d92d73fd};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ko.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x3177dcf49081b129a0c66277c5f329567b6f2df1};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ms.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x66398bc9d6f16902d2748046997e4b4105cc7e14};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/nb.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xf246c6fefcc2b29af15c404b5903e3b1962c9923};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/nl.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xfc237b087015c9aa2c7f86d755ce46c730b665b7};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/pl.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x201aec8bf4f798129971c7a37a0f9e2aef9e2c2f};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/pt.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x6b60abb61d31fa149d68418ce1802236a67160a8};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/pt_BR.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x6b60abb61d31fa149d68418ce1802236a67160a8};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/pt_PT.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x77dd19b22ced29c1fa813d0cd863614bd6ee74b8};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ro.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xc07e957f4f2c27c28a77efaa3d77ad697b524848};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/ru.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x7733cd20a307e79d59b0bd6d7f1db9423ee0d9fb};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/sk.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x96da5f1d20823e93b76d004fe7a8e3b7debe77dd};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/sv.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xeb375ab1e01634bdc283333aae189ebe47982c16};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/th.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x8d5553c0d906001c5014cf21f5a3d12757d2d8f9};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/tr.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xe1de69bc21724e90c163fa3edd1b3127ccea2dd2};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/uk.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0xec06cb0118a884a7ead0a2a90cea17271ab72f7f};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/vi.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x4136ea65593a90d237d7a8054247605ee3a7429c};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/zh_CN.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x49fd2b4f4b3580b9e3dac0270254f2087e2f6cfd};
+        optional = 1;
+    };
+    "GoogleSignIn_GoogleSignIn.bundle/zh_TW.lproj/GoogleSignIn.strings" =     {
+        hash = {length = 20, bytes = 0x942e66e5f93a81db50b73f06a61182ff768f6a05};
+        optional = 1;
+    };
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/Info.plist" = {length = 20, bytes = 0xafaa1abd3c8f0a9d643197b826c70eab75d7ca22};
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0xea20654845b3ac3eb3a2e1f1e0da9e0e18ca4864};
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x23157e0e270818ed6b97b244ed9026bbaf28e7fc};
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0x78528042cf2bbd8321bb602d7ad55b2670d6c0bb};
+    "GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/Info.plist" = {length = 20, bytes = 0x9d57749903016971386efd0c5fab293795651624};
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0xe9110a6c9eb555e246c445607c282a0335967c0e};
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x9bd9f6495b666799025aaeee0f2c30f582ac41ab};
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0xbb8a153a6747d1a72ad9454fda0b615524e39863};
+    "GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/Info.plist" = {length = 20, bytes = 0xd07966df398ed7041b7d8ad5154995ba4a433aaf};
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0xea20654845b3ac3eb3a2e1f1e0da9e0e18ca4864};
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x3d91e47bc57f6b0e298bb7c87b21195d4950681a};
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0x78528042cf2bbd8321bb602d7ad55b2670d6c0bb};
+    "GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/Info.plist" = {length = 20, bytes = 0x72f730309c4b0aeb3913539b5dadba053123d3b4};
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0xea20654845b3ac3eb3a2e1f1e0da9e0e18ca4864};
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x9de708b54cfaed9a74130a2fc2d349bfa15a874c};
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0x78528042cf2bbd8321bb602d7ad55b2670d6c0bb};
+    "GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GoogleUtilities_GoogleUtilities-Network.bundle/Info.plist" = {length = 20, bytes = 0xa0e7ef6ce2ac725151f77bc4a547269df26e7e4e};
+    "GoogleUtilities_GoogleUtilities-Network.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x2531984134a4b89eee19f0f549f8d04eade78329};
+    "GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x42c5b63029913f53d170f3ffa8bc764fa249d8e0};
+    "GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0xe735eaebee807fa5ab94fdf1ba48707d76b1c1ee};
+    "GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/Info.plist" = {length = 20, bytes = 0xcea892975416f003099665aa1a93638210096920};
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0xea20654845b3ac3eb3a2e1f1e0da9e0e18ca4864};
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0xe2e2bae95b049b794bec074e1ea06aad360432f4};
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0x78528042cf2bbd8321bb602d7ad55b2670d6c0bb};
+    "GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/Info.plist" = {length = 20, bytes = 0x34d16aa2157ef59f3306af008e3caa7f6ac78e7f};
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x83b32ef44e72420af8c63e65bb85e8b37b8ca6d4};
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0x74cc9205c989e59bcc74be9b1dcb92ac905bdb6e};
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0xecb65a976bd5cdd6d5e7873554513d574c86ec87};
+    "GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "Info.plist" = {length = 20, bytes = 0xa5b0c1dc31ce68c9434371d44f05c2e9dcf7858c};
+    PkgInfo = {length = 20, bytes = 0x9f9eea0cfe2d65f2c3d6b092e375b40782d08f31};
+    "PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x3869781fb9f2f77832cf5155ced69523e1eb1edf};
+    "Promises_FBLPromises.bundle/Info.plist" = {length = 20, bytes = 0x278bebdfa95a1fa07150eeaa76dca28b6e8491d7};
+    "Promises_FBLPromises.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x65a8e7bc4b3f318452dd7e133cb0210568bc99ce};
+    "Promises_FBLPromises.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0xe4beee53d405b236da9f65437dc4816871cfa8b0};
+    "Promises_FBLPromises.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "Promises_FBLPromises.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0xb637cf40bf903f78e1cf5c18e85f66351b54ec76};
+    "Promises_FBLPromises.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "en.lproj/InfoPlist.strings" =     {
+        hash = {length = 20, bytes = 0xce7cf738844dae87a4982ad62e8feb500b64f670};
+        optional = 1;
+    };
+    "nanopb_nanopb.bundle/Info.plist" = {length = 20, bytes = 0x563c156791365a752ba13d7484c3aa6962c3bea3};
+    "nanopb_nanopb.bundle/PrivacyInfo.xcprivacy" = {length = 20, bytes = 0x298e657f00b64efb20163e30b7b8643266a29dbb};
+    "nanopb_nanopb.bundle/_CodeSignature/CodeDirectory" = {length = 20, bytes = 0xe62c4ecb735f085be6449d291a26b85be46d4824};
+    "nanopb_nanopb.bundle/_CodeSignature/CodeRequirements" = {length = 20, bytes = 0x3a75f6db058529148e14dd7ea1b4729cc09ec973};
+    "nanopb_nanopb.bundle/_CodeSignature/CodeResources" = {length = 20, bytes = 0x89e4b37645c5ff5afb25f02184e951c20922a449};
+    "nanopb_nanopb.bundle/_CodeSignature/CodeSignature" = {length = 20, bytes = 0xda39a3ee5e6b4b0d3255bfef95601890afd80709};
+    "tr.lproj/InfoPlist.strings" =     {
+        hash = {length = 20, bytes = 0x1c159ddbd01bd79fb330f8443633a2faadee860d};
+        optional = 1;
+    };
+}], enableSignatureValidation: true, logAspect: <DVTLogAspect:0xcabcf6460:IDEDistributionPipeline:level=verbose(3):effective-level=verbose(3)>)'
+2026-12-30 11:35:22 +0000 [MT] Sending request 01F3911A-BC25-4A41-B8AB-CD6C55F8C2E2 to <https://appstoreconnect.apple.com/xcbuild/v1/certificates> for session DVTServicesTeamBasedSession <issuer: 75e055ef-4848-46c3-967c-7b10b8070405; key identifier: 3PPZUPZCW7>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    Authorization = "Bearer [gizlendi]";
+    "Content-Length" = 113;
+    "Content-Type" = "application/vnd.api+json";
+    "User-Agent" = Xcode;
+    "X-HTTP-Method-Override" = GET;
+    "X-Xcode-Version" = "26.6 (17F113)";
+}
+
+Payload:
+{"urlEncodedQueryParams":"teamId=ZBZG88P8SR&filter%5BserialNumber%5D=4E563EA2212155064084670B7EC43E83&limit=200"}
+2026-12-30 11:35:23 +0000 [MT] Received response for 01F3911A-BC25-4A41-B8AB-CD6C55F8C2E2 @ <https://appstoreconnect.apple.com/xcbuild/v1/certificates>. Code = 0
+2026-12-30 11:35:23 +0000 [MT] Response payload: {
+  "data" : [ {
+    "type" : "certificates",
+    "id" : "MT8VLYZDZQ",
+    "attributes" : {
+      "requesterEmail" : null,
+      "serialNumber" : "4E563EA2212155064084670B7EC43E83",
+      "certificateContent" : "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",
+      "displayName" : "RAMIS ACIKSOZ",
+      "requesterLastName" : null,
+      "csrContent" : null,
+      "machineName" : null,
+      "platform" : null,
+      "requesterFirstName" : "API Key: 10df96c7-54d1-4922-8808-0aa90c8cb9d54ddc1579-4a8a-48cf-9f8a-c5ce1d36c470",
+      "machineId" : null,
+      "name" : "Apple Distribution: RAMIS ACIKSOZ",
+      "responseId" : "dc23e555-c551-45fe-8408-b1cdccc19724",
+      "expirationDate" : "2027-12-23T13:45:42.000+00:00",
+      "certificateType" : "DISTRIBUTION_MANAGED"
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/certificates/MT8VLYZDZQ"
+    }
+  } ],
+  "links" : {
+    "self" : "https://developerservices2.apple.com:443/services/v1/certificates?filter%5BserialNumber%5D=4E563EA2212155064084670B7EC43E83&limit=200"
+  },
+  "meta" : {
+    "paging" : {
+      "total" : 1,
+      "limit" : 200
+    }
+  }
+}
+
+2026-12-30 11:35:23 +0000 [MT] Sending request BD92100C-6455-447A-BE7F-BC75A7A4EBCA to <https://appstoreconnect.apple.com/xcbuild/v1/batch> for session DVTServicesTeamBasedSession <issuer: 75e055ef-4848-46c3-967c-7b10b8070405; key identifier: 3PPZUPZCW7>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    Authorization = "Bearer [gizlendi]";
+    "Content-Length" = 488;
+    "Content-Type" = "application/vnd.api+json";
+    "User-Agent" = Xcode;
+    "X-Xcode-Version" = "26.6 (17F113)";
+}
+
+Payload:
+{"data":{"type":"batch","attributes":{"resourceVersion":"1","resourceList":[{"data":{"relationships":{"certificate":{"data":{"id":"MT8VLYZDZQ","type":"certificates"}},"bundleId":{"data":{"id":"9V7PQLPKYS","type":"bundleIds"}}},"type":"codeSignatures","attributes":{"cdHashSha256":"87AD1BE2540858538D5F88AAE684A12B19CA8353EEB506DE0B31DC87C3CC90EE","teamId":"ZBZG88P8SR","name":"0","digestHash":"87AD1BE2540858538D5F88AAE684A12B19CA8353EEB506DE0B31DC87C3CC90EE"}}}],"teamId":"ZBZG88P8SR"}}}
+2026-12-30 11:35:23 +0000 [MT] Received response for BD92100C-6455-447A-BE7F-BC75A7A4EBCA @ <https://appstoreconnect.apple.com/xcbuild/v1/batch>. Code = 0
+2026-12-30 11:35:23 +0000 [MT] Response payload: {
+  "data" : {
+    "type" : "batch",
+    "id" : "a218ffca-1824-438d-b99d-c83f04de0b7c",
+    "attributes" : {
+      "responseId" : "a218ffca-1824-438d-b99d-c83f04de0b7c",
+      "resourceList" : [ {
+        "type" : "codeSignatures",
+        "id" : "4b482c2f-bd8d-46d7-bea3-b46a7d53ebd7",
+        "attributes" : {
+          "digestHash" : "87AD1BE2540858538D5F88AAE684A12B19CA8353EEB506DE0B31DC87C3CC90EE",
+          "cdHashSha256" : "87AD1BE2540858538D5F88AAE684A12B19CA8353EEB506DE0B31DC87C3CC90EE",
+          "signature" : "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",
+          "name" : "0",
+          "responseId" : "a218ffca-1824-438d-b99d-c83f04de0b7c",
+          "cmsSignature" : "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",
+          "timestamp" : false
+        },
+        "relationships" : {
+          "bundleId" : {
+            "data" : {
+              "type" : "bundleIds",
+              "id" : "9V7PQLPKYS"
+            },
+            "links" : {
+              "self" : {
+                "href" : "https://developerservices2.apple.com:443/services/v1/codeSignatures/4b482c2f-bd8d-46d7-bea3-b46a7d53ebd7/relationships/bundleId"
+              },
+              "related" : {
+                "href" : "https://developerservices2.apple.com:443/services/v1/codeSignatures/4b482c2f-bd8d-46d7-bea3-b46a7d53ebd7/bundleId"
+              }
+            }
+          },
+          "certificate" : {
+            "data" : {
+              "type" : "certificates",
+              "id" : "MT8VLYZDZQ"
+            },
+            "links" : {
+              "self" : {
+                "href" : "https://developerservices2.apple.com:443/services/v1/codeSignatures/4b482c2f-bd8d-46d7-bea3-b46a7d53ebd7/relationships/certificate"
+              },
+              "related" : {
+                "href" : "https://developerservices2.apple.com:443/services/v1/codeSignatures/4b482c2f-bd8d-46d7-bea3-b46a7d53ebd7/certificate"
+              }
+            }
+          }
+        },
+        "links" : {
+          "self" : {
+            "href" : "https://developerservices2.apple.com:443/services/v1/codeSignatures/4b482c2f-bd8d-46d7-bea3-b46a7d53ebd7"
+          }
+        }
+      } ],
+      "resourceVersion" : "1"
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/batch/a218ffca-1824-438d-b99d-c83f04de0b7c"
+    }
+  },
+  "links" : {
+    "self" : "https://developerservices2.apple.com:443/services/v1/batch"
+  }
+}
+
+2026-12-30 11:35:23 +0000 [MT] Remote signature for /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root/Payload/Readcrew.app (arch: arm64) is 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
+2026-12-30 11:35:23 +0000 [MT] invoking codesign: <NSConcreteTask: 0xcabd47a70; launchPath='/usr/bin/codesign', arguments='(
+    "-e",
+    "--edit-cms",
+    "/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/cms~~~pbnoA4",
+    "/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root/Payload/Readcrew.app"
+)'>
+2026-12-30 11:35:23 +0000 [MT] codesign output: 
+2026-12-30 11:35:23 +0000 [MT] Processing step: IDEDistributionZipODRItemStep
+2026-12-30 11:35:23 +0000 [MT] Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-12-30 11:35:23 +0000 [MT] Processing step: IDEDistributionCreateIPAStep
+2026-12-30 11:35:23 +0000 [MT] Running /usr/bin/rsync '-8aPhhE' '/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Symbols' '--link-dest' '/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI' '/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root'
+2026-12-30 11:35:23 +0000  Symbols/
+Symbols/9741FDE1-F89C-3229-B0BE-7165F033A8FD.symbols
+2026-12-30 11:35:23 +0000 [MT] /usr/bin/rsync exited with 0
+2026-12-30 11:35:23 +0000 [MT] Running /usr/bin/ditto '-V' '-c' '-k' '--norsrc' '/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root' '/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Packages/Readcrew.ipa'
+2026-12-30 11:35:23 +0000  >>> Copying /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root 
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  56709 bytes for ./Payload/Readcrew.app/_CodeSignature/CodeResources
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/_CodeSignature/CodeDirectory ... 
+216 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/PrivacyInfo.xcprivacy ... 
+855 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/Info.plist ... 
+725 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCore.bundle/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/en.lproj/InfoPlist.strings ... 
+388 bytes for ./Payload/Readcrew.app/en.lproj/InfoPlist.strings
+copying file ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:23 +0000  228 bytes for ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:23 +0000  598 bytes for ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/Info.plist ... 
+755 bytes for ./Payload/Readcrew.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/de.lproj/GoogleSignIn.strings ... 
+1703 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/de.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  16262 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeDirectory ... 
+216 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:23 +0000  12 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/he.lproj/GoogleSignIn.strings ... 
+1780 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/he.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ar.lproj/GoogleSignIn.strings ... 
+1759 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ar.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/el.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  2103 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/el.lproj/GoogleSignIn.strings
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ja.lproj/GoogleSignIn.strings ... 
+1711 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ja.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/en.lproj/GoogleSignIn.strings ... 
+1547 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/en.lproj/GoogleSignIn.strings
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/uk.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1864 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/uk.lproj/GoogleSignIn.strings
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/es_MX.lproj/GoogleSignIn.strings ... 
+1607 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/es_MX.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/zh_CN.lproj/GoogleSignIn.strings ... 
+1489 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/zh_CN.lproj/GoogleSignIn.strings
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/nb.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1593 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/nb.lproj/GoogleSignIn.strings
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/es.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1678 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/es.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/pt_BR.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1608 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/pt_BR.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/da.lproj/GoogleSignIn.strings ... 
+1611 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/da.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/it.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1570 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/it.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/sk.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1665 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/sk.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/pt_PT.lproj/GoogleSignIn.strings ... 
+1646 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/pt_PT.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/google@3x.png ... 
+2026-12-30 11:35:23 +0000  4928 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/google@3x.png
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ms.lproj/GoogleSignIn.strings ... 
+1565 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ms.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/sv.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1579 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/sv.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/cs.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1615 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/cs.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/google@2x.png ... 
+2026-12-30 11:35:23 +0000  1680 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/google@2x.png
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ko.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1634 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ko.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/hu.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1663 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/hu.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/tr.lproj/GoogleSignIn.strings ... 
+1596 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/tr.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/pl.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1578 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/pl.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/zh_TW.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1525 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/zh_TW.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/en_GB.lproj/GoogleSignIn.strings ... 
+1547 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/en_GB.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/vi.lproj/GoogleSignIn.strings ... 
+1717 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/vi.lproj/GoogleSignIn.strings
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:23 +0000  3756 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ru.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1954 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ru.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/fr_CA.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1657 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/fr_CA.lproj/GoogleSignIn.strings
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/fr.lproj/GoogleSignIn.strings ... 
+1676 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/fr.lproj/GoogleSignIn.strings
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/fi.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1640 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/fi.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/id.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1553 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/id.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/nl.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  1606 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/nl.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/th.lproj/GoogleSignIn.strings ... 
+2026-12-30 11:35:23 +0000  2133 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/th.lproj/GoogleSignIn.strings
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/pt.lproj/GoogleSignIn.strings ... 
+1608 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/pt.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/google.png ... 
+2026-12-30 11:35:23 +0000  711 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/google.png
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/Roboto-Bold.ttf ... 
+2026-12-30 11:35:23 +0000  127744 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/Roboto-Bold.ttf
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ro.lproj/GoogleSignIn.strings ... 
+1598 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ro.lproj/GoogleSignIn.strings
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/Info.plist ... 
+729 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/Info.plist
+copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/hr.lproj/GoogleSignIn.strings ... 
+1621 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/hr.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/hi.lproj/GoogleSignIn.strings ... 
+2286 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/hi.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ca.lproj/GoogleSignIn.strings ... 
+1669 bytes for ./Payload/Readcrew.app/GoogleSignIn_GoogleSignIn.bundle/ca.lproj/GoogleSignIn.strings
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/nanopb_nanopb.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/nanopb_nanopb.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/nanopb_nanopb.bundle/_CodeSignature/CodeDirectory ... 
+200 bytes for ./Payload/Readcrew.app/nanopb_nanopb.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/nanopb_nanopb.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:23 +0000  0 bytes for ./Payload/Readcrew.app/nanopb_nanopb.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/nanopb_nanopb.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/nanopb_nanopb.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/nanopb_nanopb.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:23 +0000  374 bytes for ./Payload/Readcrew.app/nanopb_nanopb.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/nanopb_nanopb.bundle/Info.plist ... 
+699 bytes for ./Payload/Readcrew.app/nanopb_nanopb.bundle/Info.plist
+copying file ./Payload/Readcrew.app/AppIcon60x60@2x.png ... 
+2026-12-30 11:35:23 +0000  3615 bytes for ./Payload/Readcrew.app/AppIcon60x60@2x.png
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeResources ... 
+1960 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeDirectory ... 
+238 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:23 +0000  12 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/PrivacyInfo.xcprivacy ... 
+478 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/Info.plist ... 
+2026-12-30 11:35:23 +0000  777 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-AppDelegateSwizzler.bundle/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:23 +0000  225 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeRequirements ... 
+2026-12-30 11:35:23 +0000  12 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:23 +0000  478 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/Info.plist ... 
+2026-12-30 11:35:23 +0000  751 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-NSData.bundle/Info.plist
+copying file ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeDirectory ... 
+225 bytes for ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/PrivacyInfo.xcprivacy ... 
+1105 bytes for ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/Info.plist ... 
+2026-12-30 11:35:23 +0000  743 bytes for ./Payload/Readcrew.app/Firebase_FirebaseInstallations.bundle/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeResources ... 
+1960 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeDirectory ... 
+224 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/PrivacyInfo.xcprivacy ... 
+855 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/Info.plist ... 
+741 bytes for ./Payload/Readcrew.app/Firebase_FirebaseCoreInternal.bundle/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/_CodeSignature/CodeResources ... 
+1960 bytes for ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/_CodeSignature/CodeResources
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/_CodeSignature/CodeDirectory ... 
+206 bytes for ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/PrivacyInfo.xcprivacy ... 
+391 bytes for ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/Info.plist ... 
+709 bytes for ./Payload/Readcrew.app/AppAuth_AppAuth.bundle/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeDirectory ... 
+225 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:23 +0000  478 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/Info.plist ... 
+751 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Logger.bundle/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeResources ... 
+1960 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:23 +0000  231 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/PrivacyInfo.xcprivacy ... 
+478 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/Info.plist ... 
+2026-12-30 11:35:23 +0000  763 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Reachability.bundle/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeDirectory ... 
+221 bytes for ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:23 +0000  2357 bytes for ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/Info.plist ... 
+735 bytes for ./Payload/Readcrew.app/Firebase_FirebaseMessaging.bundle/Info.plist
+copying file ./Payload/Readcrew.app/GoogleService-Info.plist ... 
+462 bytes for ./Payload/Readcrew.app/GoogleService-Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/_CodeSignature/CodeDirectory ... 
+2026-12-30 11:35:23 +0000  210 bytes for ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/_CodeSignature/CodeRequirements
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/PrivacyInfo.xcprivacy ... 
+391 bytes for ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/Info.plist ... 
+717 bytes for ./Payload/Readcrew.app/AppAuth_AppAuthCore.bundle/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeResources ... 
+1960 bytes for ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeDirectory ... 
+226 bytes for ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/PrivacyInfo.xcprivacy ... 
+2026-12-30 11:35:23 +0000  1105 bytes for ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/Info.plist ... 
+753 bytes for ./Payload/Readcrew.app/GoogleDataTransport_GoogleDataTransport.bundle/Info.plist
+copying file ./Payload/Readcrew.app/Promises_FBLPromises.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/Promises_FBLPromises.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/Promises_FBLPromises.bundle/_CodeSignature/CodeDirectory ... 
+207 bytes for ./Payload/Readcrew.app/Promises_FBLPromises.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/Promises_FBLPromises.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/Promises_FBLPromises.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/Promises_FBLPromises.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/Promises_FBLPromises.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/Promises_FBLPromises.bundle/PrivacyInfo.xcprivacy ... 
+373 bytes for ./Payload/Readcrew.app/Promises_FBLPromises.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/Promises_FBLPromises.bundle/Info.plist ... 
+715 bytes for ./Payload/Readcrew.app/Promises_FBLPromises.bundle/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeResources ... 
+1960 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeDirectory ... 
+226 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/PrivacyInfo.xcprivacy ... 
+856 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/Info.plist ... 
+753 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Network.bundle/Info.plist
+copying file ./Payload/Readcrew.app/Assets.car ... 
+2026-12-30 11:35:23 +0000  74056 bytes for ./Payload/Readcrew.app/Assets.car
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/tr.lproj/InfoPlist.strings ... 
+648 bytes for ./Payload/Readcrew.app/tr.lproj/InfoPlist.strings
+copying file ./Payload/Readcrew.app/AppIcon76x76@2x~ipad.png ... 
+4300 bytes for ./Payload/Readcrew.app/AppIcon76x76@2x~ipad.png
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/Readcrew ... 
+2026-12-30 11:35:23 +0000  2294368 bytes for ./Payload/Readcrew.app/Readcrew
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/PrivacyInfo.xcprivacy ... 
+598 bytes for ./Payload/Readcrew.app/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeResources ... 
+1960 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeDirectory ... 
+231 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeDirectory
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/PrivacyInfo.xcprivacy ... 
+911 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/Info.plist ... 
+2026-12-30 11:35:23 +0000  763 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/Info.plist
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeDirectory ... 
+230 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeSignature ... 
+2026-12-30 11:35:23 +0000  0 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeSignature
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/PrivacyInfo.xcprivacy ... 
+855 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/PrivacyInfo.xcprivacy
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/Info.plist ... 
+761 bytes for ./Payload/Readcrew.app/GoogleUtilities_GoogleUtilities-Environment.bundle/Info.plist
+copying file ./Payload/Readcrew.app/embedded.mobileprovision ... 
+2026-12-30 11:35:23 +0000  12645 bytes for ./Payload/Readcrew.app/embedded.mobileprovision
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/Info.plist ... 
+3805 bytes for ./Payload/Readcrew.app/Info.plist
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeResources ... 
+2026-12-30 11:35:23 +0000  1960 bytes for ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeResources
+copying file ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeDirectory ... 
+208 bytes for ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeDirectory
+copying file ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeSignature ... 
+0 bytes for ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeSignature
+2026-12-30 11:35:23 +0000  copying file ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeRequirements ... 
+12 bytes for ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/_CodeSignature/CodeRequirements
+copying file ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/PrivacyInfo.xcprivacy ... 
+373 bytes for ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/PrivacyInfo.xcprivacy
+copying file ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/Info.plist ... 
+717 bytes for ./Payload/Readcrew.app/GTMAppAuth_GTMAppAuth.bundle/Info.plist
+copying file ./Payload/Readcrew.app/PkgInfo ... 
+2026-12-30 11:35:23 +0000  8 bytes for ./Payload/Readcrew.app/PkgInfo
+copying file ./Symbols/9741FDE1-F89C-3229-B0BE-7165F033A8FD.symbols ... 
+2026-12-30 11:35:23 +0000  3619900 bytes for ./Symbols/9741FDE1-F89C-3229-B0BE-7165F033A8FD.symbols
+2026-12-30 11:35:23 +0000 [MT] /usr/bin/ditto exited with 0
+2026-12-30 11:35:23 +0000 [MT] Processing step: IDEDistributionAppStoreInformationStep
+2026-12-30 11:35:23 +0000 [MT] Skipping step: IDEDistributionAppStoreInformationStep because it said so
+2026-12-30 11:35:23 +0000 [MT] Processing step: IDEDistributionGenerateProcessedDistributionItems
+2026-12-30 11:35:23 +0000 [MT] IDEDistributionItem init <DVTFilePath:0xcabcf63a0:'/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/XcodeDistPipeline.~~~rcQpgI/Root/Payload/Readcrew.app'>
+2026-12-30 11:35:23 +0000 [MT] Processing step: IDEDistributionCreateManifestStep
+2026-12-30 11:35:23 +0000 [MT] Skipping step: IDEDistributionCreateManifestStep because it said so

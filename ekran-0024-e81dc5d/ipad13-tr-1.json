@@ -1,0 +1,11 @@
+{
+  "bekleme_sn" : 6.5,
+  "olaylar" : [
+
+  ],
+  "sayfa" : "{\"adres\":\"https:\/\/readcrew.app\/oku?vitrin=dinle&dil=tr&tema=koyu\",\"gen\":1032,\"yuk\":1376,\"dpr\":2,\"sinif\":\"uygulamada uygulama-ios abonelik-gizli anahtar-gizli telefon-sesi vitrin\",\"hata\":\"\"}",
+  "surum" : "1.1.1",
+  "tur" : "vitrin",
+  "vitrin_hazir" : true,
+  "zaman" : "2026-12-30T11:28:29Z"
+}

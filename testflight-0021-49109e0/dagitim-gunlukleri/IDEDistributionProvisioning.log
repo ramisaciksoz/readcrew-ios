@@ -1,0 +1,1309 @@
+2026-12-30 08:55:10 +0000  Xcode couldn't find any iOS App Store provisioning profiles matching 'app.readcrew.ios'.
+2026-12-30 08:55:10 +0000  2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): Using account <DVTFoundation.DVTServicesTeamBasedSessionProvider: 0xbb45eb5e0> for repair
+
+2026-12-30 08:55:10 +0000  2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): -[IDEProvisioningRepairStepGenerator_Automatic _allCertificateTypesForProgram:purpose:profileType:context:]:certificate types for OID 1.2.840.113635.100.6.1.4: {(
+    <DVTPortalCertificateType: 0xbb506e3a0; identifier='Xcode.Portal.CertificateType.Distribution'>,
+    <DVTPortalCertificateType: 0xbb506e440; identifier='Xcode.Portal.CertificateType.iOS.Distribution'>
+)}
+
+2026-12-30 08:55:10 +0000  2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): -[IDEProvisioningRepairStepGenerator_Automatic _allCertificateTypesForProgram:purpose:profileType:context:]: profile allowed certificate types: {(
+    <DVTPortalCertificateType: 0xbb506e3a0; identifier='Xcode.Portal.CertificateType.Distribution'>,
+    <DVTPortalCertificateType: 0xbb506e440; identifier='Xcode.Portal.CertificateType.iOS.Distribution'>
+)}
+
+2026-12-30 08:55:10 +0000  2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): -[IDEProvisioningRepairStepGenerator_Automatic _getPrimaryCertificateType:team:context:]: creatable certificate types: {(
+    <DVTPortalCertificateType: 0xbb506e3a0; identifier='Xcode.Portal.CertificateType.Distribution'>
+)}
+
+2026-12-30 08:55:10 +0000  2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): -[IDEProvisioningRepairStepGenerator_Automatic _getPrimaryCertificateType:team:context:]: certificate types eligible for primary type: {(
+    <DVTPortalCertificateType: 0xbb506e3a0; identifier='Xcode.Portal.CertificateType.Distribution'>
+)}
+
+2026-12-30 08:55:10 +0000  2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): -[IDEProvisioningRepairStepGenerator_Automatic _getPrimaryCertificateType:team:context:]: found primary certificate type Apple Distribution
+
+2026-12-30 08:55:10 +0000  2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:10 +0000 IDEProvisioningRepair(Readcrew.app): Sending request 10665421-4E1E-4552-BB31-A9DFA474C7FC to <https://appstoreconnect.apple.com/xcbuild/v1/certificates> for session DVTServicesTeamBasedSession <issuer: 75e055ef-4848-46c3-967c-7b10b8070405; key identifier: 3PPZUPZCW7>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    Authorization = "Bearer [gizlendi]";
+    "Content-Length" = 104;
+    "Content-Type" = "application/vnd.api+json";
+    "User-Agent" = Xcode;
+    "X-HTTP-Method-Override" = GET;
+    "X-Xcode-Version" = "26.6 (17F113)";
+}
+
+Payload:
+{"urlEncodedQueryParams":"teamId=ZBZG88P8SR&filter%5BcertificateType%5D=DISTRIBUTION_MANAGED&limit=200"}
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): Received response for 10665421-4E1E-4552-BB31-A9DFA474C7FC @ <https://appstoreconnect.apple.com/xcbuild/v1/certificates>. Code = 0
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): Response payload: {
+  "data" : [ {
+    "type" : "certificates",
+    "id" : "MT8VLYZDZQ",
+    "attributes" : {
+      "requesterEmail" : null,
+      "serialNumber" : "4E563EA2212155064084670B7EC43E83",
+      "certificateContent" : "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",
+      "displayName" : "RAMIS ACIKSOZ",
+      "requesterLastName" : null,
+      "csrContent" : null,
+      "machineName" : null,
+      "platform" : null,
+      "requesterFirstName" : "API Key: 10df96c7-54d1-4922-8808-0aa90c8cb9d54ddc1579-4a8a-48cf-9f8a-c5ce1d36c470",
+      "machineId" : null,
+      "name" : "Apple Distribution: RAMIS ACIKSOZ",
+      "responseId" : "b4683871-f180-4192-b582-d107bdb62eb2",
+      "expirationDate" : "2027-12-23T13:45:42.000+00:00",
+      "certificateType" : "DISTRIBUTION_MANAGED"
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/certificates/MT8VLYZDZQ"
+    }
+  } ],
+  "links" : {
+    "self" : "https://developerservices2.apple.com:443/services/v1/certificates?filter%5BcertificateType%5D=DISTRIBUTION_MANAGED&limit=200"
+  },
+  "meta" : {
+    "paging" : {
+      "total" : 1,
+      "limit" : 200
+    }
+  }
+}
+
+
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): -[IDEProvisioningRepairStepGenerator_Automatic _evaluateCertificatesWithSession:context:repairable:steps:userAction:error:]: 1 certificates on portal for purpose <DVTPortalCertificatePurpose name: distribution, identifier: Xcode.Portal.CertificatePurpose.Distribution, automaticSelector: Apple Distribution>: (
+    "<DeveloperAPICertificate = name: Apple Distribution: RAMIS ACIKSOZ; team: <DVTPortalTeam: 0xbb6459f00; name='RAMIS ACIKSOZ', teamID='ZBZG88P8SR', type='Individual', memberships='(\n    \"<DVTPortalMembership: 0xbb45a54a0; programs='{(\\n    <DVTPortalProgram: 0xbb4611ae0; <DVTPortalProgram: 0xbb4611ae0; identifier='Xcode.Portal.Program.iOS'>>\\n)}'>\",\n    \"<DVTPortalMembership: 0xbb45a5cb0; programs='{(\\n    <DVTPortalProgram: 0xbb46118b0; <DVTPortalProgram: 0xbb46118b0; identifier='Xcode.Portal.Program.Mac'>>\\n)}'>\"\n)'>; machineName: unknown; machineID: unknown; type: certificates; signingCertificate: <DVTSigningCertificate: 0xbb606d080; name='Apple Distribution: RAMIS ACIKSOZ (ZBZG88P8SR)', hash='49F367965E70E26A8105DBECDC2B4E213FF9500F', serialNumber='4E563EA2212155064084670B7EC43E83', certificateKinds='(\n    \"1.2.840.113635.100.6.1.7\",\n    \"1.2.840.113635.100.6.1.4\"\n), issueDate='2026-12-23 13:45:43 +0000''>>"
+)
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): -[IDEProvisioningRepairStepGenerator_Automatic _evaluateCertificatesWithSession:context:repairable:steps:userAction:error:]: 1 member-specific certificates on portal for purpose distribution: (
+    "<DeveloperAPICertificate = name: Apple Distribution: RAMIS ACIKSOZ; team: <DVTPortalTeam: 0xbb6459f00; name='RAMIS ACIKSOZ', teamID='ZBZG88P8SR', type='Individual', memberships='(\n    \"<DVTPortalMembership: 0xbb45a54a0; programs='{(\\n    <DVTPortalProgram: 0xbb4611ae0; <DVTPortalProgram: 0xbb4611ae0; identifier='Xcode.Portal.Program.iOS'>>\\n)}'>\",\n    \"<DVTPortalMembership: 0xbb45a5cb0; programs='{(\\n    <DVTPortalProgram: 0xbb46118b0; <DVTPortalProgram: 0xbb46118b0; identifier='Xcode.Portal.Program.Mac'>>\\n)}'>\"\n)'>; machineName: unknown; machineID: unknown; type: certificates; signingCertificate: <DVTSigningCertificate: 0xbb606d080; name='Apple Distribution: RAMIS ACIKSOZ (ZBZG88P8SR)', hash='49F367965E70E26A8105DBECDC2B4E213FF9500F', serialNumber='4E563EA2212155064084670B7EC43E83', certificateKinds='(\n    \"1.2.840.113635.100.6.1.7\",\n    \"1.2.840.113635.100.6.1.4\"\n), issueDate='2026-12-23 13:45:43 +0000''>>"
+)
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): -[IDEProvisioningRepairStepGenerator_Automatic _evaluateCertificatesWithSession:context:repairable:steps:userAction:error:]: is managed and has a portal certificate
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): Using account <DVTFoundation.DVTServicesTeamBasedSessionProvider: 0xbb45eb5e0> for repair
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:11 +0000 IDEProvisioningRepair(Readcrew.app): Using account <DVTFoundation.DVTServicesTeamBasedSessionProvider: 0xbb45eb5e0> for repair
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: 2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: Sending request B3F699BC-11D2-40F2-8341-3B02FA8B9488 to <https://appstoreconnect.apple.com/xcbuild/v1/bundleIds> for session DVTServicesTeamBasedSession <issuer: 75e055ef-4848-46c3-967c-7b10b8070405; key identifier: 3PPZUPZCW7>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    Authorization = "Bearer [gizlendi]";
+    "Content-Length" = 127;
+    "Content-Type" = "application/vnd.api+json";
+    "User-Agent" = Xcode;
+    "X-HTTP-Method-Override" = GET;
+    "X-Xcode-Version" = "26.6 (17F113)";
+}
+
+Payload:
+{"urlEncodedQueryParams":"teamId=ZBZG88P8SR&filter%5BbundleType%5D=bundle&filter%5Bidentifier%5D=app.readcrew.ios,*&limit=200"}
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: 2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: Received response for B3F699BC-11D2-40F2-8341-3B02FA8B9488 @ <https://appstoreconnect.apple.com/xcbuild/v1/bundleIds>. Code = 0
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: 2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: Response payload: {
+  "data" : [ {
+    "type" : "bundleIds",
+    "id" : "9V7PQLPKYS",
+    "attributes" : {
+      "identifier" : "app.readcrew.ios",
+      "seedId" : "ZBZG88P8SR",
+      "hasExclusiveManagedCapabilities" : false,
+      "name" : "Readcrew iOS",
+      "entitlementGroupName" : null,
+      "bundleType" : "bundle",
+      "entitlementType" : null,
+      "platform" : "UNIVERSAL",
+      "deploymentDataNotice" : null,
+      "responseId" : "0aae7fdb-38bd-4d7e-a1cf-845a91369be5",
+      "wildcard" : false
+    },
+    "relationships" : {
+      "bundleIdCapabilities" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS/relationships/bundleIdCapabilities",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS/bundleIdCapabilities"
+        }
+      },
+      "profiles" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS/relationships/profiles",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS/profiles"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS"
+    }
+  } ],
+  "links" : {
+    "self" : "https://developerservices2.apple.com:443/services/v1/bundleIds?filter%5BbundleType%5D=bundle&filter%5Bidentifier%5D=app.readcrew.ios%2C%2A&limit=200"
+  },
+  "meta" : {
+    "paging" : {
+      "total" : 1,
+      "limit" : 200
+    }
+  }
+}
+
+
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: 2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: Sending request 4E22F30A-D8F6-45AF-B8E3-BAA29BD95E2D to <https://appstoreconnect.apple.com/xcbuild/v1/bundleIds/9V7PQLPKYS> for session DVTServicesTeamBasedSession <issuer: 75e055ef-4848-46c3-967c-7b10b8070405; key identifier: 3PPZUPZCW7>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    Authorization = "Bearer [gizlendi]";
+    "Content-Length" = 227;
+    "Content-Type" = "application/vnd.api+json";
+    "User-Agent" = Xcode;
+    "X-HTTP-Method-Override" = GET;
+    "X-Xcode-Version" = "26.6 (17F113)";
+}
+
+Payload:
+{"urlEncodedQueryParams":"teamId=ZBZG88P8SR&include=bundleIdCapabilities.capability,bundleIdCapabilities.appGroups,bundleIdCapabilities.cloudContainers,bundleIdCapabilities.merchantIds,bundleIdCapabilities.associatedBundleIds"}
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: 2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: Received response for 4E22F30A-D8F6-45AF-B8E3-BAA29BD95E2D @ <https://appstoreconnect.apple.com/xcbuild/v1/bundleIds/9V7PQLPKYS>. Code = 0
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: 2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: Response payload: {
+  "data" : {
+    "type" : "bundleIds",
+    "id" : "9V7PQLPKYS",
+    "attributes" : {
+      "identifier" : "app.readcrew.ios",
+      "seedId" : "ZBZG88P8SR",
+      "hasExclusiveManagedCapabilities" : false,
+      "name" : "Readcrew iOS",
+      "entitlementGroupName" : null,
+      "bundleType" : "bundle",
+      "entitlementType" : null,
+      "platform" : "UNIVERSAL",
+      "deploymentDataNotice" : null,
+      "responseId" : "c53ea1a5-556d-43d0-aa8f-e5cfb2f2ae7b",
+      "wildcard" : false
+    },
+    "relationships" : {
+      "bundleIdCapabilities" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ {
+          "type" : "bundleIdCapabilities",
+          "id" : "9V7PQLPKYS_IN_APP_PURCHASE"
+        }, {
+          "type" : "bundleIdCapabilities",
+          "id" : "9V7PQLPKYS_APPLE_ID_AUTH"
+        }, {
+          "type" : "bundleIdCapabilities",
+          "id" : "9V7PQLPKYS_PUSH_NOTIFICATIONS"
+        }, {
+          "type" : "bundleIdCapabilities",
+          "id" : "9V7PQLPKYS_ASSOCIATED_DOMAINS"
+        } ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS/relationships/bundleIdCapabilities",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS/bundleIdCapabilities"
+        }
+      },
+      "profiles" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS/relationships/profiles",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS/profiles"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS"
+    }
+  },
+  "included" : [ {
+    "type" : "bundleIdCapabilities",
+    "id" : "9V7PQLPKYS_IN_APP_PURCHASE",
+    "attributes" : {
+      "ownerType" : "BUNDLE",
+      "settings" : null,
+      "editable" : true,
+      "inputs" : null,
+      "enabled" : true,
+      "responseId" : "c53ea1a5-556d-43d0-aa8f-e5cfb2f2ae7b"
+    },
+    "relationships" : {
+      "appConsentBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/appConsentBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/appConsentBundleId"
+        }
+      },
+      "appGroups" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/appGroups",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/appGroups"
+        }
+      },
+      "associatedBundleIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/associatedBundleIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/associatedBundleIds"
+        }
+      },
+      "bundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/bundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/bundleId"
+        }
+      },
+      "capability" : {
+        "data" : {
+          "type" : "capabilities",
+          "id" : "IN_APP_PURCHASE"
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/capability",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/capability"
+        }
+      },
+      "certificates" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/certificates",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/certificates"
+        }
+      },
+      "cloudContainers" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/cloudContainers",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/cloudContainers"
+        }
+      },
+      "identityMerchantIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/identityMerchantIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/identityMerchantIds"
+        }
+      },
+      "macBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/macBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/macBundleId"
+        }
+      },
+      "mediaSharingProtocolIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/mediaSharingProtocolIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/mediaSharingProtocolIds"
+        }
+      },
+      "merchantIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/merchantIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/merchantIds"
+        }
+      },
+      "parentBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/relationships/parentBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE/parentBundleId"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_IN_APP_PURCHASE"
+    }
+  }, {
+    "type" : "bundleIdCapabilities",
+    "id" : "9V7PQLPKYS_APPLE_ID_AUTH",
+    "attributes" : {
+      "ownerType" : "BUNDLE",
+      "entitlements" : [ {
+        "key" : "APPLE_ID_AUTH",
+        "name" : "Sign in with Apple Entitlement",
+        "description" : "Enable your customers to authenticate in your application with their Apple Account.",
+        "valueType" : "ARRAY",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "com.apple.developer.applesignin",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : false,
+        "values" : [ {
+          "value" : "Default",
+          "inference" : "constant"
+        } ]
+      } ],
+      "settings" : [ {
+        "key" : "TIBURON_APP_CONSENT",
+        "options" : [ {
+          "key" : "PRIMARY_APP_CONSENT"
+        } ]
+      } ],
+      "editable" : true,
+      "inputs" : null,
+      "enabled" : true,
+      "responseId" : "c53ea1a5-556d-43d0-aa8f-e5cfb2f2ae7b"
+    },
+    "relationships" : {
+      "appConsentBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/appConsentBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/appConsentBundleId"
+        }
+      },
+      "appGroups" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/appGroups",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/appGroups"
+        }
+      },
+      "associatedBundleIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/associatedBundleIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/associatedBundleIds"
+        }
+      },
+      "bundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/bundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/bundleId"
+        }
+      },
+      "capability" : {
+        "data" : {
+          "type" : "capabilities",
+          "id" : "APPLE_ID_AUTH"
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/capability",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/capability"
+        }
+      },
+      "certificates" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/certificates",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/certificates"
+        }
+      },
+      "cloudContainers" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/cloudContainers",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/cloudContainers"
+        }
+      },
+      "identityMerchantIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/identityMerchantIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/identityMerchantIds"
+        }
+      },
+      "macBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/macBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/macBundleId"
+        }
+      },
+      "mediaSharingProtocolIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/mediaSharingProtocolIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/mediaSharingProtocolIds"
+        }
+      },
+      "merchantIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/merchantIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/merchantIds"
+        }
+      },
+      "parentBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/relationships/parentBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH/parentBundleId"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_APPLE_ID_AUTH"
+    }
+  }, {
+    "type" : "bundleIdCapabilities",
+    "id" : "9V7PQLPKYS_PUSH_NOTIFICATIONS",
+    "attributes" : {
+      "ownerType" : "BUNDLE",
+      "entitlements" : [ {
+        "key" : "PUSH_MAC_DIRECT_DISTRIBUTION",
+        "name" : "Push MAC Direct Distribution",
+        "description" : "Push MAC Direct Distribution Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "com.apple.developer.aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "production",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_MAC_RESTRICTED_DEVELOPMENT",
+        "name" : "Push MAC Restricted Development",
+        "description" : "Push MAC Restricted Development Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "com.apple.developer.aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "development",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_MAC_RESTRICTED_DISTRIBUTION",
+        "name" : "Push MAC Restricted Distribution",
+        "description" : "Push MAC Restricted Distribution Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "com.apple.developer.aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "production",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_RESTRICTED_AD_HOC_DISTRIBUTION",
+        "name" : "Push Restricted Ad-Hoc Distribution",
+        "description" : "Push Restricted Ad-Hoc Distribution Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "production",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_RESTRICTED_DEVELOPMENT",
+        "name" : "Push Restricted Development",
+        "description" : "Push Restricted Development Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "development",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_RESTRICTED_DISTRIBUTION",
+        "name" : "Push Restricted Distribution",
+        "description" : "Push Restricted Distribution Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "production",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_UNIVERSAL",
+        "name" : "Push Universal",
+        "description" : "Push Universal Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "production",
+          "inference" : "constant"
+        } ]
+      } ],
+      "settings" : null,
+      "editable" : true,
+      "inputs" : null,
+      "enabled" : true,
+      "responseId" : "c53ea1a5-556d-43d0-aa8f-e5cfb2f2ae7b"
+    },
+    "relationships" : {
+      "appConsentBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/appConsentBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/appConsentBundleId"
+        }
+      },
+      "appGroups" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/appGroups",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/appGroups"
+        }
+      },
+      "associatedBundleIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/associatedBundleIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/associatedBundleIds"
+        }
+      },
+      "bundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/bundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/bundleId"
+        }
+      },
+      "capability" : {
+        "data" : {
+          "type" : "capabilities",
+          "id" : "PUSH_NOTIFICATIONS"
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/capability",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/capability"
+        }
+      },
+      "certificates" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/certificates",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/certificates"
+        }
+      },
+      "cloudContainers" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/cloudContainers",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/cloudContainers"
+        }
+      },
+      "identityMerchantIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/identityMerchantIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/identityMerchantIds"
+        }
+      },
+      "macBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/macBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/macBundleId"
+        }
+      },
+      "mediaSharingProtocolIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/mediaSharingProtocolIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/mediaSharingProtocolIds"
+        }
+      },
+      "merchantIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/merchantIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/merchantIds"
+        }
+      },
+      "parentBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/relationships/parentBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS/parentBundleId"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_PUSH_NOTIFICATIONS"
+    }
+  }, {
+    "type" : "bundleIdCapabilities",
+    "id" : "9V7PQLPKYS_ASSOCIATED_DOMAINS",
+    "attributes" : {
+      "ownerType" : "BUNDLE",
+      "entitlements" : [ {
+        "key" : "ASSOCIATED_DOMAINS_ENTITLEMENT",
+        "name" : "Associated Domains",
+        "description" : "Associated Domains Entitlement",
+        "valueType" : "STRING",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "com.apple.developer.associated-domains",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "*",
+          "inference" : "wildcard"
+        } ]
+      } ],
+      "settings" : null,
+      "editable" : true,
+      "inputs" : null,
+      "enabled" : true,
+      "responseId" : "c53ea1a5-556d-43d0-aa8f-e5cfb2f2ae7b"
+    },
+    "relationships" : {
+      "appConsentBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/appConsentBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/appConsentBundleId"
+        }
+      },
+      "appGroups" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/appGroups",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/appGroups"
+        }
+      },
+      "associatedBundleIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/associatedBundleIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/associatedBundleIds"
+        }
+      },
+      "bundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/bundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/bundleId"
+        }
+      },
+      "capability" : {
+        "data" : {
+          "type" : "capabilities",
+          "id" : "ASSOCIATED_DOMAINS"
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/capability",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/capability"
+        }
+      },
+      "certificates" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/certificates",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/certificates"
+        }
+      },
+      "cloudContainers" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/cloudContainers",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/cloudContainers"
+        }
+      },
+      "identityMerchantIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/identityMerchantIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/identityMerchantIds"
+        }
+      },
+      "macBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/macBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/macBundleId"
+        }
+      },
+      "mediaSharingProtocolIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/mediaSharingProtocolIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/mediaSharingProtocolIds"
+        }
+      },
+      "merchantIds" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/merchantIds",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/merchantIds"
+        }
+      },
+      "parentBundleId" : {
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/relationships/parentBundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS/parentBundleId"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/bundleIdCapabilities/9V7PQLPKYS_ASSOCIATED_DOMAINS"
+    }
+  }, {
+    "type" : "capabilities",
+    "id" : "IN_APP_PURCHASE",
+    "attributes" : {
+      "documentationURL" : "https://developer.apple.com/in-app-purchase",
+      "supportsWildcard" : false,
+      "editable" : true,
+      "requestedCustomCapabilities" : null,
+      "enabledByDefault" : true,
+      "referenceType" : null,
+      "description" : "In-App Purchase",
+      "optional" : false,
+      "associatedToRequestForms" : false,
+      "hasExistingFeatureRequest" : false,
+      "developmentOnly" : false,
+      "displaySupportedSDKs" : false,
+      "imageUrl" : "/assets/elements/icons/cip/capabilities/portal-in-app-purchase.svg",
+      "name" : "In-App Purchase",
+      "isPublic" : true,
+      "optInRequired" : false,
+      "canRequestFromPortal" : false,
+      "capabilityType" : "capability",
+      "distributionApprovalRequired" : false,
+      "responseId" : "c53ea1a5-556d-43d0-aa8f-e5cfb2f2ae7b"
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/capabilities/IN_APP_PURCHASE"
+    }
+  }, {
+    "type" : "capabilities",
+    "id" : "APPLE_ID_AUTH",
+    "attributes" : {
+      "entitlements" : [ {
+        "key" : "APPLE_ID_AUTH",
+        "name" : "Sign in with Apple Entitlement",
+        "description" : "Enable your customers to authenticate in your application with their Apple Account.",
+        "valueType" : "ARRAY",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "com.apple.developer.applesignin",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : false,
+        "values" : [ {
+          "value" : "Default",
+          "inference" : "constant"
+        } ]
+      } ],
+      "documentationURL" : "https://developer.apple.com/documentation/xcode/configuring-sign-in-with-apple",
+      "settings" : [ {
+        "key" : "TIBURON_APP_CONSENT",
+        "name" : "App Consent",
+        "description" : "Sign In with Apple App Consent",
+        "allowedInstances" : "SINGLE",
+        "minInstances" : 1,
+        "enabledByDefault" : false,
+        "visible" : true,
+        "options" : [ {
+          "key" : "PRIMARY_APP_CONSENT",
+          "name" : "Enable as a primary App ID",
+          "description" : "Make a Primary App",
+          "displayOrder" : 1,
+          "enabled" : true,
+          "enabledByDefault" : true,
+          "visible" : true,
+          "supportsWildcard" : false
+        } ]
+      } ],
+      "supportsWildcard" : false,
+      "editable" : true,
+      "requestedCustomCapabilities" : null,
+      "enabledByDefault" : false,
+      "referenceType" : null,
+      "description" : "Enable your customers to authenticate in your application with their Apple Account.",
+      "optional" : true,
+      "associatedToRequestForms" : false,
+      "hasExistingFeatureRequest" : false,
+      "developmentOnly" : false,
+      "displaySupportedSDKs" : false,
+      "imageUrl" : "/assets/elements/icons/cip/capabilities/portal-applsignin.svg",
+      "name" : "Sign In with Apple",
+      "isPublic" : true,
+      "optInRequired" : false,
+      "canRequestFromPortal" : false,
+      "capabilityType" : "capability",
+      "distributionApprovalRequired" : false,
+      "responseId" : "c53ea1a5-556d-43d0-aa8f-e5cfb2f2ae7b"
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/capabilities/APPLE_ID_AUTH"
+    }
+  }, {
+    "type" : "capabilities",
+    "id" : "PUSH_NOTIFICATIONS",
+    "attributes" : {
+      "entitlements" : [ {
+        "key" : "PUSH_MAC_DIRECT_DISTRIBUTION",
+        "name" : "Push MAC Direct Distribution",
+        "description" : "Push MAC Direct Distribution Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "com.apple.developer.aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "production",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_MAC_RESTRICTED_DEVELOPMENT",
+        "name" : "Push MAC Restricted Development",
+        "description" : "Push MAC Restricted Development Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "com.apple.developer.aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "development",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_MAC_RESTRICTED_DISTRIBUTION",
+        "name" : "Push MAC Restricted Distribution",
+        "description" : "Push MAC Restricted Distribution Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "com.apple.developer.aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "production",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_RESTRICTED_AD_HOC_DISTRIBUTION",
+        "name" : "Push Restricted Ad-Hoc Distribution",
+        "description" : "Push Restricted Ad-Hoc Distribution Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "production",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_RESTRICTED_DEVELOPMENT",
+        "name" : "Push Restricted Development",
+        "description" : "Push Restricted Development Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "development",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_RESTRICTED_DISTRIBUTION",
+        "name" : "Push Restricted Distribution",
+        "description" : "Push Restricted Distribution Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "production",
+          "inference" : "constant"
+        } ]
+      }, {
+        "key" : "PUSH_UNIVERSAL",
+        "name" : "Push Universal",
+        "description" : "Push Universal Entitlement",
+        "valueType" : "DISTRIBUTION_ENV_SPECIFIC",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "aps-environment",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "production",
+          "inference" : "constant"
+        } ]
+      } ],
+      "documentationURL" : "https://developer.apple.com/documentation/usernotifications/registering-your-app-with-apns",
+      "supportsWildcard" : false,
+      "editable" : true,
+      "requestedCustomCapabilities" : null,
+      "enabledByDefault" : false,
+      "referenceType" : null,
+      "description" : "Push notifications use the Apple Push Notifications service (APNs) to deliver notifications to devices.",
+      "optional" : true,
+      "associatedToRequestForms" : false,
+      "hasExistingFeatureRequest" : false,
+      "developmentOnly" : false,
+      "displaySupportedSDKs" : false,
+      "imageUrl" : "/assets/elements/icons/cip/capabilities/portal-notifications.svg",
+      "name" : "Push Notifications",
+      "isPublic" : true,
+      "optInRequired" : false,
+      "canRequestFromPortal" : false,
+      "capabilityType" : "capability",
+      "distributionApprovalRequired" : false,
+      "responseId" : "c53ea1a5-556d-43d0-aa8f-e5cfb2f2ae7b"
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/capabilities/PUSH_NOTIFICATIONS"
+    }
+  }, {
+    "type" : "capabilities",
+    "id" : "ASSOCIATED_DOMAINS",
+    "attributes" : {
+      "entitlements" : [ {
+        "key" : "ASSOCIATED_DOMAINS_ENTITLEMENT",
+        "name" : "Associated Domains",
+        "description" : "Associated Domains Entitlement",
+        "valueType" : "STRING",
+        "relevance" : "profile-entitlement",
+        "profileKey" : "com.apple.developer.associated-domains",
+        "supportsWildcard" : false,
+        "isRequiredInPlist" : true,
+        "values" : [ {
+          "value" : "*",
+          "inference" : "wildcard"
+        } ]
+      } ],
+      "documentationURL" : "https://developer.apple.com/documentation/xcode/supporting-associated-domains",
+      "supportsWildcard" : false,
+      "editable" : true,
+      "requestedCustomCapabilities" : null,
+      "enabledByDefault" : false,
+      "referenceType" : null,
+      "description" : "Associated domains allow an app to be associated with a domain for specific services such as accessing Safari saved passwords and activity continuation.",
+      "optional" : true,
+      "associatedToRequestForms" : false,
+      "hasExistingFeatureRequest" : false,
+      "developmentOnly" : false,
+      "displaySupportedSDKs" : false,
+      "imageUrl" : "/assets/elements/icons/cip/capabilities/portal-associated-domains.svg",
+      "name" : "Associated Domains",
+      "isPublic" : true,
+      "optInRequired" : false,
+      "canRequestFromPortal" : false,
+      "capabilityType" : "capability",
+      "distributionApprovalRequired" : false,
+      "responseId" : "c53ea1a5-556d-43d0-aa8f-e5cfb2f2ae7b"
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/capabilities/ASSOCIATED_DOMAINS"
+    }
+  } ],
+  "links" : {
+    "self" : "https://developerservices2.apple.com:443/services/v1/bundleIds/9V7PQLPKYS?include=bundleIdCapabilities.capability%2CbundleIdCapabilities.appGroups%2CbundleIdCapabilities.cloudContainers%2CbundleIdCapabilities.merchantIds%2CbundleIdCapabilities.associatedBundleIds"
+  }
+}
+
+
+
+2026-12-30 08:55:11 +0000  2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: 2026-12-30 08:55:11 +0000 IDEProvisioningLedgerEntry: Sending request 990AB214-F618-4910-A78B-C2C84446838E to <https://appstoreconnect.apple.com/xcbuild/v1/profiles> for session DVTServicesTeamBasedSession <issuer: 75e055ef-4848-46c3-967c-7b10b8070405; key identifier: 3PPZUPZCW7>.
+Method: POST
+
+Headers:
+{
+    Accept = "application/vnd.api+json";
+    "Accept-Encoding" = "gzip, deflate";
+    Authorization = "Bearer [gizlendi]";
+    "Content-Length" = 172;
+    "Content-Type" = "application/vnd.api+json";
+    "User-Agent" = Xcode;
+    "X-Xcode-Version" = "26.6 (17F113)";
+}
+
+Payload:
+{"data":{"relationships":{"bundleId":{"data":{"id":"9V7PQLPKYS","type":"bundleIds"}}},"type":"profiles","attributes":{"profileType":"IOS_APP_STORE","teamId":"ZBZG88P8SR"}}}
+
+2026-12-30 08:55:12 +0000  2026-12-30 08:55:12 +0000 IDEProvisioningLedgerEntry: 2026-12-30 08:55:12 +0000 IDEProvisioningLedgerEntry: Received response for 990AB214-F618-4910-A78B-C2C84446838E @ <https://appstoreconnect.apple.com/xcbuild/v1/profiles>. Code = 0
+
+2026-12-30 08:55:12 +0000  2026-12-30 08:55:12 +0000 IDEProvisioningLedgerEntry: 2026-12-30 08:55:12 +0000 IDEProvisioningLedgerEntry: Response payload: {
+  "data" : {
+    "type" : "profiles",
+    "id" : "KW4LV76FB6",
+    "attributes" : {
+      "profileState" : "ACTIVE",
+      "managingApp" : "Xcode",
+      "uuid" : "7d2b0d2f-1dea-4fd6-adff-9cf68f0e4daf",
+      "platform" : "IOS",
+      "cloneEntitlements" : null,
+      "createdDate" : "2026-12-30T08:55:12.830+00:00",
+      "profileType" : "IOS_APP_STORE",
+      "name" : "iOS Team Store Provisioning Profile: app.readcrew.ios",
+      "profileContent" : "MIIxYQYJKoZIhvcNAQcCoIIxUjCCMU4CAQExCzAJBgUrDgMCGgUAMIIhbgYJKoZIhvcNAQcBoIIhXwSCIVs8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/Pgo8IURPQ1RZUEUgcGxpc3QgUFVCTElDICItLy9BcHBsZS8vRFREIFBMSVNUIDEuMC8vRU4iICJodHRwOi8vd3d3LmFwcGxlLmNvbS9EVERzL1Byb3BlcnR5TGlzdC0xLjAuZHRkIj4KPHBsaXN0IHZlcnNpb249IjEuMCI+CjxkaWN0PgoJPGtleT5BcHBJRE5hbWU8L2tleT4KCTxzdHJpbmc+UmVhZGNyZXcgaU9TPC9zdHJpbmc+Cgk8a2V5PkFwcGxpY2F0aW9uSWRlbnRpZmllclByZWZpeDwva2V5PgoJPGFycmF5PgoJPHN0cmluZz5aQlpHODhQOFNSPC9zdHJpbmc+Cgk8L2FycmF5PgoJPGtleT5DcmVhdGlvbkRhdGU8L2tleT4KCTxkYXRlPjIwMjYtMTItMzBUMDg6NTU6MTJaPC9kYXRlPgoJPGtleT5QbGF0Zm9ybTwva2V5PgoJPGFycmF5PgoJCTxzdHJpbmc+aU9TPC9zdHJpbmc+CgkJPHN0cmluZz54ck9TPC9zdHJpbmc+CgkJPHN0cmluZz52aXNpb25PUzwvc3RyaW5nPgoJPC9hcnJheT4KCTxrZXk+SXNYY29kZU1hbmFnZWQ8L2tleT4KCTx0cnVlLz4KCTxrZXk+RGV2ZWxvcGVyQ2VydGlmaWNhdGVzPC9rZXk+Cgk8YXJyYXk+CgkJPGRhdGE+TUlJRjJ6Q0NCTU9nQXdJQkFnSVFUbFkrb2lFaFZRWkFoR2NMZnNRK2d6QU5CZ2txaGtpRzl3MEJBUXNGQURCMU1VUXdRZ1lEVlFRREREdEJjSEJzWlNCWGIzSnNaSGRwWkdVZ1JHVjJaV3h2Y0dWeUlGSmxiR0YwYVc5dWN5QkRaWEowYVdacFkyRjBhVzl1SUVGMWRHaHZjbWwwZVRFTE1Ba0dBMVVFQ3d3Q1J6TXhFekFSQmdOVkJBb01Da0Z3Y0d4bElFbHVZeTR4Q3pBSkJnTlZCQVlUQWxWVE1CNFhEVEkyTVRJeU16RXpORFUwTTFvWERUSTNNVEl5TXpFek5EVTBNbG93Z1k4eEdqQVlCZ29Ka2lhSmsvSXNaQUVCREFwYVFscEhPRGhRT0ZOU01UY3dOUVlEVlFRRERDNUJjSEJzWlNCRWFYTjBjbWxpZFhScGIyNDZJRkpCVFVsVElFRkRTVXRUVDFvZ0tGcENXa2M0T0ZBNFUxSXBNUk13RVFZRFZRUUxEQXBhUWxwSE9EaFFPRk5TTVJZd0ZBWURWUVFLREExU1FVMUpVeUJCUTBsTFUwOWFNUXN3Q1FZRFZRUUdFd0pWVXpDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUJBTEZpSjFESkx0aXR6Rjg1U0MxSjU1bDF1YkhaK2ZxaXlNaEhLcEVXd2hLV0diVkdIbGFQbm1vTkhWK04wdnI2ZEdobjBMRnEwb0FibHZ5UjUrV1hNcElvS2pWNFJYbDVxRXNJU3ltcFZ2OUtxRDYrT0h4MnZiNHRacC9LODZaNEx6T3RLZUt1NThrZE1SQzZPZDgrZHBOVmtWS1ROK0tvY0NKNUI4WGpNNS9Cd3FyK0E2UTY1R1lmMTRNMXZTVGRuRWY0RHBkQmd2QmtZNkQyeXYremlvUjYwUi9iYXVHVVJRSzVCSitLZXByOXp3dEhwZ0VKTGpic2hkeUYvc2tFSTMxaytVYmxHeGZkNGpaZ2p3Q0lwYzlyNFc3blN4SHRkMnNlQzlHN2g2MUk5cjZ3am5ZU0dvOE1PclNBb0Uya3NwRVRyM3VZOEVYMHYzUzFhcFZNY3ZVQ0F3RUFBYU9DQWtvd2dnSkdNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVVDZjdBRlpENXIyUUtraEs1SmloakRKZnNwN0l3Y0FZSUt3WUJCUVVIQVFFRVpEQmlNQzBHQ0NzR0FRVUZCekFDaGlGb2RIUndPaTh2WTJWeWRITXVZWEJ3YkdVdVkyOXRMM2QzWkhKbk15NWtaWEl3TVFZSUt3WUJCUVVITUFHR0pXaDBkSEE2THk5dlkzTndMbUZ3Y0d4bExtTnZiUzl2WTNOd01ETXRkM2RrY21jek1URXdnZ0VlQmdOVkhTQUVnZ0VWTUlJQkVUQ0NBUTBHQ1NxR1NJYjNZMlFGQVRDQi96Q0J3d1lJS3dZQkJRVUhBZ0l3Z2JZTWdiTlNaV3hwWVc1alpTQnZiaUIwYUdseklHTmxjblJwWm1sallYUmxJR0o1SUdGdWVTQndZWEowZVNCaGMzTjFiV1Z6SUdGalkyVndkR0Z1WTJVZ2IyWWdkR2hsSUhSb1pXNGdZWEJ3YkdsallXSnNaU0J6ZEdGdVpHRnlaQ0IwWlhKdGN5QmhibVFnWTI5dVpHbDBhVzl1Y3lCdlppQjFjMlVzSUdObGNuUnBabWxqWVhSbElIQnZiR2xqZVNCaGJtUWdZMlZ5ZEdsbWFXTmhkR2x2YmlCd2NtRmpkR2xqWlNCemRHRjBaVzFsYm5SekxqQTNCZ2dyQmdFRkJRY0NBUllyYUhSMGNITTZMeTkzZDNjdVlYQndiR1V1WTI5dEwyTmxjblJwWm1sallYUmxZWFYwYUc5eWFYUjVMekFXQmdOVkhTVUJBZjhFRERBS0JnZ3JCZ0VGQlFjREF6QWRCZ05WSFE0RUZnUVVUVjBncGNLTUk3YytLcWhpSHNoalFzWWJkNVl3RGdZRFZSMFBBUUgvQkFRREFnZUFNQk1HQ2lxR1NJYjNZMlFHQVFjQkFmOEVBZ1VBTUJBR0NpcUdTSWIzWTJRR0FTQUVBZ1VBTUJNR0NpcUdTSWIzWTJRR0FRUUJBZjhFQWdVQU1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQlZIbERyQ0RKVU4vb2V1Rmpsam9JWXJkUS9WcWs0aU9WOW0zT1BJT2xRTEZjcERPRVVvTGpONWlKUDdzRlhVR3lxV2lPeVpuZ0o3MnoybFJYcTVmREZHV05IdWpHMXlvT1pWd3VldTJQdHMxcndRZmNEQ0tQSXNWckJsOGh0eDJKbksydW9YOHhFQk5tLzY5YUd0czl4SFJlMGZUUUsrZUlXamFMdUVoZmlzVnl3MDlFV2tBbXpzTFRncUlIUFcyYUFXbXE3c29qcy9neXdpTS92SEJQUDRYYzdHUmR4UkxtL05LT1ZTN3M4UVZseEtZNHZNY2h2RWpnZkJoc1AwQWVFYjVtYjlNRDgxWVB5OWFtdUlrWDdyUjkxZ1dPKzZMNkZZbGNNTW5kZjBlN3dEdEpDWXExVjhkMlFVbWhWd1EyZWM2TkxBR3A2ZS9rMFEzbG1hYnE4PC9kYXRhPgoJPC9hcnJheT4KCgk8a2V5PkRFUi1FbmNvZGVkLVByb2ZpbGU8L2tleT4KCTxkYXRhPk1JSU51UVlKS29aSWh2Y05BUWNDb0lJTnFqQ0NEYVlDQVFFeERUQUxCZ2xnaGtnQlpRTUVBZ0V3Z2dONEJna3Foa2lHOXcwQkJ3R2dnZ05wQklJRFpUR0NBMkV3REF3SFZtVnljMmx2YmdJQkFUQU5EQWhRVUZGRGFHVmphd0VCQURBUURBcFVhVzFsVkc5TWFYWmxBZ0lCWmpBVERBNUpjMWhqYjJSbFRXRnVZV2RsWkFFQi96QVpEQWhVWldGdFRtRnRaUXdOVWtGTlNWTWdRVU5KUzFOUFdqQVpEQWxCY0hCSlJFNWhiV1VNREZKbFlXUmpjbVYzSUdsUFV6QWREQXhEY21WaGRHbHZia1JoZEdVWERUSTJNVEl6TURBNE5UVXhNbG93SGd3T1ZHVmhiVWxrWlc1MGFXWnBaWEl3REF3S1drSmFSemc0VURoVFVqQWZEQTVGZUhCcGNtRjBhVzl1UkdGMFpSY05NamN4TWpJek1UTTBOVFF5V2pBZ0RCZFFjbTltYVd4bFJHbHpkSEpwWW5WMGFXOXVWSGx3WlF3RlUxUlBVa1V3SVF3SVVHeGhkR1p2Y20wd0ZRd0RhVTlUREFSNGNrOVREQWgyYVhOcGIyNVBVekFyREJ0QmNIQnNhV05oZEdsdmJrbGtaVzUwYVdacFpYSlFjbVZtYVhnd0RBd0tXa0phUnpnNFVEaFRVakFzREFSVlZVbEVEQ1EzWkRKaU1HUXlaaTB4WkdWaExUUm1aRFl0WVdSbVppMDVZMlkyT0dZd1pUUmtZV1l3T3d3VlJHVjJaV3h2Y0dWeVEyVnlkR2xtYVdOaGRHVnpNQ0lFSVB2aWhMSnk1MklJbTQrZXdoaEM2TXhJcEZDOUZWRDFCQkdvZ0plNkd5c2lNRDBNQkU1aGJXVU1OV2xQVXlCVVpXRnRJRk4wYjNKbElGQnliM1pwYzJsdmJtbHVaeUJRY205bWFXeGxPaUJoY0hBdWNtVmhaR055WlhjdWFXOXpNSUlCWnd3TVJXNTBhWFJzWlcxbGJuUnpjSUlCVlFJQkFiQ0NBVTR3TlF3V1lYQndiR2xqWVhScGIyNHRhV1JsYm5ScFptbGxjZ3diV2tKYVJ6ZzRVRGhUVWk1aGNIQXVjbVZoWkdOeVpYY3VhVzl6TUIwTUQyRndjeTFsYm5acGNtOXViV1Z1ZEF3S2NISnZaSFZqZEdsdmJqQVlEQk5pWlhSaExYSmxjRzl5ZEhNdFlXTjBhWFpsQVFIL01Dd01IMk52YlM1aGNIQnNaUzVrWlhabGJHOXdaWEl1WVhCd2JHVnphV2R1YVc0d0NRd0hSR1ZtWVhWc2REQXJEQ1pqYjIwdVlYQndiR1V1WkdWMlpXeHZjR1Z5TG1GemMyOWphV0YwWldRdFpHOXRZV2x1Y3d3QktqQXhEQ05qYjIwdVlYQndiR1V1WkdWMlpXeHZjR1Z5TG5SbFlXMHRhV1JsYm5ScFptbGxjZ3dLV2tKYVJ6ZzRVRGhUVWpBVERBNW5aWFF0ZEdGemF5MWhiR3h2ZHdFQkFEQTVEQlpyWlhsamFHRnBiaTFoWTJObGMzTXRaM0p2ZFhCek1COE1ERnBDV2tjNE9GQTRVMUl1S2d3UFkyOXRMbUZ3Y0d4bExuUnZhMlZ1b0lJSVBUQ0NBa013Z2dISm9BTUNBUUlDQ0MzRi9JalN4VXVWTUFvR0NDcUdTTTQ5QkFNRE1HY3hHekFaQmdOVkJBTU1Fa0Z3Y0d4bElGSnZiM1FnUTBFZ0xTQkhNekVtTUNRR0ExVUVDd3dkUVhCd2JHVWdRMlZ5ZEdsbWFXTmhkR2x2YmlCQmRYUm9iM0pwZEhreEV6QVJCZ05WQkFvTUNrRndjR3hsSUVsdVl5NHhDekFKQmdOVkJBWVRBbFZUTUI0WERURTBNRFF6TURFNE1Ua3dObG9YRFRNNU1EUXpNREU0TVRrd05sb3daekViTUJrR0ExVUVBd3dTUVhCd2JHVWdVbTl2ZENCRFFTQXRJRWN6TVNZd0pBWURWUVFMREIxQmNIQnNaU0JEWlhKMGFXWnBZMkYwYVc5dUlFRjFkR2h2Y21sMGVURVRNQkVHQTFVRUNnd0tRWEJ3YkdVZ1NXNWpMakVMTUFrR0ExVUVCaE1DVlZNd2RqQVFCZ2NxaGtqT1BRSUJCZ1VyZ1FRQUlnTmlBQVNZNlM4OVFIS2s3Wk1pY29FVEhOMFFsZkhGbzA1eDNCUVcyUTdscGdVcWQyUjdYMDQ0MDdzY1JMVi85UisyTW1KZHllbUVXMDh3VHhGYUFQMVlXQXlsOVE4c1RRZEhFM1hhbDVlWGJ6RmM3U3VkZXlBNzJMbFUyVjZacERwUkNqR2pRakJBTUIwR0ExVWREZ1FXQkJTN3NONmhXRE9JbXFTS21kNit2ZXV2MnNza3F6QVBCZ05WSFJNQkFmOEVCVEFEQVFIL01BNEdBMVVkRHdFQi93UUVBd0lCQmpBS0JnZ3Foa2pPUFFRREF3Tm9BREJsQWpFQWcrbkJ4QlplR2wwMEdObnQ3L1JzRGdCR1M3amZza1lSeFEvOTVucU1vYVpyenNJRDFKejFrOFowdUdyZnFpTVZBakJ0Wm9vUXl0UU4xRS9OalVNK3RJcGpwVE51NDIzYUY3ZGtIOGhUSnZtSVluUTVDeGRieTFHb0RPZ1lBK2Vpc2lnd2dnTG1NSUlDYmFBREFnRUNBZ2d6RGU3NHYweG9MakFLQmdncWhrak9QUVFEQXpCbk1Sc3dHUVlEVlFRRERCSkJjSEJzWlNCU2IyOTBJRU5CSUMwZ1J6TXhKakFrQmdOVkJBc01IVUZ3Y0d4bElFTmxjblJwWm1sallYUnBiMjRnUVhWMGFHOXlhWFI1TVJNd0VRWURWUVFLREFwQmNIQnNaU0JKYm1NdU1Rc3dDUVlEVlFRR0V3SlZVekFlRncweE56QXlNakl5TWpJek1qSmFGdzB6TWpBeU1UZ3dNREF3TURCYU1ISXhKakFrQmdOVkJBTU1IVUZ3Y0d4bElGTjVjM1JsYlNCSmJuUmxaM0poZEdsdmJpQkRRU0EwTVNZd0pBWURWUVFMREIxQmNIQnNaU0JEWlhKMGFXWnBZMkYwYVc5dUlFRjFkR2h2Y21sMGVURVRNQkVHQTFVRUNnd0tRWEJ3YkdVZ1NXNWpMakVMTUFrR0ExVUVCaE1DVlZNd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFRR2E2UldiMzJmSjlIT05vNlNHMWJOVkRaa1NzbVVhSm42eVNCKzR2VllEOXppYXVzWlJ5OHU3enVrQWJRQkUwUjhXaWF0b0p3cEpZcmw1Z1p2VDN4YW80SDNNSUgwTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3SHdZRFZSMGpCQmd3Rm9BVXU3RGVvVmd6aUpxa2lwbmV2cjNycjlyTEpLc3dSZ1lJS3dZQkJRVUhBUUVFT2pBNE1EWUdDQ3NHQVFVRkJ6QUJoaXBvZEhSd09pOHZiMk56Y0M1aGNIQnNaUzVqYjIwdmIyTnpjREF6TFdGd2NHeGxjbTl2ZEdOaFp6TXdOd1lEVlIwZkJEQXdMakFzb0NxZ0tJWW1hSFIwY0RvdkwyTnliQzVoY0hCc1pTNWpiMjB2WVhCd2JHVnliMjkwWTJGbk15NWpjbXd3SFFZRFZSME9CQllFRkhwSHVqaUtGU1JJSWtiTnZvOGFKSHMwQXlwcE1BNEdBMVVkRHdFQi93UUVBd0lCQmpBUUJnb3Foa2lHOTJOa0JnSVJCQUlGQURBS0JnZ3Foa2pPUFFRREF3Tm5BREJrQWpBVkRLbU94cStXYVd1bm45MWMxQU5aYks1UzFHREdpM2JndDhXaThRbDg0SnJqYTdIamZESEVKM3Fuam9uOXEzY0NNR0V6SVBFcC8vbUhNcTRweUdROWRudFJwTklDTDNhK1lDS1I4ZFU2ZGR5MDRzWXFsdjdHQ2R4S1Q5VWs4UHpLc2pDQ0F3Z3dnZ0t0b0FNQ0FRSUNDSFFNUGpubGtxcGdNQW9HQ0NxR1NNNDlCQU1DTUhJeEpqQWtCZ05WQkFNTUhVRndjR3hsSUZONWMzUmxiU0JKYm5SbFozSmhkR2x2YmlCRFFTQTBNU1l3SkFZRFZRUUxEQjFCY0hCc1pTQkRaWEowYVdacFkyRjBhVzl1SUVGMWRHaHZjbWwwZVRFVE1CRUdBMVVFQ2d3S1FYQndiR1VnU1c1akxqRUxNQWtHQTFVRUJoTUNWVk13SGhjTk1qWXdNVEl4TVRreU56SXdXaGNOTXpBd01qRTVNVGt5TnpFNVdqQk9NU293S0FZRFZRUUREQ0ZYVjBSU0lGQnliM1pwYzJsdmJtbHVaeUJRY205bWFXeGxJRk5wWjI1cGJtY3hFekFSQmdOVkJBb01Da0Z3Y0d4bElFbHVZeTR4Q3pBSkJnTlZCQVlUQWxWVE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRWtBcHZpYy9UZ1lBd1ZMVzdPcWNMcWE4cHRoSFJiNVB0dnZOSjJubHg3bXFkbTRmQlVmNGs4ZzE0MERXN1NpRmpqZ1RSdjZhNmpxK2IrTkNFRG4xUk9LT0NBVTh3Z2dGTE1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVWVrZTZPSW9WSkVnaVJzMitqeG9rZXpRREtta3dRUVlJS3dZQkJRVUhBUUVFTlRBek1ERUdDQ3NHQVFVRkJ6QUJoaVZvZEhSd09pOHZiMk56Y0M1aGNIQnNaUzVqYjIwdmIyTnpjREF6TFdGemFXTmhOREF6TUlHV0JnTlZIU0FFZ1k0d2dZc3dnWWdHQ1NxR1NJYjNZMlFGQVRCN01Ia0dDQ3NHQVFVRkJ3SUNNRzBNYTFSb2FYTWdZMlZ5ZEdsbWFXTmhkR1VnYVhNZ2RHOGdZbVVnZFhObFpDQmxlR05zZFhOcGRtVnNlU0JtYjNJZ1puVnVZM1JwYjI1eklHbHVkR1Z5Ym1Gc0lIUnZJRUZ3Y0d4bElGQnliMlIxWTNSeklHRnVaQzl2Y2lCQmNIQnNaU0J3Y205alpYTnpaWE11TUIwR0ExVWREZ1FXQkJUamtlR0pkQUZtcElmdS83TlVpOTB4UzhWZjBEQU9CZ05WSFE4QkFmOEVCQU1DQjRBd0R3WUpLb1pJaHZkalpBd1RCQUlGQURBS0JnZ3Foa2pPUFFRREFnTkpBREJHQWlFQWlpd0orSjVKRVRRbjYzcmdRZ2ZqWVRKLzhvVWFqNXhRS3RoZGdkd2RMRlVDSVFEaFZaMjgrbjkyazRuT3d6T2d3dzhwT3ZXYzhKQXYyVjlQZUVKNDlUSGMxREdDQWRNd2dnSFBBZ0VCTUg0d2NqRW1NQ1FHQTFVRUF3d2RRWEJ3YkdVZ1UzbHpkR1Z0SUVsdWRHVm5jbUYwYVc5dUlFTkJJRFF4SmpBa0JnTlZCQXNNSFVGd2NHeGxJRU5sY25ScFptbGpZWFJwYjI0Z1FYVjBhRzl5YVhSNU1STXdFUVlEVlFRS0RBcEJjSEJzWlNCSmJtTXVNUXN3Q1FZRFZRUUdFd0pWVXdJSWRBdytPZVdTcW1Bd0N3WUpZSVpJQVdVREJBSUJvSUhuTUJnR0NTcUdTSWIzRFFFSkF6RUxCZ2txaGtpRzl3MEJCd0V3SEFZSktvWklodmNOQVFrRk1ROFhEVEkyTVRJek1EQTROVFV4TWxvd0tBWUpLb1pJaHZjTkFRazBNUnN3R1RBTEJnbGdoa2dCWlFNRUFnR2hDZ1lJS29aSXpqMEVBd0l3THdZSktvWklodmNOQVFrRU1TSUVJTXduU0oyTDhCbWZSVU9ydHRRM1B1SjJYZlgzeXZ6TmIvV3BqRGRhUy9GeU1GSUdDU3FHU0liM0RRRUpEekZGTUVNd0NnWUlLb1pJaHZjTkF3Y3dEZ1lJS29aSWh2Y05Bd0lDQWdDQU1BMEdDQ3FHU0liM0RRTUNBZ0ZBTUFjR0JTc09Bd0lITUEwR0NDcUdTSWIzRFFNQ0FnRW9NQW9HQ0NxR1NNNDlCQU1DQkVjd1JRSWhBTkx3M3VESUorTEh0OGNlUmJFbDdTVXdFN0dtckg1UTRjSEpGZGFhMnM4cEFpQVVwTnBmbTh1OWZ1TGZtY1o0bGFZYjRwcTlhN0RmanY1dkFlRWYxOU9aVFE9PTwvZGF0YT4KCQkJCQkJCQkJCQkJCQkJCQkJCgkJCTxrZXk+UFBRQ2hlY2s8L2tleT4KCTxmYWxzZS8+CgoJPGtleT5FbnRpdGxlbWVudHM8L2tleT4KCTxkaWN0PgoJCTxrZXk+YmV0YS1yZXBvcnRzLWFjdGl2ZTwva2V5PgoJCTx0cnVlLz4KCQkJCQoJCQkJPGtleT5hcHMtZW52aXJvbm1lbnQ8L2tleT4KCQk8c3RyaW5nPnByb2R1Y3Rpb248L3N0cmluZz4KCQkJCQoJCQkJPGtleT5jb20uYXBwbGUuZGV2ZWxvcGVyLmFzc29jaWF0ZWQtZG9tYWluczwva2V5PgoJCTxzdHJpbmc+Kjwvc3RyaW5nPgoJCQkJCgkJCQk8a2V5PmFwcGxpY2F0aW9uLWlkZW50aWZpZXI8L2tleT4KCQk8c3RyaW5nPlpCWkc4OFA4U1IuYXBwLnJlYWRjcmV3Lmlvczwvc3RyaW5nPgoJCQkJCgkJCQk8a2V5PmtleWNoYWluLWFjY2Vzcy1ncm91cHM8L2tleT4KCQk8YXJyYXk+CgkJCQk8c3RyaW5nPlpCWkc4OFA4U1IuKjwvc3RyaW5nPgoJCQkJPHN0cmluZz5jb20uYXBwbGUudG9rZW48L3N0cmluZz4KCQk8L2FycmF5PgoJCQkJCgkJCQk8a2V5PmdldC10YXNrLWFsbG93PC9rZXk+CgkJPGZhbHNlLz4KCQkJCQoJCQkJPGtleT5jb20uYXBwbGUuZGV2ZWxvcGVyLnRlYW0taWRlbnRpZmllcjwva2V5PgoJCTxzdHJpbmc+WkJaRzg4UDhTUjwvc3RyaW5nPgoJCQkJCgkJCQk8a2V5PmNvbS5hcHBsZS5kZXZlbG9wZXIuYXBwbGVzaWduaW48L2tleT4KCQk8YXJyYXk+CgkJCQk8c3RyaW5nPkRlZmF1bHQ8L3N0cmluZz4KCQk8L2FycmF5PgoJCQoJPC9kaWN0PgoJPGtleT5FeHBpcmF0aW9uRGF0ZTwva2V5PgoJPGRhdGU+MjAyNy0xMi0yM1QxMzo0NTo0Mlo8L2RhdGU+Cgk8a2V5Pk5hbWU8L2tleT4KCTxzdHJpbmc+aU9TIFRlYW0gU3RvcmUgUHJvdmlzaW9uaW5nIFByb2ZpbGU6IGFwcC5yZWFkY3Jldy5pb3M8L3N0cmluZz4KCTxrZXk+VGVhbUlkZW50aWZpZXI8L2tleT4KCTxhcnJheT4KCQk8c3RyaW5nPlpCWkc4OFA4U1I8L3N0cmluZz4KCTwvYXJyYXk+Cgk8a2V5PlRlYW1OYW1lPC9rZXk+Cgk8c3RyaW5nPlJBTUlTIEFDSUtTT1o8L3N0cmluZz4KCTxrZXk+VGltZVRvTGl2ZTwva2V5PgoJPGludGVnZXI+MzU4PC9pbnRlZ2VyPgoJPGtleT5VVUlEPC9rZXk+Cgk8c3RyaW5nPjdkMmIwZDJmLTFkZWEtNGZkNi1hZGZmLTljZjY4ZjBlNGRhZjwvc3RyaW5nPgoJPGtleT5WZXJzaW9uPC9rZXk+Cgk8aW50ZWdlcj4xPC9pbnRlZ2VyPgo8L2RpY3Q+CjwvcGxpc3Q+oIINPzCCBDQwggMcoAMCAQICCEYgLbwDT4+2MA0GCSqGSIb3DQEBCwUAMHMxLTArBgNVBAMMJEFwcGxlIGlQaG9uZSBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTEgMB4GA1UECwwXQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxEzARBgNVBAoMCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTMB4XDTI2MDEyODE5NTU1MloXDTMwMTIzMTAwMDAwMFowWTE1MDMGA1UEAwwsQXBwbGUgaVBob25lIE9TIFByb3Zpc2lvbmluZyBQcm9maWxlIFNpZ25pbmcxEzARBgNVBAoMCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuAHGAqf6LSCrzkatFVhzLum8NWXlrHLZBlgdGZc6A6KQHeeqQX3r+eQDXmsJ4qh0jw+zQjPFR53T04WsiypiLm0sTY6JesoMU+ndpB5upQJp/HboBGw4PS3yqjN1gSPLhwne5tv/epkSn5xSg3ExVfl+rTsldVJT4DKzYGFOGat7BEW8q1drCA+UzpUyRAJbiq1yIMCqZzsyzzeHVUWjk6LiHnD/pG+CBYTBmT5p1mp3EwpZQTRaEQ2kLhDZscZrP2FVIANCo05Bivk8Rd/VlwS/TShNfBC5fm0sPrAjet1olpNpJ1qOp7l0EYHnwSDb/J2bZMoPLcwNmVQzAxe+fQIDAQABo4HlMIHiMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUb/GVGGJc4Mjxxe1sGMng02RSmCAwQAYIKwYBBQUHAQEENDAyMDAGCCsGAQUFBzABhiRodHRwOi8vb2NzcC5hcHBsZS5jb20vb2NzcDAzLWFpcGNhMDcwLwYDVR0fBCgwJjAkoCKgIIYeaHR0cDovL2NybC5hcHBsZS5jb20vYWlwY2EuY3JsMB0GA1UdDgQWBBQ7FGgQTyYtjtoLSVAXba5kPv+WETAOBgNVHQ8BAf8EBAMCB4AwDwYJKoZIhvdjZAY6BAIFADANBgkqhkiG9w0BAQsFAAOCAQEAOkB4qcVsCxyO4PH+Em0zTr5uD9JWzi++CTbitmmRSbEKo3xoEkNYevljx+Oe6wd+REaW8HWnpHx6Hv49/N9C9rxzjLNAylE50ULz4feKfdbIZ2o+8yTA9U3CHCf3OuuFXubvO2MbfEgGsjCIw7cAWWj1QO2Fz5ga4dbSYi1MlZvSLkvkLeodwYFEnmozgS4WS/JXUI0Ozgk2mBcgPf4E4LL8nNM6Y6Ui/tOAMOMiYw+dd0AOo2ziyOYat1mNNSHY8p43nTxFTdoxhlOrHpLxSWIAJbBODwxiETDrYnRw/OgE2YZXoV4o0+Ll2ooYeRbkcMF5mLlDjM/HBd/eKnGnvzCCBEQwggMsoAMCAQICCFxjyuRKN1PJMA0GCSqGSIb3DQEBCwUAMGIxCzAJBgNVBAYTAlVTMRMwEQYDVQQKEwpBcHBsZSBJbmMuMSYwJAYDVQQLEx1BcHBsZSBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTEWMBQGA1UEAxMNQXBwbGUgUm9vdCBDQTAeFw0xNzA1MTAyMTI3MzBaFw0zMDEyMzEwMDAwMDBaMHMxLTArBgNVBAMMJEFwcGxlIGlQaG9uZSBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTEgMB4GA1UECwwXQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxEzARBgNVBAoMCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyUVqAQ8+gwSGx/y/3F7wHoHuFzBzYyYu3j16JM2TPk85R7p1vvPA0vFZoqsf/gqGPNktmgfyDmu5KZEaXyIKi/FyWAWuTEtExXmngDywiOCMDCeEXRnlhxk2y+PFdrew9EFyUfQFXINLom2mUbjxJt97Xq1lDMaymFGMu30bTMFOyAjH0u1kC7TdG41PQH0bj0iWklvz0Jh+2bykGQ6ZYbtBXQHMW3d6fSTQ3NNT/8PcxZQstlpNjhgjOb3ZxlI+0fL0JYqhKof92AxGKVH/7RdsiSVrh7+KaRSfd5/DFbdos4hFvYTmBgJBZA+tKii4FcngrKeKunIENLJ4jPiyhQIDAQABo4HsMIHpMA8GA1UdEwEB/wQFMAMBAf8wHwYDVR0jBBgwFoAUK9BpR5R2Cf70a40uQKb3R01/CF4wRAYIKwYBBQUHAQEEODA2MDQGCCsGAQUFBzABhihodHRwOi8vb2NzcC5hcHBsZS5jb20vb2NzcDAzLWFwcGxlcm9vdGNhMC4GA1UdHwQnMCUwI6AhoB+GHWh0dHA6Ly9jcmwuYXBwbGUuY29tL3Jvb3QuY3JsMB0GA1UdDgQWBBRv8ZUYYlzgyPHF7WwYyeDTZFKYIDAOBgNVHQ8BAf8EBAMCAQYwEAYKKoZIhvdjZAYCEgQCBQAwDQYJKoZIhvcNAQELBQADggEBADrPrJiNvpIgIQmtlfOxXCH6Ni1XIER0c2SSCLOWrPdtl/pbNDgnzxJG0zwR8AfJmZCx0egRCaXjpWtsYwg/niX61ZmcTOblzo6yTWjsi6ujok+KERU+3BQrHMZEtm9nxVtPlSkth1w/3IMed0/t2lSnLecTgcFjxFQLG0sKaigiCNQ3knx/Zyhfrz0/t6xZHTg0ZFruM0oZQkQpxMoYa+HBUy0t9E3CFfYzMhh48SZvik3rlEyj6P8PswOLZdrrLthlUJ/cn4rfMaiEVNxSUkHSshMdMUZHiF8+7sPyjCMEleusij6CbAafLuOLQ5piWzQN9JnPLO66coYZI6X8jrUwggS7MIIDo6ADAgECAgECMA0GCSqGSIb3DQEBBQUAMGIxCzAJBgNVBAYTAlVTMRMwEQYDVQQKEwpBcHBsZSBJbmMuMSYwJAYDVQQLEx1BcHBsZSBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTEWMBQGA1UEAxMNQXBwbGUgUm9vdCBDQTAeFw0wNjA0MjUyMTQwMzZaFw0zNTAyMDkyMTQwMzZaMGIxCzAJBgNVBAYTAlVTMRMwEQYDVQQKEwpBcHBsZSBJbmMuMSYwJAYDVQQLEx1BcHBsZSBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTEWMBQGA1UEAxMNQXBwbGUgUm9vdCBDQTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOSRqQkfkdseR1DrBe1eeYQt6zaiV0xV7IsZid75S2z1B6siMALoGD74UAnTf0GomPnRymacJGsR0KO75Bsqwx+VnnoMpEeLW9QWNzPLxA9NzhRp0ckZcvVdDtV/X5vyJQO6VY9NXQ3xZDUjFUsVWR2zlPf2nJ7PULrBWFBnjwi0IPfLrCwgb3C2PwEwjLdDzw+dPfMrSSgayP7OtbkO2V4c1ss9tTqt9A8OAJILsSEWLnTVPA3bYharo3GSR1NVwa8vQbP4++NwzeajTEV+H0xrUJZBicR0YgsQg0GHM4qBsTBY7FoEMoxos48d3mVz/2deZbxJ2HafMxRloXeUyS0CAwEAAaOCAXowggF2MA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQr0GlHlHYJ/vRrjS5ApvdHTX8IXjAfBgNVHSMEGDAWgBQr0GlHlHYJ/vRrjS5ApvdHTX8IXjCCAREGA1UdIASCAQgwggEEMIIBAAYJKoZIhvdjZAUBMIHyMCoGCCsGAQUFBwIBFh5odHRwczovL3d3dy5hcHBsZS5jb20vYXBwbGVjYS8wgcMGCCsGAQUFBwICMIG2GoGzUmVsaWFuY2Ugb24gdGhpcyBjZXJ0aWZpY2F0ZSBieSBhbnkgcGFydHkgYXNzdW1lcyBhY2NlcHRhbmNlIG9mIHRoZSB0aGVuIGFwcGxpY2FibGUgc3RhbmRhcmQgdGVybXMgYW5kIGNvbmRpdGlvbnMgb2YgdXNlLCBjZXJ0aWZpY2F0ZSBwb2xpY3kgYW5kIGNlcnRpZmljYXRpb24gcHJhY3RpY2Ugc3RhdGVtZW50cy4wDQYJKoZIhvcNAQEFBQADggEBAFw2mUwteLftjJvc83eb8nbSdzBPwR+Fg4UbmT1HN/Kpm0COLNSxkBLYvvRzm+7SZA/LeU802KI++Xj/a8gH7H05g4tTINM4xLG/mk8Ka/8r/FmnBQl8F0BWER5007eLIztHo9VvJOLr0bdw3w9F4SfK8W147ee1Fxeo3H4iNcol1dkP1mvUoiQjEfehrI9zgWDGG1sJL5Ky+ERI8GA4nhX1PSZnIIozavcNgs/e66Mv+VNqW2TAYzN39zoHLFbr2g8hDtq6cxlPtdk2f8GHVdmnmbkyQvvY1XGefqFStxu9k0IkEirHDx22TZxeY8hLgBdQqorV2uT80AkHN7B1dSExggKFMIICgQIBATB/MHMxLTArBgNVBAMMJEFwcGxlIGlQaG9uZSBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTEgMB4GA1UECwwXQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkxEzARBgNVBAoMCkFwcGxlIEluYy4xCzAJBgNVBAYTAlVTAghGIC28A0+PtjAJBgUrDgMCGgUAoIHcMBgGCSqGSIb3DQEJAzELBgkqhkiG9w0BBwEwHAYJKoZIhvcNAQkFMQ8XDTI2MTIzMDA4NTUxMlowIwYJKoZIhvcNAQkEMRYEFLSfAg9EBKgfynkc3gfe+6mUTrsaMCkGCSqGSIb3DQEJNDEcMBowCQYFKw4DAhoFAKENBgkqhkiG9w0BAQEFADBSBgkqhkiG9w0BCQ8xRTBDMAoGCCqGSIb3DQMHMA4GCCqGSIb3DQMCAgIAgDANBggqhkiG9w0DAgIBQDAHBgUrDgMCBzANBggqhkiG9w0DAgIBKDANBgkqhkiG9w0BAQEFAASCAQAksS4/dwf6cmnuYwkVT3A3IRsGWtwm/6Zaj/PWB42jrPgC7uWLkJ1qRkZiQaH7WM33x5aPrd7jpqcLuPgU6pDQGrUICM6bNNA2AJrgUAVNrjzrF7olfXTF1aYQGV50JeCV/3yDLW/m//oKoAJ5xNzhV9xKdxxclycp8JC/a/h8mC8HJFE2nUnX+hIqs+v/vXnyT9AM1tbZTORM2MTFQT9BEPcpEaUfqlzbOoexPTENy62uPjfELilV9XM6nALe84HKkb20hNEKfa0DTiz2iEtelbQc+o8x9ALs4DmH/r/7lr1enawbSN72DsRqAibQ5o8cgHGhdqnC8t5+YVGd7RYS",
+      "supportedPlatforms" : [ "WATCH_OS", "VISION_OS", "XR_OS", "IOS" ],
+      "responseId" : "901b82e4-8495-43a6-af1c-329bd1fd9f15",
+      "expirationDate" : "2027-12-23T13:45:42.000+00:00"
+    },
+    "relationships" : {
+      "bundleId" : {
+        "data" : {
+          "type" : "bundleIds",
+          "id" : "9V7PQLPKYS"
+        },
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/profiles/KW4LV76FB6/relationships/bundleId",
+          "related" : "https://developerservices2.apple.com:443/services/v1/profiles/KW4LV76FB6/bundleId"
+        }
+      },
+      "certificates" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ {
+          "type" : "certificates",
+          "id" : "MT8VLYZDZQ"
+        } ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/profiles/KW4LV76FB6/relationships/certificates",
+          "related" : "https://developerservices2.apple.com:443/services/v1/profiles/KW4LV76FB6/certificates"
+        }
+      },
+      "devices" : {
+        "meta" : {
+          "paging" : {
+            "total" : 0,
+            "limit" : 2147483647
+          }
+        },
+        "data" : [ ],
+        "links" : {
+          "self" : "https://developerservices2.apple.com:443/services/v1/profiles/KW4LV76FB6/relationships/devices",
+          "related" : "https://developerservices2.apple.com:443/services/v1/profiles/KW4LV76FB6/devices"
+        }
+      }
+    },
+    "links" : {
+      "self" : "https://developerservices2.apple.com:443/services/v1/profiles/KW4LV76FB6"
+    }
+  },
+  "links" : {
+    "self" : "https://developerservices2.apple.com:443/services/v1/profiles"
+  }
+}
+
+
+
+2026-12-30 08:55:12 +0000  2026-12-30 08:55:12 +0000 IDEProvisioningRepair(Readcrew.app): 2026-12-30 08:55:12 +0000 IDEProvisioningRepair(Readcrew.app): Created provisioning profile: <DVTEmbeddedProvisioningProfile 0xbb606fd80: name: iOS Team Store Provisioning Profile: app.readcrew.ios, UUID: 7d2b0d2f-1dea-4fd6-adff-9cf68f0e4daf, teamName: RAMIS ACIKSOZ, teamIdentifierPrefixes: (
+    ZBZG88P8SR
+), entitlements: {
+    "application-identifier" = "ZBZG88P8SR.app.readcrew.ios";
+    "aps-environment" = production;
+    "beta-reports-active" = 1;
+    "com.apple.developer.applesignin" =     (
+        Default
+    );
+    "com.apple.developer.associated-domains" = "*";
+    "com.apple.developer.team-identifier" = ZBZG88P8SR;
+    "get-task-allow" = 0;
+    "keychain-access-groups" =     (
+        "ZBZG88P8SR.*",
+        "com.apple.token"
+    );
+}, appIdentifierName: Readcrew iOS, applicationIdentifierPrefixes: (
+    ZBZG88P8SR
+), dateCreated: 2026-12-30 08:55:12 +0000, dateExpired: 2027-12-23 13:45:42 +0000, certificateKinds: {(
+    "1.2.840.113635.100.6.1.4",
+    "1.2.840.113635.100.6.1.7"
+)}, certificateSHA1Hashes: {(
+    49F367965E70E26A8105DBECDC2B4E213FF9500F
+)}, supportedUDIDs: {(
+)}, isUniversal: 0, isXcodeManaged: 1, platforms: {(
+    <DVTPlatform:0xbb509ea00:'com.apple.platform.xros':<DVTFilePath:0xbb4c49b00:'/Applications/Xcode_26.6.app/Contents/Developer/Platforms/XROS.platform'>>,
+    <DVTPlatform:0xbb509e980:'com.apple.platform.watchos':<DVTFilePath:0xbb50709a0:'/Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchOS.platform'>>,
+    <DVTPlatform:0xbb509e900:'com.apple.platform.iphoneos':<DVTFilePath:0xbb50708c0:'/Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform'>>
+)}, filePath: (null)>
+

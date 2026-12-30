@@ -1,0 +1,6 @@
+Xcode 26.6
+Build version 17F113
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+ekranlar: dinle dinle+oneri dinle+sesoner dinle+rehber | diller: tr | tema: koyu | cihazlar: iphone63 ipad13

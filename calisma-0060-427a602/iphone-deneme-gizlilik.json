@@ -1,0 +1,154 @@
+{
+  "cikisSesi" : 0.60000002384185791,
+  "olaylar" : [
+    {
+      "deger" : "acildi",
+      "olay" : "bildirimAyarlari"
+    },
+    {
+      "deger" : "https:\/\/example.com\/kopru",
+      "olay" : "disarida"
+    }
+  ],
+  "sayfa" : {
+    "adres" : "https:\/\/readcrew.app\/gizlilik",
+    "baslik" : "Gizlilik politikası · Privacy policy · Readcrew",
+    "bildirim" : {
+      "ayarlar" : true,
+      "donmus" : true,
+      "durum" : {
+        "acik" : false,
+        "izin" : "sorulmadi"
+      },
+      "yontemler" : [
+        "durum",
+        "iste",
+        "kapat",
+        "ayarlar"
+      ]
+    },
+    "bildirimJetonu" : {
+      "ayrinti" : "bildirim-henuz-yok",
+      "hata" : "yok"
+    },
+    "cacheAdlari" : [
+      "rf-sayfa-2"
+    ],
+    "cacheApi" : true,
+    "dil" : "tr-TR",
+    "disAc" : {
+      "tamam" : "1"
+    },
+    "disAcGecersiz" : {
+      "ayrinti" : "gecersiz-adres",
+      "hata" : "basarisiz"
+    },
+    "ekran" : {
+      "dpr" : 3,
+      "gen" : 440,
+      "yuk" : 894
+    },
+    "getUserMedia" : true,
+    "girisDugmeleri" : {
+      "apple" : null,
+      "appleBetigi" : false,
+      "gisBetigi" : false,
+      "google" : null
+    },
+    "googleBosIstemci" : {
+      "ayrinti" : "istemci-gecersiz",
+      "hata" : "basarisiz"
+    },
+    "guvenliAlan" : {
+      "alt" : "0px",
+      "sag" : "0px",
+      "sol" : "0px",
+      "ust" : "0px"
+    },
+    "indexedDB" : "object",
+    "kopru" : {
+      "donmus" : true,
+      "platform" : "ios",
+      "simgeler" : {
+        "apple" : {
+          "gecerli" : true,
+          "uzunluk" : 1674
+        },
+        "google" : {
+          "gecerli" : true,
+          "uzunluk" : 7554
+        }
+      },
+      "surum" : "1.1.1",
+      "yontemler" : [
+        "platform",
+        "surum",
+        "simgeler",
+        "googleGiris",
+        "appleGiris",
+        "disAc",
+        "medya",
+        "sesAyarlari",
+        "telefonSesi",
+        "sesOner",
+        "edgeSes",
+        "bildirimJetonu",
+        "bildirim",
+        "_dene"
+      ]
+    },
+    "kopruDene" : {
+      "surum" : "1.1.1",
+      "tamam" : true,
+      "x" : "merhaba"
+    },
+    "localStorage" : true,
+    "mediaRecorder" : "function",
+    "saklananSayfa" : {
+      "etag" : "\"18f615d07fdc3b53-43807f-b1-gz\"",
+      "parcalar" : "\/oku-3d917884dd967a29.css \/oku-de84c188283f2286.js"
+    },
+    "sayfaParcalari" : [
+
+    ],
+    "sesAyarlari" : "function",
+    "sesKancasi" : {
+      "durum" : true,
+      "konus" : true,
+      "kurulu" : true,
+      "oynat" : true
+    },
+    "sesSayisi" : 68,
+    "share" : "function",
+    "speechSynthesis" : true,
+    "swApi" : true,
+    "swDenetleyici" : true,
+    "swKayit" : {
+      "aktif" : true,
+      "bekleyen" : false,
+      "kapsam" : "https:\/\/readcrew.app\/",
+      "kuruluyor" : false
+    },
+    "telefonSecenegi" : {
+      "ad" : "tanımsız",
+      "secenek" : "tanımsız",
+      "ses" : "tanımsız",
+      "utterance" : "function",
+      "uygulama" : "tanımsız"
+    },
+    "telefonSesiBilgisi" : "function",
+    "ua" : "Mozilla\/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit\/605.1.15 (KHTML, like Gecko) Mobile\/15E148 ReadcrewUygulama\/1.1.1 (ios)",
+    "uaEki" : true,
+    "viewport" : "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+  },
+  "surum" : "1.1.1",
+  "tur" : "gizlilik",
+  "yakinlastirma" : {
+    "buyutme_esnemesi" : false,
+    "en_az" : 1,
+    "en_cok" : 1,
+    "kistirma" : "yok",
+    "yatay_esneme" : false
+  },
+  "zaman" : "2026-12-30T18:12:28Z"
+}

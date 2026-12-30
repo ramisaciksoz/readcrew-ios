@@ -1,0 +1,12 @@
+== Xcode ==
+Xcode 26.3
+Build version 17C529
+
+== Runner ==
+ProductName:		macOS
+ProductVersion:		15.8.3
+BuildVersion:		24H241
+
+== Simülatörler ==
+iPhone: 4F60AE27-106E-4044-91EA-CF82B8ACCBAB|iPhone 17 Pro Max|iOS-26-2
+iPad:   AE3AA8C5-DCCD-450D-B397-40E4530A8CE0|iPad Pro 13-inch (M5)|iOS-26-2

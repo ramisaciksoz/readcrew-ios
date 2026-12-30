@@ -1,0 +1,10 @@
+{
+  "aps-environment" => "production"
+  "com.apple.developer.applesignin" => [
+    0 => "Default"
+  ]
+  "com.apple.developer.associated-domains" => [
+    0 => "applinks:readcrew.app"
+    1 => "webcredentials:readcrew.app"
+  ]
+}

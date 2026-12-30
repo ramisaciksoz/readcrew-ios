@@ -1,0 +1,24 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild build -project Readcrew.xcodeproj -scheme Readcrew -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+Fetching from https://github.com/firebase/firebase-ios-sdk
+
+Fetching from https://github.com/google/GoogleSignIn-iOS
+
+Fetching from https://github.com/google/app-check.git
+
+Fetching from https://github.com/google/GTMAppAuth.git
+
+Fetching from https://github.com/google/gtm-session-fetcher.git
+
+Fetching from https://github.com/openid/AppAuth-iOS.git
+
+2026-12-30 10:23:21.985 xcodebuild[11071:29846] Writing error result bundle to /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/ResultBundle_2026-30-12_10-23-0021.xcresult
+xcodebuild: error: Could not resolve package dependencies:
+  Failed to resolve dependencies Dependencies could not be resolved because 'firebase-ios-sdk' >= 13.0.0 contains incompatible tools version (6.2.0) and root depends on 'firebase-ios-sdk' 13.3.0.
+

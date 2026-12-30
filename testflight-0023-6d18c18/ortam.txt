@@ -1,0 +1,5 @@
+Kimlik: app.readcrew.ios
+Derleme no: 23.1
+Safari Web Inspector: YES
+Xcode 26.6
+Build version 17F113

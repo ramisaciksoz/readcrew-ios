@@ -1,0 +1,11 @@
+== https://readcrew.app ==
+/oku: 200
+/gizlilik: 200
+/kosullar: 200
+canlı /oku cache-control: no-cache
+canlı /oku etag: "18f615d07fdc3b53-43807f-b1-gz"
+canlı /oku x-sayfa-parcalari: /oku-3d917884dd967a29.css /oku-de84c188283f2286.js
+site bağı applinks: ['ZBZG88P8SR.app.readcrew.ios'] yollar: ['/oku', '/']
+site bağı webcredentials: ['ZBZG88P8SR.app.readcrew.ios']
+/ayarlar/giris: web_istemci var | apple_id var | kayit_acik True
+Apple CDN (uygulama kurulana dek boş olabilir): 200

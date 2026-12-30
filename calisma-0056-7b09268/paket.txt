@@ -1,0 +1,15 @@
+var: GoogleSignIn_GoogleSignIn.bundle/google@3x.png
+var: PrivacyInfo.xcprivacy
+var: tr.lproj/InfoPlist.strings
+var: en.lproj/InfoPlist.strings
+var: Assets.car
+var: GoogleService-Info.plist
+CFBundleIdentifier = app.readcrew.ios 
+GIDClientID = 989602221721-73qdq3hrcf312tva7jivtc4t36jg4poc.apps.googleusercontent.com 
+ReadcrewAlanAdi = readcrew.app 
+ReadcrewEskiAlanAdi = readfluent.duckdns.org 
+WKAppBoundDomains = Array {     readcrew.app     www.readcrew.app     readfluent.duckdns.org } 
+CFBundleURLTypes:0:CFBundleURLSchemes:0 = com.googleusercontent.apps.989602221721-73qdq3hrcf312tva7jivtc4t36jg4poc 
+FirebaseMessagingInstallationIdEnabled = true 
+FirebaseMessagingAutoInitEnabled = false 
+FirebaseAppDelegateProxyEnabled = false 

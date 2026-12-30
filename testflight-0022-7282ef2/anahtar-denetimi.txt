@@ -1,0 +1,4 @@
+Key ID: 3PPZUPZCW7
+PEM başı: 1  PEM sonu: 1  satır: 6
+okunabilir: evet, eğri: ASN1 OID: prime256v1
+açık anahtar izi: e40b43cb10655dc8

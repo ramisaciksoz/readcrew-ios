@@ -1,0 +1,1 @@
+firebase=var (paket: app.readcrew.ios, proje: readcrew, uygulama: 1:405230432456:ios:9f03cacfd9f51c94f775fd, gönderen: 405230432456)
